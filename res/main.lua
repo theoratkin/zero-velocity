@@ -1,4 +1,4 @@
-Texture = require "texture"
+Sprite  = require "sprite"
 Node    = require "node"
 Ship    = require "ship"
 
@@ -18,7 +18,7 @@ function love.load()
 
 	root = Node(nil)
 
-	sprites = Texture("sprites.png")
+	sprites = Sprite("sprites.png")
 
 	sprites:addQuad("ship", 1, 1, 12, 20)
 	sprites:addQuad("asteroid_01", 1, 23, 13, 5)

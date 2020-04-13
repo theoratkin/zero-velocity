@@ -1,8 +1,8 @@
 Object = require "classic"
-local Texture = Object:extend()
+local Sprite = Object:extend()
 
 
-function Texture:new(path)
+function Sprite:new(path)
 	self.image = love.graphics.newImage(path)
 	self.quads = {}
 
@@ -14,21 +14,21 @@ function Texture:new(path)
 end
 
 
-function Texture:getImage()
+function Sprite:getImage()
 	return self.image
 end
 
 
-function Texture:addQuad(name, x, y, h, w)
+function Sprite:addQuad(name, x, y, h, w)
 	self.quads[name] = love.graphics.newQuad(
 		x, y, h, w, self.image:getWidth(), self.image:getHeight()
 	)
 end
 
 
-function Texture:getQuad(name)
+function Sprite:getQuad(name)
 	return self.quads[name]
 end
 
 
-return Texture
+return Sprite
