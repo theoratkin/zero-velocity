@@ -7,16 +7,13 @@ function Ship:new(name, texture)
 	self.texture = texture
 	self.quad = name
 	self.rotationspeed = 10
-
 	self.angle = math.rad(180)
-	self.transform:setTransformation(
+
+	self.position = Vector(
 		love.graphics:getWidth() / 2,
-		love.graphics:getHeight() / 2,
-		self.angle, -- angle
-		5, 5,       -- scale
-		6, 7,       -- origin offset
-		0, 0        -- shearing
+		love.graphics:getHeight() / 2
 	)
+	self.scale = Vector(5, 5)
 end
 
 
@@ -35,31 +32,23 @@ function Ship:update(dt)
 		end
 	end
 
-	if love.keyboard.isScancodeDown("right") or
-		 axis > 0
-	then
-		self.angle = self.angle + self.rotationspeed * dt;
-		-- self.transform:rotate(self.rotationspeed * -dt)
+	if love.keyboard.isScancodeDown("right") or axis > 0 then
+		self:rotate(self.rotationspeed * -dt)
 	end
-
-	if love.keyboard.isScancodeDown("left") or
-		axis < 0
-	then
-		self.angle = self.angle + self.rotationspeed * -dt;
-		-- self.transform:rotate(self.rotationspeed * dt)
+	if love.keyboard.isScancodeDown("left") or axis < 0 then
+		self:rotate(self.rotationspeed * dt)
 	end
 end
 
 
 function Ship:draw()
-	quad = self.texture:getQuad(self.quad)
+	local quad = self.texture:getQuad(self.quad)
 	love.graphics.draw(
 		self.texture:getImage(),
 		quad.quad,
-		love.graphics:getWidth() / 2,
-		love.graphics:getHeight() / 2,
-		self.angle,
-		5, 5, -- scale
+		self.position.x, self.position.y,
+		self.rotation,
+		self.scale.x, self.scale.y, -- scale
 		quad.ox, quad.oy
 	)
 end
