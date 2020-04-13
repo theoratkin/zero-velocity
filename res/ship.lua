@@ -52,16 +52,15 @@ end
 
 
 function Ship:draw()
+	quad = self.texture:getQuad(self.quad)
 	love.graphics.draw(
 		self.texture:getImage(),
-		self.texture:getQuad(self.quad),
-		--self.transform
+		quad.quad,
 		love.graphics:getWidth() / 2,
 		love.graphics:getHeight() / 2,
-		self.angle,    -- angle
+		self.angle,
 		5, 5, -- scale
-		6, 7, -- origin offset
-		0, 0  -- shearing
+		quad.ox, quad.oy
 	)
 end
 

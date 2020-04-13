@@ -19,10 +19,14 @@ function Sprite:getImage()
 end
 
 
-function Sprite:addQuad(name, x, y, h, w)
-	self.quads[name] = love.graphics.newQuad(
-		x, y, h, w, self.image:getWidth(), self.image:getHeight()
-	)
+function Sprite:addQuad(name, x, y, h, w, ox, oy)
+	self.quads[name] = {
+		quad = love.graphics.newQuad(
+			x, y, h, w, self.image:getWidth(), self.image:getHeight()
+		),
+		ox = ox or 0,
+		oy = oy or 0
+	}
 end
 
 
