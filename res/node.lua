@@ -53,6 +53,7 @@ end
 
 function Node:add(node)
 	table.insert(self.children, node);
+	node.parent = self
 end
 
 
@@ -63,8 +64,8 @@ end
 
 
 function Node:get(name)
-	for k,v in pairs(self,children) do
-		if k == name then
+	for k,v in pairs(self.children) do
+		if v.name == name then
 			return v
 		end
 	end
@@ -91,8 +92,7 @@ function Node:draw()
 	end
 end
 
-function Node:drawcall(sprite, name)
-	local quad = sprite:getQuad(name)
+function Node:drawcall(sprite, quad)
 	love.graphics.draw(
 		sprite:getImage(),
 		quad.quad,
