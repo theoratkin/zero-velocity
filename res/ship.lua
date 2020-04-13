@@ -32,10 +32,10 @@ function Ship:update(dt)
 	end
 
 	if love.keyboard.isScancodeDown("right") or axis > 0 then
-		self:rotate(self.rotationspeed * -dt)
+		self:rotate(self.rotationspeed * dt)
 	end
 	if love.keyboard.isScancodeDown("left") or axis < 0 then
-		self:rotate(self.rotationspeed * dt)
+		self:rotate(self.rotationspeed * -dt)
 	end
 
 	if love.keyboard.isScancodeDown("space") or fireDown then
