@@ -1,16 +1,44 @@
 Object = require "classic"
+Vector = require "vector"
 local Node = Object:extend()
 
 
 function Node:new(name, parent)
-	self.transform = love.math.newTransform()
-	self.children = {}
-	self.parent = parent
 	self.name = name
+	self.parent = parent
+	self.children = {}
+
+	self.rotation = 0;
+	self.position = Vector()
+	self.scale = Vector()
 end
 
 
 -- Transform
+
+function Node:rotate(angle)
+	self.rotation = self.rotation + angle;
+end
+
+function Node:translate(position)
+	self.position.x = self.position.x + position.x
+	self.position.y = self.position.y + position.y
+end
+
+function Node:translate(x, y)
+	self.position.x = self.position.x + x
+	self.position.y = self.position.y + y
+end
+
+function Node:scale(scale)
+	self.scale.x = self.scale.x + scale.x
+	self.scale.y = self.scale.y + scale.y
+end
+
+function Node:scale(x, y)
+	self.scale.x = self.scale.x + x
+	self.scale.y = self.scale.y + y
+end
 
 
 -- Hierarchy
