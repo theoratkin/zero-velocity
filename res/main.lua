@@ -20,7 +20,7 @@ function love.load()
 
 	sprites = Sprite("sprites.png")
 
-	sprites:addQuad("ship", 1, 1, 12, 20)
+	sprites:addQuad("ship", 1, 1, 12, 20, 6, 7)
 	sprites:addQuad("asteroid_01", 1, 23, 13, 5)
 	sprites:addQuad("asteroid_02", 1, 30, 10, 10)
 
@@ -46,7 +46,7 @@ end
 function love.draw()
 	love.graphics.draw(
 		sprites:getImage(),
-		sprites:getQuad("asteroid_01"),
+		sprites:getQuad("asteroid_01").quad,
 		0, 0, 0, 5
 	)
 	root:draw()
