@@ -2,9 +2,9 @@ Node = require "node"
 local Ship = Node:extend()
 
 
-function Ship:new(name, texture)
+function Ship:new(name, sprite)
 	self.super:new(name)
-	self.texture = texture
+	self.sprite = sprite 
 	self.quad = name
 	self.rotationspeed = 10
 	self.angle = math.rad(180)
@@ -42,15 +42,7 @@ end
 
 
 function Ship:draw()
-	local quad = self.texture:getQuad(self.quad)
-	love.graphics.draw(
-		self.texture:getImage(),
-		quad.quad,
-		self.position.x, self.position.y,
-		self.rotation,
-		self.scale.x, self.scale.y, -- scale
-		quad.ox, quad.oy
-	)
+	self:drawcall(self.sprite, self.quad)
 end
 
 
