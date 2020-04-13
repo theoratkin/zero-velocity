@@ -91,6 +91,18 @@ function Node:draw()
 	end
 end
 
+function Node:drawcall(sprite, name)
+	local quad = sprite:getQuad(name)
+	love.graphics.draw(
+		sprite:getImage(),
+		quad.quad,
+		self.position.x, self.position.y,
+		self.rotation,
+		self.scale.x, self.scale.y,
+		quad.ox, quad.oy
+	)
+end
+
 
 function Node:keypressed(key, scancode, isrepeat)
 	for k,v in pairs(self.children) do
