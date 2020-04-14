@@ -1,7 +1,8 @@
-Sprite  = require "sprite"
-Node    = require "node"
-Ship    = require "ship"
-Laser   = require "laser"
+Sprite   = require "sprite"
+Node     = require "node"
+Ship     = require "ship"
+Laser    = require "laser"
+Asteroid = require "asteroid"
 
 
 function love.load()
@@ -24,8 +25,9 @@ function love.load()
 	sprites:addQuad("ship", 1, 1, 12, 20, 6, 7)
 	sprites:addQuad("laser1", 15, 1, 1, 16)
 	sprites:addQuad("laser2", 15, 1, 1, 16)
-	sprites:addQuad("asteroid_01", 1, 23, 13, 5)
-	sprites:addQuad("asteroid_02", 1, 30, 10, 10)
+	sprites:addQuad("asteroid1", 1, 23, 13, 5, 6, 2.5)
+	sprites:addQuad("asteroid2", 1, 30, 10, 10, 5, 5)
+	sprites:addQuad("asteroid3", 1, 42, 14, 23, 7, 11)
 
 	ship = Ship("ship", sprites)
 	laser1 = Laser("laser1", sprites, ship)
@@ -33,6 +35,8 @@ function love.load()
 	root:add(ship)
 	ship:add(laser1)
 	ship:add(laser2)
+
+	root:add(Asteroid(sprites, ship))
 end
 
 

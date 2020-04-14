@@ -2,7 +2,6 @@ Node = require "node"
 local Laser = Node:extend()
 
 function Laser:new(name, sprite, ship)
-	self.super:new(name)
 	self.sprite = sprite
 	self.name = name
 	self.quad = sprite:getQuad(self.name)
@@ -16,6 +15,7 @@ function Laser:new(name, sprite, ship)
 	end
 	self.ship = ship
 
+	self.position = Vector()
 	self.scale = Vector(5, 5)
 end
 
