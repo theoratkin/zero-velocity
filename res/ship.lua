@@ -9,8 +9,14 @@ function Ship:new(name, sprite)
 	self.quad = sprite:getQuad(self.name)
 	self.rotationspeed = 10
 	self.angle = math.rad(180)
+	self.children = {}
 
 	self.scale = Vector(5, 5)
+
+	self.position = Vector(
+		love.graphics:getWidth() / 2,
+		love.graphics:getHeight() / 2
+	)
 end
 
 
@@ -31,19 +37,26 @@ function Ship:update(dt)
 		end
 	end
 
-	if love.keyboard.isScancodeDown("right") or axis > 0 then
+	if  love.keyboard.isScancodeDown("right") or
+	    love.keyboard.isScancodeDown("d") or
+		axis > 0
+	then
 		self:rotate(self.rotationspeed * dt)
 	end
-	if love.keyboard.isScancodeDown("left") or axis < 0 then
+
+	if  love.keyboard.isScancodeDown("left") or
+	    love.keyboard.isScancodeDown("a") or
+		axis < 0
+	then
 		self:rotate(self.rotationspeed * -dt)
 	end
 
 	if love.keyboard.isScancodeDown("space") or fireDown then
-		self:get("laser1").active = true 
-		self:get("laser2").active = true
+		self.children[1].active = true 
+		self.children[2].active = true 
 	else
-		self:get("laser1").active = false
-		self:get("laser2").active = false
+		self.children[1].active = false
+		self.children[2].active = false
 	end
 
 	self.position = Vector(

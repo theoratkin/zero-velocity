@@ -21,23 +21,12 @@ function Node:rotate(angle)
 end
 
 function Node:translate(position)
-	self.position.x = self.position.x + position.x
-	self.position.y = self.position.y + position.y
-end
-
-function Node:translate(x, y)
-	self.position.x = self.position.x + x
-	self.position.y = self.position.y + y
+	self.position = self.position + position
 end
 
 function Node:scale(scale)
 	self.scale.x = self.scale.x + scale.x
 	self.scale.y = self.scale.y + scale.y
-end
-
-function Node:scale(x, y)
-	self.scale.x = self.scale.x + x
-	self.scale.y = self.scale.y + y
 end
 
 
