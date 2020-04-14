@@ -2,7 +2,7 @@ Sprite   = require "sprite"
 Node     = require "node"
 Ship     = require "ship"
 Laser    = require "laser"
-Asteroid = require "asteroid"
+AsteroidManager = require "asteroid_manager"
 
 
 function love.load()
@@ -36,7 +36,7 @@ function love.load()
 	ship:add(laser1)
 	ship:add(laser2)
 
-	root:add(Asteroid(sprites, ship))
+	asteroids = AsteroidManager(root, sprites, ship)
 end
 
 
@@ -46,12 +46,13 @@ function love.keypressed(key, scancode, isrepeat)
 		love.event.quit()
 		return
 	end
-	root:keypressed(key, scancode, isrepeat);
+	root:keypressed(key, scancode, isrepeat)
 end
 
 
 function love.update(dt)
-	root:update(dt);
+	asteroids:update(dt)
+	root:update(dt)
 end
 
 

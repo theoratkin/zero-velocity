@@ -1,0 +1,48 @@
+Node     = require "node"
+Asteroid = require "asteroid"
+local AsteroidManager = Node:extend()
+
+
+local Milestones = {
+	{ time = 0,   min = 1, max = 1,  reached = false},
+	{ time = 3,   min = 1, max = 2,  reached = false},
+	{ time = 5,   min = 1, max = 3,  reached = false},
+	{ time = 10,  min = 1, max = 4,  reached = false},
+	{ time = 20,  min = 2, max = 4,  reached = false},
+	{ time = 40,  min = 2, max = 6,  reached = false},
+	{ time = 60,  min = 4, max = 10, reached = false},
+}
+
+
+function AsteroidManager:new(root, sprites, ship)
+	self.root = root
+	self.sprites = sprites
+	self.ship = ship
+	self.timepassed = 0
+end
+
+
+function AsteroidManager:addAsteroids(count)
+	print("Creating " .. count .. " asteroids.")
+	for i = 0, count do
+		self.root:add(Asteroid(self.sprites, self.ship))
+	end
+end
+
+
+function AsteroidManager:update(dt)
+	self.timepassed = self.timepassed + dt
+	for i, milestone in pairs(Milestones) do
+		if  milestone.time < self.timepassed and
+		    milestone.reached == false
+		then
+			milestone.reached = true
+			count = love.math.random(milestone.min, milestone.max)
+			print("Milestone #" .. i .. " reached.")
+			self:addAsteroids(count)
+		end
+	end
+end
+
+
+return AsteroidManager
