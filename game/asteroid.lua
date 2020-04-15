@@ -2,7 +2,7 @@ Node = require "node"
 local Asteroid = Node:extend()
 
 function Asteroid:new(sprite, ship, world)
-	self.index = love.math.random(1, 3)
+	self.index = love.math.random(1, 9)
 	self.name = "asteroid" .. self.index
 	self.sprite = sprite
 	self.quad = self.sprite:getQuad(self.name)
