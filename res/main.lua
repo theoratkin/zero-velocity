@@ -25,6 +25,7 @@ function love.load()
 	world:setCallbacks(beginContact)
 
 	ui = UI()
+	ui:setWinCallback(onWin)
 	root = Node(nil)
 
 	sprites = Sprite("sprites.png")
@@ -35,7 +36,7 @@ function love.load()
 	sprites:addQuad("asteroid2", 1, 30, 10, 10, 5, 5)
 	sprites:addQuad("asteroid3", 1, 42, 14, 23, 7, 11)
 
-	ship = Ship("ship", sprites, world)
+	ship = Ship("ship", sprites, world, ui)
 	asteroids = AsteroidManager(sprites, ship, world, ui)
 	laser = Laser("laser", sprites, ship, asteroids, ui)
 	root:add(ship)
@@ -52,6 +53,13 @@ function onGameOver()
 	asteroids:onGameOver()
 	gameOver = true
 	print("Game over!")
+end
+
+
+function onWin()
+	ship:setActive(false)
+	asteroids:reset()
+	ui:setState("win")
 end
 
 
