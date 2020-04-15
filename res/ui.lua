@@ -13,6 +13,7 @@ function UI:new()
 	self.state = "title"
 	self.score = 0
 	self.font = love.graphics.setNewFont("PressStart2P-Regular.ttf", 20)
+	self.overheating = 0
 end
 
 
@@ -26,6 +27,11 @@ end
 
 function UI:getState()
 	return self.state
+end
+
+
+function UI:setOverheating(val)
+	self.overheating = val
 end
 
 
@@ -62,6 +68,7 @@ function UI:draw()
 	
 	if self.state == "game" then
 		love.graphics.print("Score: " .. self.score, 5, 5)
+		love.graphics.print("Overheating: " .. math.floor(self.overheating), 5, 5 + self.font:getHeight())
 	end
 
 	if self.state == "gameover" then

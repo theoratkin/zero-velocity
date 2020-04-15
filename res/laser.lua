@@ -3,7 +3,7 @@ Vector = require "vector"
 local Laser = Node:extend()
 
 
-function Laser:new(name, sprite, ship, asteroid_manager)
+function Laser:new(name, sprite, ship, asteroid_manager, ui)
 	self.sprite = sprite
 	self.name = name
 	self.quad = sprite:getQuad(self.name)
@@ -14,6 +14,12 @@ function Laser:new(name, sprite, ship, asteroid_manager)
 	self.quad.oy = self.oy
 	self.ship = ship
 	self.asteroid_manager = asteroid_manager
+	self.overheating = 0
+	self.overheating_speed = 50
+	self.cooling_speed = 200
+	self.overheat_cooling_speed = 100
+	self.overheat = false
+	self.ui = ui
 
 	self.position = Vector()
 	self.scale = Vector(5, 5)
@@ -30,6 +36,27 @@ end
 
 
 function Laser:update(dt)
+	-- Overheating
+	if not self.active then
+		if self.overheating > 0 then
+			local speed = self.cooling_speed
+			if self.overheat then speed = self.overheat_cooling_speed end
+			self.overheating = self.overheating - dt * speed
+		else
+			self.overheat = false
+			self.overheating = 0
+		end
+		ui:setOverheating(self.overheating)
+		return
+	else
+		if self.overheating >= 100 or self.overheat then
+			self:onOverheating()
+			return
+		end
+		self.overheating = self.overheating + dt * self.overheating_speed
+		ui:setOverheating(self.overheating)
+	end
+
 	self.rotation = self.parent.rotation
 	if self.prevrotation == self.rotation then
 		return
@@ -61,6 +88,11 @@ end
 function Laser:setActive(state)
 	self.active = state
 	self.body:setActive(state)
+end
+
+
+function Laser:onOverheating()
+	self.overheat = true
 end
 
 
