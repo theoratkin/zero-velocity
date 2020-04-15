@@ -15,7 +15,7 @@ function Laser:new(name, sprite, ship, asteroid_manager, ui)
 	self.ship = ship
 	self.asteroid_manager = asteroid_manager
 	self.overheating = 0
-	self.overheating_speed = 50
+	self.overheating_speed = 100
 	self.cooling_speed = 200
 	self.overheat_cooling_speed = 100
 	self.overheat = false
