@@ -17,26 +17,45 @@ function love.load()
 			minheight = 600
 		}
 	)
+	love.graphics.setBackgroundColor(0, 0, 0)
+
+	love.physics.setMeter(20)
+	world = love.physics.newWorld(0, 0, true)
+	world:setCallbacks(beginContact)
 
 	root = Node(nil)
 
 	sprites = Sprite("sprites.png")
 
 	sprites:addQuad("ship", 1, 1, 12, 20, 6, 7)
-	sprites:addQuad("laser1", 15, 1, 1, 16)
-	sprites:addQuad("laser2", 15, 1, 1, 16)
+	sprites:addQuad("laser", 15, 1, 12, 15)
 	sprites:addQuad("asteroid1", 1, 23, 13, 5, 6, 2.5)
 	sprites:addQuad("asteroid2", 1, 30, 10, 10, 5, 5)
 	sprites:addQuad("asteroid3", 1, 42, 14, 23, 7, 11)
 
-	ship = Ship("ship", sprites)
-	laser1 = Laser("laser1", sprites, ship)
-	laser2 = Laser("laser2", sprites, ship)
+	ship = Ship("ship", sprites, world)
+	asteroids = AsteroidManager(sprites, ship, world)
+	laser = Laser("laser", sprites, ship, asteroids)
 	root:add(ship)
-	ship:add(laser1)
-	ship:add(laser2)
+	ship:add(laser)
 
-	asteroids = AsteroidManager(root, sprites, ship)
+	ship:setGameOverCallback(onGameOver)
+end
+
+
+function onGameOver()
+	asteroids:reset()
+	print("Game over!")
+end
+
+
+function beginContact(a, b, contact)
+	ship:onContact(a, b, contact)
+	laser:onContact(a, b, contact)
+end
+
+
+function love.resize(w, h)
 end
 
 
@@ -51,6 +70,7 @@ end
 
 
 function love.update(dt)
+	world:update(dt)
 	asteroids:update(dt)
 	root:update(dt)
 end
@@ -58,4 +78,5 @@ end
 
 function love.draw()
 	root:draw()
+	asteroids:draw()
 end

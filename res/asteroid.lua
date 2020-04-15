@@ -1,13 +1,22 @@
 Node = require "node"
 local Asteroid = Node:extend()
 
-function Asteroid:new(sprite, ship)
+function Asteroid:new(sprite, ship, world)
 	self.index = love.math.random(1, 3)
 	self.name = "asteroid" .. self.index
 	self.sprite = sprite
 	self.quad = self.sprite:getQuad(self.name)
 	self.scale = Vector(5, 5)
 	self.ship = ship
+
+	self.body = love.physics.newBody(
+		world,
+		ship.position.x, ship.position.y,
+		"dynamic"
+	)
+	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
+	self.fixture = love.physics.newFixture(self.body, self.shape)
+
 	self:reset()
 end
 
@@ -26,19 +35,35 @@ function Asteroid:reset()
 	local diag = math.sqrt(w * w + h * h) / 2;
 	local distance = love.math.random(diag + 50, diag + 300)
 	self.position = self.ship.position + self.dir * distance
+	self.resetbody = true
 
 	self.speed = -love.math.random(50, 80)
 end
 
 
 function Asteroid:update(dt)
+	if self.resetbody then
+		self.resetbody = false
+		self.body:setPosition(self.position.x, self.position.y)
+	end
 	self:rotate(self.rotationspeed * dt)
-	self:translate(self.dir * dt * self.speed)
+	--self:translate(self.dir * dt * self.speed)
+	--self.body:setPosition(self.position.x, self.position.y)
+	self.body:setLinearVelocity(self.dir.x * self.speed, self.dir.y * self.speed)
+	self.position.x = self.body:getX()
+	self.position.y = self.body:getY()
+	self.body:setAngle(self.rotation)
 end
 
 
 function Asteroid:draw()
 	self:drawcall(self.sprite, self.quad)
+end
+
+
+function Asteroid:destroy()
+	self.body:destroy()
+	self.body:release()
 end
 
 

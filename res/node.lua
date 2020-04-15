@@ -46,9 +46,13 @@ function Node:add(node)
 end
 
 
-function Node:remove(name)
-	self.children[name]:setParent(nil)
-	table.remove(self.children, self:get(name))
+function Node:remove(node)
+	node:setParent(nil)
+	for k,v in pairs(self.children) do
+		if v == node then
+			table.remove(self.children, k)
+		end
+	end
 end
 
 

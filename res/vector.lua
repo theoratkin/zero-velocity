@@ -31,6 +31,11 @@ function Vector:__mul(other)
 end
 
 
+function Vector:__div(other)
+	return Vector(self.x / other, self.y / other)
+end
+
+
 function Vector:__tostring()
 	return "(" .. self.x .. ", " .. self.y .. ")"
 end

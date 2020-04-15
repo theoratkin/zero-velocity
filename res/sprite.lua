@@ -24,6 +24,8 @@ function Sprite:addQuad(name, x, y, h, w, ox, oy)
 		quad = love.graphics.newQuad(
 			x, y, h, w, self.image:getWidth(), self.image:getHeight()
 		),
+		x = x, y = y,
+		w = w, h = h,
 		ox = ox or 0,
 		oy = oy or 0
 	}
