@@ -19,6 +19,7 @@ function Laser:new(name, sprite, ship, asteroid_manager, ui)
 	self.cooling_speed = 200
 	self.overheat_cooling_speed = 100
 	self.overheat = false
+	self.fuel_consumption_rate = 10
 	self.ui = ui
 
 	self.position = Vector()
@@ -55,6 +56,7 @@ function Laser:update(dt)
 		end
 		self.overheating = self.overheating + dt * self.overheating_speed
 		ui:setOverheating(self.overheating)
+		ui:reduceScore(self.fuel_consumption_rate * dt)
 	end
 
 	self.rotation = self.parent.rotation

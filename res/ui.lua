@@ -8,12 +8,23 @@ author = "by Theogen Ratkin"
 press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
+task = 250
+taskDesc = "Mine " .. task .. " fuel to escape the Black Hole!"
+
+winMessage1 = "Congratulations!"
+winMessage2 = "You have escaped the Black Hole and you are save now."
+winMessage3 = "... or are you?"
+
+gameJam = "This game was made for Weekly Game Jam #144 in less than 48 hours."
+madeWithLove = "Made with LÖVE: https://love2d.org"
+fontUsed = "Font used: PressStart2P by CodeMan38"
+
 
 function UI:new()
 	self.state = "title"
-	self.score = 0
 	self.font = love.graphics.setNewFont("PressStart2P-Regular.ttf", 20)
 	self.overheating = 0
+	self:resetScore()
 end
 
 
@@ -37,11 +48,35 @@ end
 
 function UI:addScore(score)
 	self.score = self.score + score
+	if self.score >= task then
+		print("Game won!")
+		if self.winCallback ~= nil then
+			self.winCallback()
+		end
+	end
+end
+
+
+function UI:reduceScore(score)
+	self.score = self.score - score
+	if self.score < 0 then
+		self.score = 0
+	end
 end
 
 
 function UI:resetScore()
-	self.score = 0
+	self.score = 200
+end
+
+
+function UI:getScore()
+	return self.score
+end
+
+
+function UI:setWinCallback(func)
+	self.winCallback = func
 end
 
 
@@ -54,31 +89,43 @@ function UI:update(dt)
 end
 
 
+function UI:print_at_center(text, height)
+	local center = self:getCenter()
+	local width = self.font:getWidth(text) / 2
+		love.graphics.print(text, center.x - width, center.y + height)
+end
+
+
 function UI:draw()
 	local center = self:getCenter()
 	local width = 0
 	if self.state == "title" then
-		width = self.font:getWidth(gameName) / 2
-		love.graphics.print(gameName, center.x - width, center.y - 100)
-		width = self.font:getWidth(author) / 2
-		love.graphics.print(author, center.x - width, center.y - 50)
-		width = self.font:getWidth(press2Start) / 2
-		love.graphics.print(press2Start, center.x - width, center.y + 50)
+		self:print_at_center(gameName, -100)
+		self:print_at_center(author, -50)
+		self:print_at_center(taskDesc, 50)
+		self:print_at_center(press2Start, 100)
 	end
 	
+	local score = "Fuel: " .. math.floor(self.score) .. " (" .. math.floor(self.score/task*100) .. "%)"
 	if self.state == "game" then
-		love.graphics.print("Score: " .. self.score, 5, 5)
+		love.graphics.print(score, 5, 5)
 		love.graphics.print("Overheating: " .. math.floor(self.overheating), 5, 5 + self.font:getHeight())
 	end
 
 	if self.state == "gameover" then
-		width = self.font:getWidth("Game Over") / 2
-		love.graphics.print("Game Over", center.x - width, center.y - 100)
-		local score = "Score: " .. self.score
-		width = self.font:getWidth(score) / 2
-		love.graphics.print(score, center.x - width, center.y - 50)
-		width = self.font:getWidth(press2Restart) / 2
-		love.graphics.print(press2Restart, center.x - width, center.y + 50)
+		self:print_at_center("Game Over", -100)
+		self:print_at_center(score, -50)
+		self:print_at_center(press2Restart, 50)
+	end
+
+	if self.state == "win" then
+		self:print_at_center(winMessage1, -200)
+		self:print_at_center(winMessage2, -150)
+		self:print_at_center(winMessage3, -100)
+
+		self:print_at_center(gameJam, 100)
+		self:print_at_center(madeWithLove, 150)
+		self:print_at_center(fontUsed, 200)
 	end
 end
 

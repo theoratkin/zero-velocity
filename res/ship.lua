@@ -2,7 +2,7 @@ Node = require "node"
 local Ship = Node:extend()
 
 
-function Ship:new(name, sprite, world)
+function Ship:new(name, sprite, world, ui)
 	self.super:new(name)
 	self.name = name
 	self.sprite = sprite 
@@ -12,6 +12,7 @@ function Ship:new(name, sprite, world)
 	self.children = {}
 	self.pauseState = true
 	self.active = false
+	self.ui = ui
 
 	self.scale = Vector(5, 5)
 
@@ -38,6 +39,13 @@ end
 function Ship:update(dt)
 	if self.pauseState then
 		return
+	end
+	if not self.active then
+		self.body:setActive(false)
+		self.children[1]:setActive(false)
+		return
+	else
+		self.body:setActive(true)
 	end
 	local joystick = love.joystick.getJoysticks()[1]
 	local axis = 0
@@ -70,7 +78,7 @@ function Ship:update(dt)
 	end
 
 	if love.keyboard.isScancodeDown("space") or fireDown then
-		if not self.children[1].overheat then
+		if not self.children[1].overheat and ui:getScore() ~= 0 then
 			self.children[1]:setActive(true)
 		else
 			self.children[1]:setActive(false)
