@@ -70,7 +70,11 @@ function Ship:update(dt)
 	end
 
 	if love.keyboard.isScancodeDown("space") or fireDown then
-		self.children[1]:setActive(true)
+		if not self.children[1].overheat then
+			self.children[1]:setActive(true)
+		else
+			self.children[1]:setActive(false)
+		end
 	else
 		self.children[1]:setActive(false)
 	end
