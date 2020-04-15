@@ -109,7 +109,8 @@ function UI:draw()
 	local score = "Fuel: " .. math.floor(self.score) .. " (" .. math.floor(self.score/task*100) .. "%)"
 	if self.state == "game" then
 		love.graphics.print(score, 5, 5)
-		love.graphics.print("Overheating: " .. math.floor(self.overheating), 5, 5 + self.font:getHeight())
+		local overheating = "Overheating: " .. math.floor(self.overheating) .. "%"
+		love.graphics.print(overheating, 5, 5 + self.font:getHeight())
 	end
 
 	if self.state == "gameover" then
