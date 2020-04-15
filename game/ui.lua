@@ -16,7 +16,7 @@ winMessage2 = "You have escaped the Black Hole and you are save now."
 winMessage3 = "... or are you?"
 
 gameJam = "This game was made for Weekly Game Jam #144 in less than 48 hours."
-madeWithLove = "Made with LÖVE: https://love2d.org"
+madeWithLove = "Made with LÖVE: love2d.org"
 fontUsed = "Font used: PressStart2P by CodeMan38"
 
 
