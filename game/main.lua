@@ -52,6 +52,7 @@ function love.load()
 
 	gameOver = false
 	gameOverTimer = 0
+	gameWon = false
 
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
@@ -71,6 +72,7 @@ function onWin()
 	ship:setActive(false)
 	asteroids:reset()
 	ui:setState("win")
+	gameWon = true
 end
 
 
@@ -141,7 +143,13 @@ end
 
 
 function love.draw()
+	if gameWon then
+		love.graphics.setColor(0.7, 0.7, 0.7, 1)
+	end
 	root:draw()
 	asteroids:draw()
+	if gameWon then
+		love.graphics.setColor(1, 1, 1, 1)
+	end
 	ui:draw()
 end
