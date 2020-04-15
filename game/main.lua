@@ -104,6 +104,7 @@ function love.keypressed(key, scancode, isrepeat)
 	if fireDown() and (ui:getState() == "title" or ui:getState() == "gameover") then
 		ui:resetScore()
 		ui:setState("game")
+		ship.ignorefirebutton = true
 		ship:pause(false)
 		ship:setActive(true)
 		asteroids:pause(false)
