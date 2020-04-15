@@ -13,6 +13,18 @@ local Milestones = {
 	{ time = 60,  min = 4, max = 10, reached = false},
 }
 
+local AsteroidScores = {
+	asteroid1 = 50,
+	asteroid2 = 100,
+	asteroid3 = 150,
+	asteroid4 = 300,
+	asteroid5 = 200,
+	asteroid6 = 150,
+	asteroid7 = 130,
+	asteroid8 = 120,
+	asteroid9 = 120,
+}
+
 
 function AsteroidManager:new(sprites, ship, world, ui)
 	self.sprites = sprites
@@ -68,7 +80,8 @@ function AsteroidManager:onLaserContact(fixture)
 	for i, asteroid in pairs(self.asteroids) do
 		if asteroid.fixture == fixture then
 			self.sound:play()
-			ui:addScore(100)
+			local score = AsteroidScores[asteroid.name]
+			ui:addScore(score)
 			asteroid:reset()
 		end
 	end

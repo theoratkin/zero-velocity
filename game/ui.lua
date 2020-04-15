@@ -8,7 +8,7 @@ author = "by Theogen Ratkin"
 press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
-task = 250
+task = 10000
 taskDesc = "Mine " .. task .. " fuel to escape the Black Hole!"
 
 winMessage1 = "Congratulations!"
