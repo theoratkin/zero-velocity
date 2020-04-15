@@ -28,7 +28,7 @@ function Ship:new(name, sprite, world, ui)
 		self.position.y,
 		"static"
 	)
-	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
+	self.shape = love.physics.newRectangleShape(self.quad.w * 2, self.quad.h * 2)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
 	self.fixture:setSensor(true)
 
