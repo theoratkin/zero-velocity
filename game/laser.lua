@@ -36,6 +36,7 @@ function Laser:new(name, sprite, ship, asteroid_manager, ui)
 
 	self.sound = love.audio.newSource("res/laser.ogg", "static")
 	self.sound:setLooping(true)
+	self.overheating_sound = love.audio.newSource("res/overheating.ogg", "static")
 end
 
 
@@ -103,6 +104,7 @@ end
 
 function Laser:onOverheating()
 	self.overheat = true
+	self.overheating_sound:play()
 end
 
 
