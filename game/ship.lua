@@ -7,7 +7,7 @@ function Ship:new(name, sprite, world, ui)
 	self.name = name
 	self.sprite = sprite 
 	self.quad = sprite:getQuad(self.name)
-	self.rotationspeed = 10
+	self.rotationspeed = 7
 	self.angle = math.rad(180)
 	self.children = {}
 	self.pauseState = true
