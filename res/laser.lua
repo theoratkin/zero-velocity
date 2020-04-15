@@ -25,6 +25,7 @@ function Laser:new(name, sprite, ship, asteroid_manager)
 	)
 	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
+	self.fixture:setSensor(true)
 end
 
 
@@ -71,6 +72,9 @@ end
 
 
 function Laser:onContact(a, b, contact)
+	if self.ship.pauseState then
+		return
+	end
 	if a == self.fixture or b == self.fixture then
 		--print("Something touched laser!")
 		if a == self.fixture then

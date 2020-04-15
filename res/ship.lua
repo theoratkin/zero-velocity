@@ -10,6 +10,8 @@ function Ship:new(name, sprite, world)
 	self.rotationspeed = 10
 	self.angle = math.rad(180)
 	self.children = {}
+	self.pauseState = true
+	self.active = false
 
 	self.scale = Vector(5, 5)
 
@@ -34,6 +36,9 @@ end
 
 
 function Ship:update(dt)
+	if self.pauseState then
+		return
+	end
 	local joystick = love.joystick.getJoysticks()[1]
 	local axis = 0
 	local fireDown = false
@@ -83,10 +88,23 @@ end
 
 
 function Ship:draw()
+	if not self.active then
+		return
+	end
 	for k,v in pairs(self.children) do
 		v:draw()
 	end
 	self:drawcall(self.sprite, self.quad)
+end
+
+
+function Ship:setActive(state)
+	self.active = state
+end
+
+
+function Ship:pause(state)
+	self.pauseState = state
 end
 
 
@@ -100,6 +118,10 @@ function Ship:onContact(a, b, contact)
 		if a == self.children[1].fixture or b == self.children[1].fixture then
 			return
 		end
+		if self.pauseState then
+			return
+		end
+		self.pauseState = true
 		if self.onGameOver ~= nil then
 			self.onGameOver()
 		end
