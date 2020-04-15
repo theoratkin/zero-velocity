@@ -79,8 +79,8 @@ function Laser:update(dt)
 	--self.position.y = translated.y * cs - translated.x * sn + o.y
 
 	local bodypos = Vector()
-	bodypos.x = pos.x + cs * 70
-	bodypos.y = pos.y + sn * 70
+	bodypos.x = pos.x + cs * 120
+	bodypos.y = pos.y + sn * 120
 
 	--self.position.x = pos.x - o.x * (cs - sn) - o.y * (cs - sn)
 	--self.position.y = pos.y - o.x * (sn + cs) - o.y * (sn + cs)
