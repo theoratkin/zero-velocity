@@ -8,6 +8,7 @@ function Asteroid:new(sprite, ship, world)
 	self.quad = self.sprite:getQuad(self.name)
 	self.scale = Vector(5, 5)
 	self.ship = ship
+	self.pauseState = false
 
 	self.body = love.physics.newBody(
 		world,
@@ -46,10 +47,17 @@ function Asteroid:update(dt)
 		self.resetbody = false
 		self.body:setPosition(self.position.x, self.position.y)
 	end
+	if self.pauseState then
+		self.body:setLinearVelocity(0, 0)
+		self.body:setActive(false)
+		return
+	else
+		self.body:setActive(true)
+		self.body:setLinearVelocity(self.dir.x * self.speed, self.dir.y * self.speed)
+	end
 	self:rotate(self.rotationspeed * dt)
 	--self:translate(self.dir * dt * self.speed)
 	--self.body:setPosition(self.position.x, self.position.y)
-	self.body:setLinearVelocity(self.dir.x * self.speed, self.dir.y * self.speed)
 	self.position.x = self.body:getX()
 	self.position.y = self.body:getY()
 	self.body:setAngle(self.rotation)
@@ -58,6 +66,11 @@ end
 
 function Asteroid:draw()
 	self:drawcall(self.sprite, self.quad)
+end
+
+
+function Asteroid:pause(state)
+	self.pauseState = state
 end
 
 

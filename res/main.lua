@@ -3,6 +3,7 @@ Node     = require "node"
 Ship     = require "ship"
 Laser    = require "laser"
 AsteroidManager = require "asteroid_manager"
+UI       = require "ui"
 
 
 function love.load()
@@ -23,6 +24,7 @@ function love.load()
 	world = love.physics.newWorld(0, 0, true)
 	world:setCallbacks(beginContact)
 
+	ui = UI()
 	root = Node(nil)
 
 	sprites = Sprite("sprites.png")
@@ -34,17 +36,21 @@ function love.load()
 	sprites:addQuad("asteroid3", 1, 42, 14, 23, 7, 11)
 
 	ship = Ship("ship", sprites, world)
-	asteroids = AsteroidManager(sprites, ship, world)
+	asteroids = AsteroidManager(sprites, ship, world, ui)
 	laser = Laser("laser", sprites, ship, asteroids)
 	root:add(ship)
 	ship:add(laser)
 
 	ship:setGameOverCallback(onGameOver)
+
+	gameOver = false
+	gameOverTimer = 0
 end
 
 
 function onGameOver()
-	asteroids:reset()
+	asteroids:onGameOver()
+	gameOver = true
 	print("Game over!")
 end
 
@@ -59,10 +65,29 @@ function love.resize(w, h)
 end
 
 
+function fireDown()
+	local joystick = love.joystick.getJoysticks()[1]
+	local fireDown = false
+	if joystick ~= nil then
+		fireDown = joystick:isDown(1)
+	end
+
+	return love.keyboard.isScancodeDown("space") or fireDown
+end
+
+
 function love.keypressed(key, scancode, isrepeat)
 	-- Exit when Escape or Q is pressed.
 	if scancode == "escape" or scancode == "q" then
 		love.event.quit()
+		return
+	end
+	if fireDown() and (ui:getState() == "title" or ui:getState() == "gameover") then
+		ui:resetScore()
+		ui:setState("game")
+		ship:pause(false)
+		ship:setActive(true)
+		asteroids:pause(false)
 		return
 	end
 	root:keypressed(key, scancode, isrepeat)
@@ -70,13 +95,26 @@ end
 
 
 function love.update(dt)
+	if gameOver then
+		gameOverTimer = gameOverTimer + dt
+	end
+	if gameOver and gameOverTimer >= 1.0 then
+		gameOver = false
+		gameOverTimer = 0
+		ui:setState("gameover")
+		ship:setActive(false)
+		asteroids:reset()
+	end
+
 	world:update(dt)
 	asteroids:update(dt)
 	root:update(dt)
+	ui:update(dt)
 end
 
 
 function love.draw()
 	root:draw()
 	asteroids:draw()
+	ui:draw()
 end
