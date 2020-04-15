@@ -21,6 +21,7 @@ function AsteroidManager:new(sprites, ship, world, ui)
 	self.world = world
 	self.asteroids = {}
 	self.pauseState = true 
+	self.sound = love.audio.newSource("res/asteroid_explosion.ogg", "static")
 end
 
 
@@ -66,6 +67,7 @@ end
 function AsteroidManager:onLaserContact(fixture)
 	for i, asteroid in pairs(self.asteroids) do
 		if asteroid.fixture == fixture then
+			self.sound:play()
 			ui:addScore(100)
 			asteroid:reset()
 		end

@@ -29,6 +29,8 @@ function Ship:new(name, sprite, world, ui)
 	)
 	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
+
+	self.sound = love.audio.newSource("res/ship_explosion.ogg", "static")
 end
 
 
@@ -134,7 +136,9 @@ function Ship:onContact(a, b, contact)
 			return
 		end
 		self.pauseState = true
+		self.children[1].sound:pause()
 		if self.onGameOver ~= nil then
+			self.sound:play()
 			self.onGameOver()
 		end
 	end

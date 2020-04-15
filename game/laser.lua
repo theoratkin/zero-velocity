@@ -33,6 +33,9 @@ function Laser:new(name, sprite, ship, asteroid_manager, ui)
 	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
 	self.fixture:setSensor(true)
+
+	self.sound = love.audio.newSource("res/laser.ogg", "static")
+	self.sound:setLooping(true)
 end
 
 
@@ -90,6 +93,11 @@ end
 function Laser:setActive(state)
 	self.active = state
 	self.body:setActive(state)
+	if state then
+		self.sound:play()
+	else
+		self.sound:pause()
+	end
 end
 
 

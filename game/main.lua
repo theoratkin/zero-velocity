@@ -46,6 +46,10 @@ function love.load()
 
 	gameOver = false
 	gameOverTimer = 0
+
+	music = love.audio.newSource("res/music.ogg", "stream")
+	music:setLooping(true)
+	music:play()
 end
 
 
@@ -89,6 +93,13 @@ function love.keypressed(key, scancode, isrepeat)
 	if scancode == "escape" or scancode == "q" then
 		love.event.quit()
 		return
+	end
+	if scancode == "m" then
+		if music:isPlaying() then
+			music:pause()
+		else
+			music:play()
+		end
 	end
 	if fireDown() and (ui:getState() == "title" or ui:getState() == "gameover") then
 		ui:resetScore()
