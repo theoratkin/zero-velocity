@@ -30,6 +30,7 @@ function Ship:new(name, sprite, world, ui)
 	)
 	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
+	self.fixture:setSensor(true)
 
 	self.sound = love.audio.newSource("res/ship_explosion.ogg", "static")
 end
