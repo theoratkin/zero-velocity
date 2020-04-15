@@ -2,7 +2,7 @@ Node = require "node"
 local Ship = Node:extend()
 
 
-function Ship:new(name, sprite)
+function Ship:new(name, sprite, world)
 	self.super:new(name)
 	self.name = name
 	self.sprite = sprite 
@@ -17,6 +17,15 @@ function Ship:new(name, sprite)
 		love.graphics:getWidth() / 2,
 		love.graphics:getHeight() / 2
 	)
+
+	self.body = love.physics.newBody(
+		world,
+		self.position.x,
+		self.position.y,
+		"static"
+	)
+	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
+	self.fixture = love.physics.newFixture(self.body, self.shape)
 end
 
 
@@ -39,6 +48,8 @@ function Ship:update(dt)
 
 	if  love.keyboard.isScancodeDown("right") or
 	    love.keyboard.isScancodeDown("d") or
+	    love.keyboard.isScancodeDown("l") or
+	    love.keyboard.isScancodeDown(";") or
 		axis > 0
 	then
 		self:rotate(self.rotationspeed * dt)
@@ -46,23 +57,24 @@ function Ship:update(dt)
 
 	if  love.keyboard.isScancodeDown("left") or
 	    love.keyboard.isScancodeDown("a") or
+	    love.keyboard.isScancodeDown("h") or
+	    love.keyboard.isScancodeDown("j") or
 		axis < 0
 	then
 		self:rotate(self.rotationspeed * -dt)
 	end
 
 	if love.keyboard.isScancodeDown("space") or fireDown then
-		self.children[1].active = true 
-		self.children[2].active = true 
+		self.children[1]:setActive(true)
 	else
-		self.children[1].active = false
-		self.children[2].active = false
+		self.children[1]:setActive(false)
 	end
 
 	self.position = Vector(
 		love.graphics:getWidth() / 2,
 		love.graphics:getHeight() / 2
 	)
+	self.body:setAngle(self.rotation)
 
 	for k,v in pairs(self.children) do
 		v:update(dt)
@@ -75,6 +87,23 @@ function Ship:draw()
 		v:draw()
 	end
 	self:drawcall(self.sprite, self.quad)
+end
+
+
+function Ship:setGameOverCallback(func)
+	self.onGameOver = func
+end
+
+
+function Ship:onContact(a, b, contact)
+	if a == self.fixture or b == self.fixture then
+		if a == self.children[1].fixture or b == self.children[1].fixture then
+			return
+		end
+		if self.onGameOver ~= nil then
+			self.onGameOver()
+		end
+	end
 end
 
 

@@ -14,18 +14,20 @@ local Milestones = {
 }
 
 
-function AsteroidManager:new(root, sprites, ship)
-	self.root = root
+function AsteroidManager:new(sprites, ship, world)
 	self.sprites = sprites
 	self.ship = ship
 	self.timepassed = 0
+	self.world = world
+	self.asteroids = {}
 end
 
 
 function AsteroidManager:addAsteroids(count)
 	print("Creating " .. count .. " asteroids.")
 	for i = 0, count do
-		self.root:add(Asteroid(self.sprites, self.ship))
+		asteroid = Asteroid(self.sprites, self.ship, world)
+		table.insert(self.asteroids, asteroid)
 	end
 end
 
@@ -42,6 +44,37 @@ function AsteroidManager:update(dt)
 			self:addAsteroids(count)
 		end
 	end
+	for i, asteroid in pairs(self.asteroids) do
+		asteroid:update(dt)
+	end
+end
+
+
+function AsteroidManager:draw()
+	for i, asteroid in pairs(self.asteroids) do
+		asteroid:draw()
+	end
+end
+
+
+function AsteroidManager:onLaserContact(fixture)
+	for i, asteroid in pairs(self.asteroids) do
+		if asteroid.fixture == fixture then
+			asteroid:reset()
+		end
+	end
+end
+
+
+function AsteroidManager:reset()
+	for i, asteroid in pairs(self.asteroids) do
+		asteroid:destroy()
+		self.asteroids[i] = nil
+	end
+	for i, milestone in pairs(Milestones) do
+		milestone.reached = false
+	end
+	self.timepassed = 0
 end
 
 
