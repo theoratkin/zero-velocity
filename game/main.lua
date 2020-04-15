@@ -28,7 +28,7 @@ function love.load()
 	ui:setWinCallback(onWin)
 	root = Node(nil)
 
-	sprites = Sprite("sprites.png")
+	sprites = Sprite("res/sprites.png")
 
 	sprites:addQuad("ship", 1, 1, 12, 20, 6, 7)
 	sprites:addQuad("laser", 15, 1, 12, 15)

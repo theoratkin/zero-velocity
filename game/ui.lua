@@ -22,7 +22,7 @@ fontUsed = "Font used: PressStart2P by CodeMan38"
 
 function UI:new()
 	self.state = "title"
-	self.font = love.graphics.setNewFont("PressStart2P-Regular.ttf", 20)
+	self.font = love.graphics.setNewFont("res/PressStart2P-Regular.ttf", 20)
 	self.overheating = 0
 	self:resetScore()
 end
