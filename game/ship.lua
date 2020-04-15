@@ -13,6 +13,7 @@ function Ship:new(name, sprite, world, ui)
 	self.pauseState = true
 	self.active = false
 	self.ui = ui
+	self.ignorefirebutton = false
 
 	self.scale = Vector(5, 5)
 
@@ -80,12 +81,15 @@ function Ship:update(dt)
 	end
 
 	if love.keyboard.isScancodeDown("space") or fireDown then
-		if not self.children[1].overheat and ui:getScore() ~= 0 then
-			self.children[1]:setActive(true)
-		else
-			self.children[1]:setActive(false)
+		if not self.ignorefirebutton then
+			if not self.children[1].overheat and ui:getScore() ~= 0 then
+				self.children[1]:setActive(true)
+			else
+				self.children[1]:setActive(false)
+			end
 		end
 	else
+		self.ignorefirebutton = false
 		self.children[1]:setActive(false)
 	end
 
