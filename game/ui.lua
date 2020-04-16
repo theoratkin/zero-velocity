@@ -123,13 +123,17 @@ function UI:draw()
 		self:print_at_center(press2Start, 100)
 	end
 
-	local score =
-		"F " .. math.floor(self.score) ..
-		" " .. math.floor(self.score/task*100) .. "%"
+	local score = math.floor(self.score)
+	local scorePerc = math.floor(self.score / task * 100)
 
 	if self.state == "game" then
 		local center = self:getCenter()
-		love.graphics.print(score, center.x - self.font:getWidth(score) / 2, 5)
+		local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
+		love.graphics.print(
+			scoreText,
+			center.x - self.font:getWidth(scoreText) / 2,
+			5
+		)
 
 		local overheating = "Heat " .. math.floor(self.overheating) .. "%"
 		love.graphics.print(
@@ -160,8 +164,9 @@ function UI:draw()
 	end
 
 	if self.state == "gameover" then
+		local scoreText =  "Fuel: " .. score .. " (" ..  scorePerc .. "%)"
 		self:print_at_center("Game Over", -100)
-		self:print_at_center(score, -50)
+		self:print_at_center(scoreText, -50)
 		self:print_at_center(press2Restart, 50)
 	end
 
