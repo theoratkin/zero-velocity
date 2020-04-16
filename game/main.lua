@@ -95,6 +95,7 @@ end
 
 
 function love.resize(w, h)
+	ship:resize(w, h)
 end
 
 

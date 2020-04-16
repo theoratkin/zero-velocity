@@ -40,6 +40,12 @@ function Ship:keypressed(key, scancode, isrepeat)
 end
 
 
+function Ship:resize(w, h)
+	self.position = Vector(w / 2, h / 2)
+	self.body:setPosition(self.position.x, self.position.y)
+end
+
+
 function Ship:update(dt)
 	if self.pauseState then
 		return
@@ -94,10 +100,6 @@ function Ship:update(dt)
 		self.children[1]:setActive(false)
 	end
 
-	self.position = Vector(
-		love.graphics:getWidth() / 2,
-		love.graphics:getHeight() / 2
-	)
 	self.body:setAngle(self.rotation)
 
 	for k,v in pairs(self.children) do
