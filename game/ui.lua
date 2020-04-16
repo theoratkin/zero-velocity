@@ -109,7 +109,7 @@ end
 function UI:print_at_center(text, height)
 	local center = self:getCenter()
 	local width = self.font:getWidth(text) / 2
-		love.graphics.print(text, center.x - width, center.y + height)
+	love.graphics.print(text, center.x - width, center.y + height)
 end
 
 
@@ -123,11 +123,11 @@ function UI:draw()
 		self:print_at_center(press2Start, 100)
 	end
 
-	if self.state == "game" then
-		local score =
-			"F " .. math.floor(self.score) ..
-			" (" .. math.floor(self.score/task*100) .. "%)"
+	local score =
+		"F " .. math.floor(self.score) ..
+		" (" .. math.floor(self.score/task*100) .. "%)"
 
+	if self.state == "game" then
 		local center = self:getCenter()
 		love.graphics.print(score, center.x - self.font:getWidth(score) / 2, 5)
 
