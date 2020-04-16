@@ -3,7 +3,7 @@ Vector = require "vector"
 local UI = Object:extend()
 
 goal = 10000
-scoreMultiplier = 0.2
+scoreMultiplier = 0.3
 countdownTime = 10
 
 gameName = "Zero Velocity"
