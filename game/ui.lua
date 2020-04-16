@@ -125,7 +125,7 @@ function UI:draw()
 
 	local score =
 		"F " .. math.floor(self.score) ..
-		" (" .. math.floor(self.score/task*100) .. "%)"
+		" " .. math.floor(self.score/task*100) .. "%"
 
 	if self.state == "game" then
 		local center = self:getCenter()
