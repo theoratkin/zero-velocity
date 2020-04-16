@@ -3,12 +3,13 @@
 import os
 import subprocess
 
-gamename = 'zerovelocity'
+gamename = 'ZeroVelocity'
 lovever = '11.3'
+gamever = '1.0'
 
 gamedir = './game'
 builddir = './build'
-lovefile = gamename + '.love'
+lovefile = gamename + '-' + gamever + '.love'
 gamewinexec = gamename + '.exe'
 cwd = os.getcwd()
 
@@ -64,7 +65,7 @@ def windows(arch):
         subprocess.run(['cat', loveexec, lovefile], stdout=outfile)
 
     # Zipping the whole thing.
-    zip(lovedir, '../' + gamename + '-win' + arch + '.zip', ['.'])
+    zip(lovedir, '../' + gamename + '-' + gamever + '-win' + arch + '.zip', ['.'])
 
 
 ### Main
