@@ -8,7 +8,7 @@ author = "Theogen Ratkin"
 press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
-task = 210
+task = 10000
 taskDesc = "Mine " .. task .. " fuel to escape the Black Hole!"
 
 winMessage1 = "Congratulations!"
@@ -31,7 +31,7 @@ function UI:new()
 	)
 	self.overheating = 0
 	self:resetScore()
-	self.countdownTime = 0
+	self.countdownTime = 10
 	self.winCountdown = self.countdownTime
 	self.gameWon = false
 	self.fontHeight = self.font:getHeight() * 1.5
