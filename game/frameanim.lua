@@ -1,0 +1,64 @@
+Object = require "classic"
+local FrameAnim = Object:extend()
+
+
+function FrameAnim:new(sprite, size, cols, rows, frames)
+	self.playState = false
+	self.sprite = sprite
+	self.size = size
+	self.frame = 1
+	self.frames = frames
+	self.anim_speed = 10
+
+	local count = 1
+	for x = 0, cols do
+		for y = 0, rows do
+			sprite:addQuad(count, size * y, size * x, size, size)
+			count = count + 1
+		end
+	end
+end
+
+
+function FrameAnim:play()
+	self.playState = true
+end
+
+
+function FrameAnim:setOnAnimEndCallback(func)
+	self.onAnimEndCallback = func
+end
+
+
+function FrameAnim:update(dt)
+	if not self.playState then
+		return
+	end
+	self.frame = self.frame + dt * self.anim_speed
+	if self.frame > self.frames then
+		self.playState = false
+		if self.onAnimEndCallback ~= nil then
+			self.onAnimEndCallback()
+		end
+	end
+end
+
+
+function FrameAnim:draw()
+	if not self.playState then
+		return
+	end
+	x = love.graphics.getWidth() / 2
+	y = love.graphics.getHeight() / 2
+	love.graphics.draw(
+		self.sprite:getImage(),
+		self.sprite:getQuad(math.floor(self.frame)).quad,
+		x, y,
+		0,
+		5, 5,
+		self.size / 2, self.size / 2
+	)
+end
+
+
+return FrameAnim
