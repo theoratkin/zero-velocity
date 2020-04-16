@@ -43,6 +43,8 @@ function UI:new()
 		love.graphics:getWidth() / 2,
 		love.graphics:getHeight() / 2
 	)
+	self.timer = 0
+	self.displayTimer = self.timer
 end
 
 
@@ -101,10 +103,13 @@ end
 function UI:onGameOver()
 	self.gameWon = false
 	self.winCountdown = countdownTime
+	self.displayTimer = self.timer
+	self.timer = 0
 end
 
 
 function UI:update(dt)
+	self.timer = self.timer + dt
 	if self.gameWon then
 		self.winCountdown = self.winCountdown - 1 * dt;
 	end
@@ -193,7 +198,12 @@ function UI:draw()
 	if self.state == "gameover" then
 		local scoreText =  "Fuel: " .. score .. " (" ..  scorePerc .. "%)"
 		self:printAtCenter("Game Over", -100)
-		self:printAtCenter(scoreText, -50)
+		local statsOffset = -40
+		self:printAtCenter(scoreText, statsOffset)
+		self:printAtCenter(
+			"Time: " .. math.floor(self.displayTimer) .. "s",
+			statsOffset + self.fontHeight
+		)
 		self:printAtCenter(press2Restart, 50)
 	end
 
