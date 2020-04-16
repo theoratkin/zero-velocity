@@ -1,9 +1,10 @@
-Sprite   = require "sprite"
-Node     = require "node"
-Ship     = require "ship"
-Laser    = require "laser"
+Sprite  = require "sprite"
+Node = require "node"
+Ship = require "ship"
+Laser = require "laser"
 AsteroidManager = require "asteroid_manager"
-UI       = require "ui"
+UI = require "ui"
+FrameAnim = require "frameanim"
 
 
 function love.load()
@@ -58,6 +59,10 @@ function love.load()
 	music:setLooping(true)
 	music:setVolume(0.7)
 	music:play()
+
+	explosion = Sprite("res/explosion.png")
+	explosion_anim = FrameAnim(explosion, 40, 5, 5, 11)
+	explosion_anim:setOnAnimEndCallback(onExplosionAnimEnd)
 end
 
 
@@ -68,11 +73,17 @@ function onGameOver()
 end
 
 
-function onWin()
-	ship:setActive(false)
+function onExplosionAnimEnd()
 	asteroids:reset()
 	ui:setState("win")
+end
+
+
+function onWin()
 	gameWon = true
+	asteroids:pause()
+	ship:setActive(false)
+	explosion_anim:play()
 end
 
 
@@ -139,6 +150,7 @@ function love.update(dt)
 	asteroids:update(dt)
 	root:update(dt)
 	ui:update(dt)
+	explosion_anim:update(dt)
 end
 
 
@@ -152,4 +164,5 @@ function love.draw()
 		love.graphics.setColor(1, 1, 1, 1)
 	end
 	ui:draw()
+	explosion_anim:draw()
 end
