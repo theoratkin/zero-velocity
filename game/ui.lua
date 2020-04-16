@@ -9,6 +9,7 @@ press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
 task = 10000
+scoreMultiplier = 0.5
 taskDesc = "Mine " .. task .. " fuel to escape the Black Hole!"
 
 winMessage1 = "Congratulations!"
@@ -60,7 +61,7 @@ end
 
 
 function UI:addScore(score)
-	self.score = self.score + score
+	self.score = self.score + score * scoreMultiplier
 	if self.score >= task then
 		self.gameWon = true
 	end
