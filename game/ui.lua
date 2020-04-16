@@ -6,19 +6,21 @@ goal = 10000
 scoreMultiplier = 0.2
 countdownTime = 10
 
-gameName = "Asteroids"
+gameName = "Zero Velocity"
 author = "Theogen Ratkin"
 press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
-goalDesc = "Mine " .. goal .. " fuel to escape the Black Hole!"
+rulesDesc1 = "Mine " .. goal .. " fuel to escape the Black Hole!"
+rulesDesc2 = "Your lasers need fuel too. And watch out for overheating!"
 
 winMessage1 = "Congratulations!"
 winMessage2 = "You have escaped the Black Hole and you are save now."
 winMessage3 = "... or are you?"
 
 gameJam = "This game was made for Weekly Game Jam #144 in less than 48 hours."
-madeWithLove = "Made by " .. author .. " with LÖVE"
+madeByMeWithLove = "Made by " .. author .. " with LÖVE"
+madeWithLove = "Made with LÖVE"
 musicUsed = "Music by Eric Skiff"
 fontUsed = "Font PressStart2P by CodeMan38"
 laserSoundEffect = "Laser sound effect by sharesynth"
@@ -121,7 +123,7 @@ function UI:print(text, x, y)
 end
 
 
-function UI:print_at_center(text, height)
+function UI:printAtCenter(text, height)
 	local width = self.font:getWidth(text) / 2 * self.scale
 	self:print(text, self.center.x - width, self.center.y + height)
 end
@@ -135,10 +137,22 @@ end
 function UI:draw()
 	local width = 0
 	if self.state == "title" then
-		self:print_at_center(gameName, -100)
-		self:print_at_center("by " .. author, -50)
-		self:print_at_center(goalDesc, 50)
-		self:print_at_center(press2Start, 100)
+		local titleOffset = -300
+		self:printAtCenter(gameName, titleOffset)
+		self:printAtCenter("by " .. author, titleOffset + self.fontHeight)
+
+		self:printAtCenter(press2Start, -150)
+
+		local descOffset = -40
+		self:printAtCenter(rulesDesc1, descOffset)
+		self:printAtCenter(rulesDesc2, descOffset + self.fontHeight)
+
+		local creditsOffset = 50
+		self:printAtCenter(madeWithLove, creditsOffset + self.fontHeight * 2)
+		self:printAtCenter(musicUsed, creditsOffset + self.fontHeight * 3)
+		self:printAtCenter(fontUsed, creditsOffset + self.fontHeight * 4)
+		self:printAtCenter(laserSoundEffect, creditsOffset + self.fontHeight * 5)
+		self:printAtCenter(gameJam, creditsOffset + self.fontHeight * 8)
 	end
 
 	local score = math.floor(self.score)
@@ -178,28 +192,20 @@ function UI:draw()
 
 	if self.state == "gameover" then
 		local scoreText =  "Fuel: " .. score .. " (" ..  scorePerc .. "%)"
-		self:print_at_center("Game Over", -100)
-		self:print_at_center(scoreText, -50)
-		self:print_at_center(press2Restart, 50)
+		self:printAtCenter("Game Over", -100)
+		self:printAtCenter(scoreText, -50)
+		self:printAtCenter(press2Restart, 50)
 	end
 
 	if self.state == "win" then
-		local msg_offset = -150
-		self:print_at_center(winMessage1, msg_offset + self.fontHeight * -3)
-		self:print_at_center(winMessage2, msg_offset + self.fontHeight * -2)
-		self:print_at_center(winMessage3, msg_offset + self.fontHeight * -1)
+		local msgOffset = 0
+		self:printAtCenter(winMessage1, msgOffset + self.fontHeight * -3)
+		self:printAtCenter(winMessage2, msgOffset + self.fontHeight * -2)
+		self:printAtCenter(winMessage3, msgOffset + self.fontHeight * -1)
 
 		love.graphics.setColor(0, 1, 1, 1)
-		self:print_at_center(thanksForPlaying, -70)
+		self:printAtCenter(thanksForPlaying, 100)
 		love.graphics.setColor(1, 1, 1, 1)
-
-		local credits_offset = 0
-		self:print_at_center(madeWithLove, credits_offset + self.fontHeight * 2)
-		self:print_at_center(musicUsed, credits_offset + self.fontHeight * 3)
-		self:print_at_center(fontUsed, credits_offset + self.fontHeight * 4)
-		self:print_at_center(laserSoundEffect, credits_offset + self.fontHeight * 5)
-		self:print_at_center(gameJam, credits_offset + self.fontHeight * 8)
-
 	end
 end
 
