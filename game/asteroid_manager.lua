@@ -3,6 +3,9 @@ Asteroid = require "asteroid"
 local AsteroidManager = Node:extend()
 
 
+asteroidsMultiplier = 2
+
+
 local Milestones = {
 	{ time = 0,   min = 1, max = 1,  reached = false},
 	{ time = 3,   min = 2, max = 2,  reached = false},
@@ -60,7 +63,7 @@ function AsteroidManager:update(dt)
 			milestone.reached = true
 			count = love.math.random(milestone.min, milestone.max)
 			print("Milestone #" .. i .. " reached.")
-			self:addAsteroids(count)
+			self:addAsteroids(count * asteroidsMultiplier)
 		end
 	end
 	for i, asteroid in pairs(self.asteroids) do
