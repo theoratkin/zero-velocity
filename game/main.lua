@@ -11,12 +11,12 @@ function love.load()
 	love.window.setMode(
 		1366, 768,
 		{
-			fullscreen = false,
-			resizable = false,
-			vsync = false,
-			msaa = 8,
-			minwidth = 800,
-			minheight = 600
+			fullscreen = true,
+			resizable = true,
+			vsync = true,
+			msaa = 4,
+			minwidth = 1280,
+			minheight = 720
 		}
 	)
 	love.graphics.setBackgroundColor(0, 0, 0)
