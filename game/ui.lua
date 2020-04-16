@@ -2,15 +2,16 @@ Object = require "classic"
 Vector = require "vector"
 local UI = Object:extend()
 
+goal = 10000
+scoreMultiplier = 0.2
+countdownTime = 10
 
 gameName = "Asteroids"
 author = "Theogen Ratkin"
 press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
-task = 10000
-scoreMultiplier = 0.5
-taskDesc = "Mine " .. task .. " fuel to escape the Black Hole!"
+goalDesc = "Mine " .. goal .. " fuel to escape the Black Hole!"
 
 winMessage1 = "Congratulations!"
 winMessage2 = "You have escaped the Black Hole and you are save now."
@@ -32,8 +33,7 @@ function UI:new()
 	)
 	self.overheating = 0
 	self:resetScore()
-	self.countdownTime = 10
-	self.winCountdown = self.countdownTime
+	self.winCountdown = countdownTime
 	self.gameWon = false
 	self.fontHeight = self.font:getHeight() * 1.5
 	self.scale = 1.0
@@ -62,7 +62,7 @@ end
 
 function UI:addScore(score)
 	self.score = self.score + score * scoreMultiplier
-	if self.score >= task then
+	if self.score >= goal then
 		self.gameWon = true
 	end
 end
@@ -98,7 +98,7 @@ end
 
 function UI:onGameOver()
 	self.gameWon = false
-	self.winCountdown = self.countdownTime
+	self.winCountdown = countdownTime
 end
 
 
@@ -137,12 +137,12 @@ function UI:draw()
 	if self.state == "title" then
 		self:print_at_center(gameName, -100)
 		self:print_at_center("by " .. author, -50)
-		self:print_at_center(taskDesc, 50)
+		self:print_at_center(goalDesc, 50)
 		self:print_at_center(press2Start, 100)
 	end
 
 	local score = math.floor(self.score)
-	local scorePerc = math.floor(self.score / task * 100)
+	local scorePerc = math.floor(self.score / goal * 100)
 
 	if self.state == "game" then
 		local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
