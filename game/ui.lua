@@ -8,7 +8,7 @@ author = "by Theogen Ratkin"
 press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
-task = 210
+task = 1000
 taskDesc = "Mine " .. task .. " fuel to escape the Black Hole!"
 
 winMessage1 = "Congratulations!"
@@ -122,20 +122,40 @@ function UI:draw()
 		self:print_at_center(taskDesc, 50)
 		self:print_at_center(press2Start, 100)
 	end
-	
-	local score = "Fuel: " .. math.floor(self.score) .. " (" .. math.floor(self.score/task*100) .. "%)"
+
 	if self.state == "game" then
-		love.graphics.print(score, 5, 5)
-		local overheating = "Overheating: " .. math.floor(self.overheating) .. "%"
-		love.graphics.print(overheating, 5, 5 + self.fontHeight)
+		local score =
+			"F " .. math.floor(self.score) ..
+			" (" .. math.floor(self.score/task*100) .. "%)"
+
+		local center = self:getCenter()
+		love.graphics.print(score, center.x - self.font:getWidth(score) / 2, 5)
+
+		local overheating = "Heat " .. math.floor(self.overheating) .. "%"
+		love.graphics.print(
+			overheating,
+			center.x - self.font:getWidth(overheating) / 2,
+			5 + self.fontHeight
+		)
+
 		if self.gameWon then
+			love.graphics.setColor(1, 1, 0, 1)
 			local floored = math.floor(self.winCountdown)
 			local charging = "Hyperdrive charging"
 			local fraction = self.winCountdown - floored
 			if fraction > 0.5 then
-				self:print_at_center(floored, 100)
-				self:print_at_center(charging, 100 + self.fontHeight)
+				love.graphics.print(
+					floored,
+					center.x - self.font:getWidth(floored) / 2,
+					love.graphics.getHeight() - self.fontHeight * 3
+				)
+				love.graphics.print(
+					charging,
+					center.x - self.font:getWidth(charging) / 2,
+					love.graphics.getHeight() - self.fontHeight * 2
+				)
 			end
+			love.graphics.setColor(1, 1, 1, 1)
 		end
 	end
 
