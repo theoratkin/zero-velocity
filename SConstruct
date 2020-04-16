@@ -3,7 +3,7 @@
 import os
 import subprocess
 
-gamename = 'asteroids'
+gamename = 'zerovelocity'
 lovever = '11.3'
 
 gamedir = './game'
