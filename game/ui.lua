@@ -22,21 +22,26 @@ fontUsed = "Font used: PressStart2P by CodeMan38"
 
 function UI:new()
 	self.state = "title"
-	self.font = love.graphics.setNewFont("res/PressStart2P-Regular.ttf", 20)
+	self.font = love.graphics.setNewFont(
+		"res/PressStart2P-Regular.ttf", 18, "mono"
+	)
 	self.overheating = 0
 	self:resetScore()
 	self.countdownTime = 10
 	self.winCountdown = self.countdownTime
 	self.gameWon = false
 	self.fontHeight = self.font:getHeight()
-end
-
-
-function UI:getCenter()
-	return Vector(
+	self.scale = 1.0
+	self.center = Vector(
 		love.graphics:getWidth() / 2,
 		love.graphics:getHeight() / 2
 	)
+end
+
+
+function UI:resize(w, h)
+	self.center.x = w / 2
+	self.center.y = h / 2
 end
 
 
@@ -106,15 +111,23 @@ function UI:update(dt)
 end
 
 
+function UI:print(text, x, y)
+	love.graphics.print(text, x, y, 0, self.scale, self.scale)
+end
+
+
 function UI:print_at_center(text, height)
-	local center = self:getCenter()
-	local width = self.font:getWidth(text) / 2
-	love.graphics.print(text, center.x - width, center.y + height)
+	local width = self.font:getWidth(text) / 2 * self.scale
+	self:print(text, self.center.x - width, self.center.y + height)
+end
+
+
+function UI:getCenterPos(text)
+	return self.center.x - self.font:getWidth(text) / 2 * self.scale
 end
 
 
 function UI:draw()
-	local center = self:getCenter()
 	local width = 0
 	if self.state == "title" then
 		self:print_at_center(gameName, -100)
@@ -127,18 +140,13 @@ function UI:draw()
 	local scorePerc = math.floor(self.score / task * 100)
 
 	if self.state == "game" then
-		local center = self:getCenter()
 		local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
-		love.graphics.print(
-			scoreText,
-			center.x - self.font:getWidth(scoreText) / 2,
-			5
-		)
+		self:print(scoreText,self:getCenterPos(scoreText), 5)
 
 		local overheating = "Heat " .. math.floor(self.overheating) .. "%"
-		love.graphics.print(
+		self:print(
 			overheating,
-			center.x - self.font:getWidth(overheating) / 2,
+			self:getCenterPos(overheating),
 			5 + self.fontHeight
 		)
 
@@ -148,14 +156,14 @@ function UI:draw()
 			local charging = "Hyperdrive charging"
 			local fraction = self.winCountdown - floored
 			if fraction > 0.5 then
-				love.graphics.print(
+				self:print(
 					floored,
-					center.x - self.font:getWidth(floored) / 2,
+					self:getCenterPos(floored),
 					love.graphics.getHeight() - self.fontHeight * 3
 				)
-				love.graphics.print(
+				self:print(
 					charging,
-					center.x - self.font:getWidth(charging) / 2,
+					self:getCenterPos(charging),
 					love.graphics.getHeight() - self.fontHeight * 2
 				)
 			end

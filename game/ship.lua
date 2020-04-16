@@ -41,7 +41,8 @@ end
 
 
 function Ship:resize(w, h)
-	self.position = Vector(w / 2, h / 2)
+	self.position.x = w / 2
+	self.position.y = h / 2
 	self.body:setPosition(self.position.x, self.position.y)
 end
 
