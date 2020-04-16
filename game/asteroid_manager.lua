@@ -5,12 +5,12 @@ local AsteroidManager = Node:extend()
 
 local Milestones = {
 	{ time = 0,   min = 1, max = 1,  reached = false},
-	{ time = 3,   min = 1, max = 2,  reached = false},
-	{ time = 5,   min = 1, max = 3,  reached = false},
-	{ time = 10,  min = 1, max = 4,  reached = false},
-	{ time = 20,  min = 2, max = 4,  reached = false},
-	{ time = 40,  min = 2, max = 6,  reached = false},
-	{ time = 60,  min = 4, max = 10, reached = false},
+	{ time = 3,   min = 2, max = 2,  reached = false},
+	{ time = 5,   min = 2, max = 3,  reached = false},
+	{ time = 10,  min = 2, max = 4,  reached = false},
+	{ time = 20,  min = 3, max = 6,  reached = false},
+	{ time = 40,  min = 4, max = 8,  reached = false},
+	{ time = 60,  min = 5, max = 10, reached = false},
 }
 
 local AsteroidScores = {
