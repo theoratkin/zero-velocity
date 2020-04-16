@@ -1,4 +1,4 @@
-# Asteroids
+# Zero Velocity
 
 You are being sucked into a black hole and you ran out of fuel for the
 hyperdrive! All you have is your spaceship, 2 short-range mining lasers and...
