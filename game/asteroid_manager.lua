@@ -35,6 +35,7 @@ function AsteroidManager:new(sprites, ship, world, ui)
 	self.timepassed = 0
 	self.world = world
 	self.asteroids = {}
+	self.asteroidsMultiplier = asteroidsMultiplier
 	self.pauseState = true 
 	self.sound = love.audio.newSource("res/asteroid_explosion.ogg", "static")
 end
@@ -51,6 +52,11 @@ function AsteroidManager:addAsteroids(count)
 end
 
 
+function AsteroidManager:setAsteroidsMultiplier(val)
+	self.asteroidsMultiplier = val
+end
+
+
 function AsteroidManager:update(dt)
 	if self.pauseState then
 		return
@@ -63,7 +69,7 @@ function AsteroidManager:update(dt)
 			milestone.reached = true
 			count = love.math.random(milestone.min, milestone.max)
 			print("Milestone #" .. i .. " reached.")
-			self:addAsteroids(count * asteroidsMultiplier)
+			self:addAsteroids(count * self.asteroidsMultiplier)
 		end
 	end
 	for i, asteroid in pairs(self.asteroids) do

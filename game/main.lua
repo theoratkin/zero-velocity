@@ -75,6 +75,7 @@ end
 
 
 function onExplosionAnimEnd()
+	asteroids:setAsteroidsMultiplier(0.5)
 	asteroids:reset()
 	ui:setState("win")
 end
