@@ -4,11 +4,11 @@ local UI = Object:extend()
 
 
 gameName = "Asteroids"
-author = "by Theogen Ratkin"
+author = "Theogen Ratkin"
 press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
-task = 10000
+task = 210
 taskDesc = "Mine " .. task .. " fuel to escape the Black Hole!"
 
 winMessage1 = "Congratulations!"
@@ -16,8 +16,12 @@ winMessage2 = "You have escaped the Black Hole and you are save now."
 winMessage3 = "... or are you?"
 
 gameJam = "This game was made for Weekly Game Jam #144 in less than 48 hours."
-madeWithLove = "Made with LÖVE: love2d.org"
-fontUsed = "Font used: PressStart2P by CodeMan38"
+madeWithLove = "Made by " .. author .. " with LÖVE"
+musicUsed = "Music by Eric Skiff"
+fontUsed = "Font PressStart2P by CodeMan38"
+laserSoundEffect = "Laser sound effect by sharesynth"
+
+thanksForPlaying = "Thanks for playing!"
 
 
 function UI:new()
@@ -27,10 +31,10 @@ function UI:new()
 	)
 	self.overheating = 0
 	self:resetScore()
-	self.countdownTime = 10
+	self.countdownTime = 0
 	self.winCountdown = self.countdownTime
 	self.gameWon = false
-	self.fontHeight = self.font:getHeight()
+	self.fontHeight = self.font:getHeight() * 1.5
 	self.scale = 1.0
 	self.center = Vector(
 		love.graphics:getWidth() / 2,
@@ -131,7 +135,7 @@ function UI:draw()
 	local width = 0
 	if self.state == "title" then
 		self:print_at_center(gameName, -100)
-		self:print_at_center(author, -50)
+		self:print_at_center("by " .. author, -50)
 		self:print_at_center(taskDesc, 50)
 		self:print_at_center(press2Start, 100)
 	end
@@ -179,13 +183,22 @@ function UI:draw()
 	end
 
 	if self.state == "win" then
-		self:print_at_center(winMessage1, -200)
-		self:print_at_center(winMessage2, -150)
-		self:print_at_center(winMessage3, -100)
+		local msg_offset = -150
+		self:print_at_center(winMessage1, msg_offset + self.fontHeight * -3)
+		self:print_at_center(winMessage2, msg_offset + self.fontHeight * -2)
+		self:print_at_center(winMessage3, msg_offset + self.fontHeight * -1)
 
-		self:print_at_center(gameJam, 100)
-		self:print_at_center(madeWithLove, 150)
-		self:print_at_center(fontUsed, 200)
+		love.graphics.setColor(0, 1, 1, 1)
+		self:print_at_center(thanksForPlaying, -70)
+		love.graphics.setColor(1, 1, 1, 1)
+
+		local credits_offset = 0
+		self:print_at_center(madeWithLove, credits_offset + self.fontHeight * 2)
+		self:print_at_center(musicUsed, credits_offset + self.fontHeight * 3)
+		self:print_at_center(fontUsed, credits_offset + self.fontHeight * 4)
+		self:print_at_center(laserSoundEffect, credits_offset + self.fontHeight * 5)
+		self:print_at_center(gameJam, credits_offset + self.fontHeight * 8)
+
 	end
 end
 
