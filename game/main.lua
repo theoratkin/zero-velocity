@@ -67,6 +67,7 @@ end
 
 
 function onGameOver()
+	ui:onGameOver()
 	asteroids:onGameOver()
 	gameOver = true
 	print("Game over!")

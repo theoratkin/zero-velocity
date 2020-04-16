@@ -25,6 +25,10 @@ function UI:new()
 	self.font = love.graphics.setNewFont("res/PressStart2P-Regular.ttf", 20)
 	self.overheating = 0
 	self:resetScore()
+	self.countdownTime = 10
+	self.winCountdown = self.countdownTime
+	self.gameWon = false
+	self.fontHeight = self.font:getHeight()
 end
 
 
@@ -49,10 +53,7 @@ end
 function UI:addScore(score)
 	self.score = self.score + score
 	if self.score >= task then
-		print("Game won!")
-		if self.winCallback ~= nil then
-			self.winCallback()
-		end
+		self.gameWon = true
 	end
 end
 
@@ -85,7 +86,23 @@ function UI:setState(state)
 end
 
 
+function UI:onGameOver()
+	self.gameWon = false
+	self.winCountdown = self.countdownTime
+end
+
+
 function UI:update(dt)
+	if self.gameWon then
+		self.winCountdown = self.winCountdown - 1 * dt;
+	end
+	if self.gameWon and self.winCountdown <= 1 then
+		self:onGameOver()
+		print("Game won!")
+		if self.winCallback ~= nil then
+			self.winCallback()
+		end
+	end
 end
 
 
@@ -110,7 +127,16 @@ function UI:draw()
 	if self.state == "game" then
 		love.graphics.print(score, 5, 5)
 		local overheating = "Overheating: " .. math.floor(self.overheating) .. "%"
-		love.graphics.print(overheating, 5, 5 + self.font:getHeight())
+		love.graphics.print(overheating, 5, 5 + self.fontHeight)
+		if self.gameWon then
+			local floored = math.floor(self.winCountdown)
+			local charging = "Hyperdrive charging"
+			local fraction = self.winCountdown - floored
+			if fraction > 0.5 then
+				self:print_at_center(floored, 100)
+				self:print_at_center(charging, 100 + self.fontHeight)
+			end
+		end
 	end
 
 	if self.state == "gameover" then
