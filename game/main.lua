@@ -124,15 +124,6 @@ function love.keypressed(key, scancode, isrepeat)
 			music:play()
 		end
 	end
-	if fireDown() and (ui:getState() == "title" or ui:getState() == "gameover") then
-		ui:resetScore()
-		ui:setState("game")
-		ship.ignorefirebutton = true
-		ship:pause(false)
-		ship:setActive(true)
-		asteroids:pause(false)
-		return
-	end
 	root:keypressed(key, scancode, isrepeat)
 end
 
@@ -147,6 +138,15 @@ function love.update(dt)
 		ui:setState("gameover")
 		ship:setActive(false)
 		asteroids:reset()
+	end
+	if fireDown() and (ui:getState() == "title" or ui:getState() == "gameover") then
+		ui:resetScore()
+		ui:setState("game")
+		ship.ignorefirebutton = true
+		ship:pause(false)
+		ship:setActive(true)
+		asteroids:pause(false)
+		return
 	end
 
 	world:update(dt)
