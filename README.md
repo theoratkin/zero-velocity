@@ -11,3 +11,19 @@ desperate jump before too many asteroids get drawn to you by the gravity!
 
 Keep in mind that your lasers consume fuel too. And... watch out for
 overheating!
+
+## Controls
+
+\<D\>, \<Right Arrow\>, \<L\>, \<;\> or \<Left Joystick\> - rotate clockwise.
+
+\<A\>, \<Left Arrow\>, \<H\>, \<J\> or \<Left Joystick\> - rotate counterclockwise.
+
+\<Space\> or \<Button 1\> - fire.
+
+\<M\> - mute music.
+
+\<Escape\> or \<Q\> - exit the game at any time. Keep in mind that your progress won't be saved!
+
+## Credits
+
+See [`CREDITS.md`](./CREDITS.md).
