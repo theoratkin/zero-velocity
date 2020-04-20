@@ -2,6 +2,8 @@
 
 import os
 import subprocess
+import shutil
+import glob
 
 gamename = 'ZeroVelocity'
 lovever = '11.3'
@@ -9,7 +11,8 @@ gamever = '1.0'
 
 gamedir = './game'
 builddir = './build'
-lovefile = gamename + '-' + gamever + '.love'
+dldir = builddir + '/.downloads'
+lovefile = builddir + '/' + gamename + '-' + gamever + '.love'
 gamewinexec = gamename + '.exe'
 cwd = os.getcwd()
 
@@ -26,7 +29,11 @@ if 'run' in COMMAND_LINE_TARGETS:
 
 def zip(wd, path, files):
     os.chdir(wd)
-    p = subprocess.Popen(['zip', '-9', '-r', path] + files)
+    cmd = ['zip', '-9', '-r']
+    if os.path.exists(path):
+        cmd.append('-u')
+    cmd += [path] + files
+    p = subprocess.Popen(cmd)
     p.wait()
     os.chdir(cwd)
 
@@ -42,33 +49,47 @@ def download(url, output):
 
 
 def windows(arch):
+    print('Building for win' + arch)
+
     archdir = builddir + '/win' + arch
     filename = 'love-' + lovever + '-win' + arch
-    zipfile = archdir + '/' + filename + '.zip'
-    lovedir = archdir + '/' + filename
+    zipfile = dldir + '/' + filename + '.zip'
+    lovedir = dldir + '/' + filename
     loveexec = lovedir + '/love.exe'
 
-    # Creating main directory.
+    # Creating downloads directory.
+    if not os.path.exists(dldir):
+        os.makedirs(dldir)
+
+    # Creating build directory.
     if not os.path.exists(archdir):
         os.makedirs(archdir)
 
     # Downloading LOVE relase from GitHub.
-    if not os.path.exists(archdir):
+    if not os.path.exists(zipfile):
         download(ghlink + 'love-' + lovever + '-win' + arch + '.zip', zipfile)
 
     # Extracting the archive.
     if not os.path.exists(lovedir):
-        unzip('.', zipfile, archdir)
+        unzip('.', zipfile, dldir)
 
     # Concatenating the executable and *.love file.
-    with open(lovedir + '/' + gamewinexec, 'w') as outfile:
+    with open(archdir + '/' + gamewinexec, 'w') as outfile:
         subprocess.run(['cat', loveexec, lovefile], stdout=outfile)
 
-    # Zipping the whole thing.
-    zip(lovedir, '../' + gamename + '-' + gamever + '-win' + arch + '.zip', ['.'])
+    # Copying DLL files and the license.
+    files = glob.glob(lovedir + '/*.dll')
+    files.append(lovedir + '/license.txt')
+    for f in files:
+        print('Copying %s to %s' % (f, archdir))
+        shutil.copy2(f, archdir)
 
 
 ### Main
+
+# Creating build directory.
+if not os.path.exists(builddir):
+    os.makedirs(builddir)
 
 # Creating *.love file.
 zip(gamedir, '../' + lovefile, ['.'])
