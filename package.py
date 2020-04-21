@@ -13,12 +13,13 @@ lovever = '11.3'
 gamever = '1.0'
 
 gamedir = './game'
+resdir = gamedir + '/res'
 builddir = './build'
 dldir = builddir + '/.downloads'
 
 lovefile = builddir + '/' + gamename + '.love'
 desktopfile = 'desktop'
-iconfile = 'media/icon.png'
+iconfile = resdir + '/icon.png'
 appimagetool = dldir + '/appimagetool'
 
 cwd = os.getcwd()
