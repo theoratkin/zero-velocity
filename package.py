@@ -196,8 +196,10 @@ def linux(arch):
     shutil.copy2(iconfile, '%s/%s.png' % (appdir, gamename))
 
     # Removing unnecessary files.
-    os.remove(appdir + '/love.svg')
-    os.remove(appdir + '/love.desktop.in')
+    toremove = [appdir + '/love.svg', appdir + '/love.desktop.in']
+    for f in toremove:
+        if os.path.exists(f):
+            os.remove(f)
 
     # Downloading appimagetool.
     if not os.path.exists(appimagetool):
