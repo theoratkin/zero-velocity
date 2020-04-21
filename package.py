@@ -102,6 +102,11 @@ def make_appimage(src, dst):
     src -- source directory
     dst -- output file
     """
+    # Downloading appimagetool.
+    if not os.path.exists(appimagetool):
+        download(appimagelink, appimagetool)
+        make_executable(appimagetool)
+
     cmd = [appimagetool, src, dst]
     p = subprocess.Popen(cmd)
     p.wait()
@@ -200,11 +205,6 @@ def linux(arch):
     for f in toremove:
         if os.path.exists(f):
             os.remove(f)
-
-    # Downloading appimagetool.
-    if not os.path.exists(appimagetool):
-        download(appimagelink, appimagetool)
-        make_executable(appimagetool)
 
     # Making appimage.
     make_appimage(appdir, imgfile)
