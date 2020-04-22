@@ -19,7 +19,8 @@ dldir = builddir + '/.downloads'
 
 lovefile = builddir + '/' + gamename + '.love'
 desktopfile = 'desktop'
-iconfile = resdir + '/icon.png'
+iconpng = resdir + '/icon.png'
+iconico = 'media/icon.ico'
 appimagetool = dldir + '/appimagetool'
 
 cwd = os.getcwd()
@@ -150,6 +151,10 @@ def windows(arch):
         print('Copying %s -> %s' % (f, outdir))
         shutil.copy2(f, outdir)
 
+    # Copying icon.
+    print('Copying icon')
+    shutil.copy2(iconico, outdir + '/' + gamename + '.ico')
+
 
 def linux(arch):
     """Package the game for Linux using AppImage."""
@@ -198,7 +203,7 @@ def linux(arch):
     shutil.copy2(desktopfile, '%s/%s.desktop' % (appdir, gamename))
 
     # Copying icon.
-    shutil.copy2(iconfile, '%s/%s.png' % (appdir, gamename))
+    shutil.copy2(iconpng, '%s/%s.png' % (appdir, gamename))
 
     # Removing unnecessary files.
     toremove = [appdir + '/love.svg', appdir + '/love.desktop.in']
