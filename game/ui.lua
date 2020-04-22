@@ -97,6 +97,10 @@ end
 
 function UI:setState(state)
 	self.state = state
+	
+	if state == "game" then
+		self.timer = 0
+	end
 end
 
 
@@ -104,7 +108,6 @@ function UI:onGameOver()
 	self.gameWon = false
 	self.winCountdown = countdownTime
 	self.displayTimer = self.timer
-	self.timer = 0
 end
 
 
