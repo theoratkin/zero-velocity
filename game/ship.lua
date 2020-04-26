@@ -48,13 +48,18 @@ function Ship:resize(w, h)
 end
 
 
+function Ship:laser()
+	return self.children[1]
+end
+
+
 function Ship:update(dt)
 	if self.pauseState then
 		return
 	end
 	if not self.active then
 		self.body:setActive(false)
-		self.children[1]:setActive(false)
+		self:laser():setActive(false)
 		return
 	else
 		self.body:setActive(true)
@@ -91,15 +96,15 @@ function Ship:update(dt)
 
 	if love.keyboard.isScancodeDown("space") or fireDown then
 		if not self.ignorefirebutton then
-			if not self.children[1].overheat and ui:getScore() ~= 0 then
-				self.children[1]:setActive(true)
+			if self:laser():canFire() then
+				self:laser():setActive(true)
 			else
-				self.children[1]:setActive(false)
+				self:laser():setActive(false)
 			end
 		end
 	else
 		self.ignorefirebutton = false
-		self.children[1]:setActive(false)
+		self:laser():setActive(false)
 	end
 
 	self.body:setAngle(self.rotation)
@@ -146,7 +151,7 @@ function Ship:onContact(a, b)
 			return
 		end
 		self.pauseState = true
-		self.children[1].sound:pause()
+		self:laser().sound:pause()
 		if self.onGameOver ~= nil then
 			self.sound:play()
 			self.onGameOver()

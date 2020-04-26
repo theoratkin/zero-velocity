@@ -33,7 +33,7 @@ function UI:new()
 	self.font = love.graphics.setNewFont(
 		"res/PressStart2P-Regular.ttf", 18, "mono"
 	)
-	self.overheating = 0
+	self.heat = 0
 	self:resetScore()
 	self.winCountdown = countdownTime
 	self.gameWon = false
@@ -59,8 +59,8 @@ function UI:getState()
 end
 
 
-function UI:setOverheating(val)
-	self.overheating = val
+function UI:setHeat(val)
+	self.heat = val
 end
 
 
@@ -170,10 +170,10 @@ function UI:draw()
 		local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
 		self:print(scoreText,self:getCenterPos(scoreText), 5)
 
-		local overheating = "Heat " .. math.floor(self.overheating) .. "%"
+		local heat = "Heat " .. math.floor(self.heat) .. "%"
 		self:print(
-			overheating,
-			self:getCenterPos(overheating),
+			heat,
+			self:getCenterPos(heat),
 			5 + self.fontHeight
 		)
 
