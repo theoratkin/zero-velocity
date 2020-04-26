@@ -32,6 +32,7 @@ function Laser:new(name, sprite, ship, asteroid_manager, ui)
 	)
 	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
+	self.fixture:setUserData(self)
 	self.fixture:setSensor(true)
 
 	self.sound = love.audio.newSource("res/laser.ogg", "static")
@@ -115,17 +116,14 @@ function Laser:draw()
 end
 
 
-function Laser:onContact(a, b, contact)
+function Laser:onContact(a, b)
 	if self.ship.pauseState then
 		return
 	end
-	if a == self.fixture or b == self.fixture then
-		--print("Something touched laser!")
-		if a == self.fixture then
-			self.asteroid_manager:onLaserContact(b)
-		else
-			self.asteroid_manager:onLaserContact(a)
-		end
+	if a:is(Laser) then
+		self.asteroid_manager:onLaserContact(b)
+	elseif b:is(Laser) then
+		self.asteroid_manager:onLaserContact(a)
 	end
 end
 

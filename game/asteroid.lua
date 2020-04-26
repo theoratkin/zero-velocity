@@ -17,6 +17,7 @@ function Asteroid:new(sprite, ship, world)
 	)
 	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
+	self.fixture:setUserData(self)
 	--self.fixture:setSensor(true)
 
 	self:reset()

@@ -85,14 +85,12 @@ function AsteroidManager:draw()
 end
 
 
-function AsteroidManager:onLaserContact(fixture)
-	for i, asteroid in pairs(self.asteroids) do
-		if asteroid.fixture == fixture then
-			self.sound:play()
-			local score = AsteroidScores[asteroid.name]
-			ui:addScore(score)
-			asteroid:reset()
-		end
+function AsteroidManager:onLaserContact(node)
+	if node:is(Asteroid) then
+		local score = AsteroidScores[node.name]
+		ui:addScore(score)
+		node:reset()
+		self.sound:play()
 	end
 end
 
