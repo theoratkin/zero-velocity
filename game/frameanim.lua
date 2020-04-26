@@ -8,7 +8,7 @@ function FrameAnim:new(sprite, size, cols, rows, frames)
 	self.size = size
 	self.frame = 1
 	self.frames = frames
-	self.anim_speed = 10
+	self.animSpeed = 10
 
 	local count = 1
 	for x = 0, cols do
@@ -34,7 +34,7 @@ function FrameAnim:update(dt)
 	if not self.playState then
 		return
 	end
-	self.frame = self.frame + dt * self.anim_speed
+	self.frame = self.frame + dt * self.animSpeed
 	if self.frame > self.frames then
 		self.playState = false
 		if self.onAnimEndCallback ~= nil then

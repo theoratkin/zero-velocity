@@ -50,8 +50,8 @@ function love.load()
 	music:play()
 
 	explosion = Sprite("res/explosion.png")
-	explosion_anim = FrameAnim(explosion, 40, 5, 5, 11)
-	explosion_anim:setOnAnimEndCallback(onExplosionAnimEnd)
+	explosionAnim = FrameAnim(explosion, 40, 5, 5, 11)
+	explosionAnim:setOnAnimEndCallback(onExplosionAnimEnd)
 end
 
 
@@ -74,7 +74,7 @@ function onWin()
 	gameWon = true
 	asteroids:pause()
 	ship:setActive(false)
-	explosion_anim:play()
+	explosionAnim:play()
 end
 
 
@@ -143,7 +143,7 @@ function love.update(dt)
 	asteroids:update(dt)
 	root:update(dt)
 	ui:update(dt)
-	explosion_anim:update(dt)
+	explosionAnim:update(dt)
 end
 
 
@@ -157,5 +157,5 @@ function love.draw()
 		love.graphics.setColor(1, 1, 1, 1)
 	end
 	ui:draw()
-	explosion_anim:draw()
+	explosionAnim:draw()
 end
