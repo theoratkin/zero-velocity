@@ -30,6 +30,7 @@ function Ship:new(name, sprite, world, ui)
 	)
 	self.shape = love.physics.newRectangleShape(self.quad.w * 2, self.quad.h * 2)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
+	self.fixture:setUserData(self)
 	self.fixture:setSensor(true)
 
 	self.sound = love.audio.newSource("res/ship_explosion.ogg", "static")
@@ -135,12 +136,13 @@ function Ship:setGameOverCallback(func)
 end
 
 
-function Ship:onContact(a, b, contact)
-	if a == self.fixture or b == self.fixture then
-		if a == self.children[1].fixture or b == self.children[1].fixture then
-			return
-		end
-		if self.pauseState then
+function Ship:onContact(a, b)
+	if self.pauseState then
+		return
+	end
+	if a:is(Ship) or b:is(Ship) then
+		-- Ignore collision with lasers.
+		if a:is(Laser) or b:is(Laser) then
 			return
 		end
 		self.pauseState = true

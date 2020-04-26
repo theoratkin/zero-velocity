@@ -79,8 +79,8 @@ end
 
 
 function beginContact(a, b, contact)
-	ship:onContact(a, b, contact)
-	laser:onContact(a, b, contact)
+	ship:onContact(a:getUserData(), b:getUserData())
+	laser:onContact(a:getUserData(), b:getUserData())
 end
 
 
