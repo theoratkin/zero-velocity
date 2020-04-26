@@ -35,7 +35,7 @@ appimagelink = \
 # Utility functions #################################################
 #####################################################################
 
-def zip(wd, path, files):
+def zip(wd:str, path:str, files:list):
     """
     Create ZIP archive.
 
@@ -54,7 +54,7 @@ def zip(wd, path, files):
     os.chdir(cwd)
 
 
-def unzip(path, outdir):
+def unzip(path:str, outdir:str):
     """
     Extract ZIP archive.
 
@@ -65,7 +65,7 @@ def unzip(path, outdir):
     p.wait()
 
 
-def download(url, out):
+def download(url:str, out:str):
     """
     Download a file.
 
@@ -76,7 +76,7 @@ def download(url, out):
     p.wait()
 
 
-def cat(files, out):
+def cat(files:list, out:str):
     """
     Concatenate several files into one.
 
@@ -89,14 +89,14 @@ def cat(files, out):
                 outfile.write(infile.read())
 
 
-def make_executable(path):
+def make_executable(path:str):
     """Mark a file as executable."""
     mode = os.stat(path).st_mode
     mode |= (mode & 0o444) >> 2    # copy R bits to X
     os.chmod(path, mode)
 
 
-def make_appimage(src, dst):
+def make_appimage(src:str, dst:str):
     """
     Create AppImage.
 
@@ -117,7 +117,7 @@ def make_appimage(src, dst):
 # Packaging #########################################################
 #####################################################################
 
-def windows(arch):
+def windows(arch:str):
     """Package the game for Windows."""
 
     print('Building for win-' + arch)
@@ -156,7 +156,7 @@ def windows(arch):
     shutil.copy2(iconico, outdir + '/' + gamename + '.ico')
 
 
-def linux(arch):
+def linux(arch:str):
     """Package the game for Linux using AppImage."""
 
     print('Building for linux-' + arch)
