@@ -44,27 +44,45 @@ function Laser:new(name, sprite, ship, asteroidManager, ui)
 end
 
 
-function Laser:update(dt)
-	-- Overheating
-	if not self.active then
-		if self.heat > 0 then
-			local speed = self.coolingSpeed
-			if self.overheat then speed = self.recoverySpeed end
-			self.heat = self.heat - dt * speed
-		else
-			self.overheat = false
-			self.heat = 0
-		end
-		ui:setHeat(self.heat)
-		return
-	else
+-- Returns true on overheat
+function Laser:updateHeat(dt)
+	-- Heating
+	if self.active then
 		if self.heat >= 100 or self.overheat then
 			self:onOverheating()
-			return
+			return true
 		end
 		self.heat = self.heat + dt * self.heatingSpeed
 		ui:setHeat(self.heat)
 		ui:reduceScore(self.fuelConsumptionRate * dt)
+
+	-- Cooling
+	else
+		local speed = self.coolingSpeed
+		if self.overheat then
+			speed = self.recoverySpeed
+		end
+		self.heat = self.heat - dt * speed
+
+		if self.heat <= 0 then
+			self.overheat = false
+			self.heat = 0
+		end
+
+		ui:setHeat(self.heat)
+	end
+
+	return false
+end
+
+
+function Laser:update(dt)
+	if self:updateHeat(dt) then
+		return
+	end
+
+	if not self.active then
+		return
 	end
 
 	self.rotation = self.parent.rotation
