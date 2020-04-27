@@ -46,7 +46,7 @@ function AsteroidManager:addAsteroids(count)
 	if count == 1 then msg = msg .. "." else msg = msg .. "s." end
 	print(msg)
 	for i = 0, count do
-		asteroid = Asteroid(self.sprites, self.ship, world)
+		asteroid = Asteroid(self.sprites, self.ship, world, self)
 		table.insert(self.asteroids, asteroid)
 	end
 end
@@ -85,13 +85,24 @@ function AsteroidManager:draw()
 end
 
 
-function AsteroidManager:onLaserContact(node)
+function AsteroidManager:laserBeginContact(node)
 	if node:is(Asteroid) then
-		local score = AsteroidScores[node.name]
-		ui:addScore(score)
-		node:reset()
-		self.sound:play()
+		node.takingDamage = true
 	end
+end
+
+function AsteroidManager:laserEndContact(node)
+	if node:is(Asteroid) then
+		node.takingDamage = false
+	end
+end
+
+
+function AsteroidManager:onAsteroidDestroy(asteroid)
+	local score = AsteroidScores[asteroid.name]
+	ui:addScore(score)
+	asteroid:reset()
+	self.sound:play()
 end
 
 

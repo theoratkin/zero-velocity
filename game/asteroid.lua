@@ -1,13 +1,14 @@
 Node = require "node"
 local Asteroid = Node:extend()
 
-function Asteroid:new(sprite, ship, world)
+function Asteroid:new(sprite, ship, world, manager)
 	self.index = love.math.random(1, 9)
 	self.name = "asteroid" .. self.index
 	self.sprite = sprite
 	self.quad = self.sprite:getQuad(self.name)
 	self.scale = Vector(5, 5)
 	self.ship = ship
+	self.manager = manager
 	self.pauseState = false
 
 	self.body = love.physics.newBody(
@@ -25,6 +26,9 @@ end
 
 
 function Asteroid:reset()
+	self.health = math.sqrt(self.quad.w * self.quad.h)
+	self.takingDamage = false
+
 	-- Determening rotation
 	local rotationdir  = love.math.random(1, 2)
 	if rotationdir == 2 then rotationdir = -1 end
@@ -57,9 +61,14 @@ function Asteroid:update(dt)
 		self.body:setActive(true)
 		self.body:setLinearVelocity(self.dir.x * self.speed, self.dir.y * self.speed)
 	end
+	if self.takingDamage then
+		self.health = self.health - dt * 200
+		if self.health <= 0 then
+			self.manager:onAsteroidDestroy(self)
+			return
+		end
+	end
 	self:rotate(self.rotationspeed * dt)
-	--self:translate(self.dir * dt * self.speed)
-	--self.body:setPosition(self.position.x, self.position.y)
 	self.position.x = self.body:getX()
 	self.position.y = self.body:getY()
 	self.body:setAngle(self.rotation)
