@@ -16,12 +16,13 @@ function Laser:new(name, sprite, ship, asteroidManager, ui)
 	self.asteroidManager = asteroidManager
 
 	self.heatingSpeed = 30
-	self.coolingSpeed = 200
+	self.coolingSpeed = 100
 	self.recoverySpeed = 100
 	self.fuelConsumptionRate = 10
 
 	self.heat = 0
 	self.overheat = false
+	self.damageMul = 4
 
 	self.ui = ui
 
@@ -67,6 +68,7 @@ function Laser:updateHeat(dt)
 		if self.heat <= 0 then
 			self.overheat = false
 			self.heat = 0
+			self.ui:setOverheat(false)
 		end
 
 		ui:setHeat(self.heat)
@@ -109,6 +111,11 @@ function Laser:canFire()
 end
 
 
+function Laser:getDamage()
+	return self.damageMul * self.heat
+end
+
+
 function Laser:setActive(state)
 	self.active = state
 	self.body:setActive(state)
@@ -123,6 +130,7 @@ end
 function Laser:onOverheating()
 	self.overheat = true
 	self.overheatingSound:play()
+	self.ui:setOverheat(true)
 end
 
 

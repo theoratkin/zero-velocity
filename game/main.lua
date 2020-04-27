@@ -35,6 +35,7 @@ function love.load()
 	ship = Ship("ship", sprites, world, ui)
 	asteroids = AsteroidManager(sprites, ship, world, ui)
 	laser = Laser("laser", sprites, ship, asteroids, ui)
+	asteroids.laser = laser
 	root:add(ship)
 	ship:add(laser)
 

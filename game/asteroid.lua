@@ -10,6 +10,7 @@ function Asteroid:new(sprite, ship, world, manager)
 	self.ship = ship
 	self.manager = manager
 	self.pauseState = false
+	self.fullHealth = math.sqrt(self.quad.w * self.quad.h)
 
 	self.body = love.physics.newBody(
 		world,
@@ -26,7 +27,7 @@ end
 
 
 function Asteroid:reset()
-	self.health = math.sqrt(self.quad.w * self.quad.h)
+	self.health = self.fullHealth
 	self.takingDamage = false
 
 	-- Determening rotation
@@ -62,7 +63,7 @@ function Asteroid:update(dt)
 		self.body:setLinearVelocity(self.dir.x * self.speed, self.dir.y * self.speed)
 	end
 	if self.takingDamage then
-		self.health = self.health - dt * 200
+		self.health = self.health - dt * self.manager.laser:getDamage()
 		if self.health <= 0 then
 			self.manager:onAsteroidDestroy(self)
 			return
