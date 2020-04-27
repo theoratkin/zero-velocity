@@ -12,7 +12,7 @@ function love.load()
 
 	love.physics.setMeter(20)
 	world = love.physics.newWorld(0, 0, true)
-	world:setCallbacks(beginContact)
+	world:setCallbacks(beginContact, endContact)
 
 	ui = UI()
 	ui:setWinCallback(onWin)
@@ -80,7 +80,12 @@ end
 
 function beginContact(a, b, contact)
 	ship:onContact(a:getUserData(), b:getUserData())
-	laser:onContact(a:getUserData(), b:getUserData())
+	laser:beginContact(a:getUserData(), b:getUserData())
+end
+
+
+function endContact(a, b, contact)
+	laser:endContact(a:getUserData(), b:getUserData())
 end
 
 

@@ -15,7 +15,7 @@ function Laser:new(name, sprite, ship, asteroidManager, ui)
 	self.ship = ship
 	self.asteroidManager = asteroidManager
 
-	self.heatingSpeed = 100
+	self.heatingSpeed = 30
 	self.coolingSpeed = 200
 	self.recoverySpeed = 100
 	self.fuelConsumptionRate = 10
@@ -133,14 +133,26 @@ function Laser:draw()
 end
 
 
-function Laser:onContact(a, b)
+function Laser:beginContact(a, b)
 	if self.ship.pauseState then
 		return
 	end
 	if a:is(Laser) then
-		self.asteroidManager:onLaserContact(b)
+		self.asteroidManager:laserBeginContact(b)
 	elseif b:is(Laser) then
-		self.asteroidManager:onLaserContact(a)
+		self.asteroidManager:laserBeginContact(a)
+	end
+end
+
+
+function Laser:endContact(a, b)
+	if self.ship.pauseState then
+		return
+	end
+	if a:is(Laser) then
+		self.asteroidManager:laserEndContact(b)
+	elseif b:is(Laser) then
+		self.asteroidManager:laserEndContact(a)
 	end
 end
 
