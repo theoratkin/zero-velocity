@@ -34,6 +34,7 @@ function UI:new()
 		"res/PressStart2P-Regular.ttf", 18, "mono"
 	)
 	self.heat = 0
+	self.overheat = false
 	self:resetScore()
 	self.winCountdown = countdownTime
 	self.gameWon = false
@@ -45,6 +46,7 @@ function UI:new()
 	)
 	self.timer = 0
 	self.displayTimer = self.timer
+	self.hudTransparency = 0.2
 end
 
 
@@ -61,6 +63,11 @@ end
 
 function UI:setHeat(val)
 	self.heat = val
+end
+
+
+function UI:setOverheat(state)
+	self.overheat = state
 end
 
 
@@ -137,8 +144,18 @@ function UI:printAtCenter(text, height)
 end
 
 
-function UI:getCenterPos(text)
+function UI:alignCenter(text)
 	return self.center.x - self.font:getWidth(text) / 2 * self.scale
+end
+
+
+function UI:alignLeft(text)
+	return self.center.x - self.font:getWidth(text) * self.scale
+end
+
+
+function UI:alignRight(text)
+	return self.center.x + self.font:getWidth(text) * self.scale
 end
 
 
@@ -167,15 +184,25 @@ function UI:draw()
 	local scorePerc = math.floor(self.score / goal * 100)
 
 	if self.state == "game" then
+		love.graphics.setColor(1, 1, 1, self.hudTransparency)
 		local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
-		self:print(scoreText,self:getCenterPos(scoreText), 5)
+		self:print(
+			scoreText,
+			self:alignLeft(scoreText) - 150,
+			self.center.y
+		)
 
-		local heat = "Heat " .. math.floor(self.heat) .. "%"
+		if self.overheat then
+			love.graphics.setColor(1, 0, 0, 1)
+		end
+
+		local heat = math.floor(self.heat) .. "%"
 		self:print(
 			heat,
-			self:getCenterPos(heat),
-			5 + self.fontHeight
+			self:alignLeft(heat) + 200,
+			self.center.y
 		)
+		love.graphics.setColor(1, 1, 1, self.hudTransparency)
 
 		if self.gameWon then
 			love.graphics.setColor(1, 1, 0, 1)
@@ -185,17 +212,17 @@ function UI:draw()
 			if fraction > 0.5 then
 				self:print(
 					floored,
-					self:getCenterPos(floored),
+					self:alignCenter(floored),
 					love.graphics.getHeight() - self.fontHeight * 3
 				)
 				self:print(
 					charging,
-					self:getCenterPos(charging),
+					self:alignCenter(charging),
 					love.graphics.getHeight() - self.fontHeight * 2
 				)
 			end
-			love.graphics.setColor(1, 1, 1, 1)
 		end
+		love.graphics.setColor(1, 1, 1, 1)
 	end
 
 	if self.state == "gameover" then
