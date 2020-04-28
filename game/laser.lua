@@ -145,7 +145,7 @@ end
 function Laser:draw()
 	if self.active then
 		local perc = self.heat / 100
-		love.graphics.setColor(perc, 0, 0, 1)
+		love.graphics.setColor(1, 0, 0, perc)
 		self:drawcall(self.sprite, self.quad)
 		love.graphics.setColor(1, 1, 1, 1)
 	end
