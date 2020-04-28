@@ -77,7 +77,10 @@ end
 
 
 function Asteroid:draw()
+	local perc = self.health / self.fullHealth
+	love.graphics.setColor(1, perc, perc, 1)
 	self:drawcall(self.sprite, self.quad)
+	love.graphics.setColor(1, 1, 1, 1)
 end
 
 
