@@ -48,6 +48,7 @@ function UI:new()
 	self.timer = 0
 	self.displayTimer = self.timer
 	self.hudTransparency = 0.2
+	self.showFPS = false
 end
 
 
@@ -116,6 +117,11 @@ function UI:onGameOver()
 	self.gameWon = false
 	self.winCountdown = countdownTime
 	self.displayTimer = self.timer
+end
+
+
+function UI:toggleFPS()
+	self.showFPS = not self.showFPS
 end
 
 
@@ -246,6 +252,12 @@ function UI:draw()
 
 		love.graphics.setColor(0, 1, 1, 1)
 		self:printAtCenter(thanksForPlaying, 100)
+		love.graphics.setColor(1, 1, 1, 1)
+	end
+
+	if self.showFPS then
+		love.graphics.setColor(1, 1, 1, self.hudTransparency)
+		self:print(love.timer.getFPS(), 5, 5)
 		love.graphics.setColor(1, 1, 1, 1)
 	end
 end

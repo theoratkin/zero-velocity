@@ -120,6 +120,9 @@ function love.keypressed(key, scancode, isrepeat)
 			music:play()
 		end
 	end
+	if scancode == "f2" then
+		ui:toggleFPS()
+	end
 	root:keypressed(key, scancode, isrepeat)
 end
 
