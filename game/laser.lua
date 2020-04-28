@@ -127,6 +127,14 @@ function Laser:setActive(state)
 end
 
 
+function Laser:reset()
+	self:setActive(false)
+	self.heat = 0
+	self.ui:setHeat(0)
+	self.ui:setOverheat(false)
+end
+
+
 function Laser:onOverheating()
 	self.overheat = true
 	self.overheatingSound:play()

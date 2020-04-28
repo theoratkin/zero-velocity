@@ -133,6 +133,7 @@ function love.update(dt)
 		gameOverTimer = 0
 		ui:setState("gameover")
 		ship:setActive(false)
+		laser:reset()
 		asteroids:reset()
 	end
 	if fireDown() and (ui:getState() == "title" or ui:getState() == "gameover") then
