@@ -27,3 +27,7 @@ overheating!
 ## Credits
 
 See [`CREDITS.md`](./CREDITS.md).
+
+## Copyright
+
+See [`copyright`](./copyright).
