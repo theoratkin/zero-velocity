@@ -157,8 +157,8 @@ function love.draw()
 	if gameWon then
 		love.graphics.setColor(0.7, 0.7, 0.7, 1)
 	end
-	root:draw()
 	asteroids:draw()
+	root:draw()
 	if gameWon then
 		love.graphics.setColor(1, 1, 1, 1)
 	end
