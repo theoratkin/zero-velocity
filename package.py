@@ -219,6 +219,20 @@ def linux(arch:str):
 # Main ##############################################################
 #####################################################################
 
+known_targets = [
+    'all',
+    'win', 'win32', 'win64',
+    'linux', 'linux32', 'linux64'
+]
+targets = sys.argv[1:]
+
+# Checking targets.
+if len(targets) == 0 or not set(targets) <= set(known_targets):
+    print('Unknown target specified. Available targets:')
+    for target in known_targets:
+        print('  ' + target)
+    exit(1)
+
 # Creating build directory.
 if not os.path.exists(builddir):
     os.makedirs(builddir)
@@ -231,7 +245,6 @@ if not os.path.exists(dldir):
 zip(gamedir, '../' + lovefile, ['.'])
 
 # Packaging everything.
-targets = sys.argv
 if 'all' in targets:
     targets.append('win')
     targets.append('linux')
