@@ -3,14 +3,14 @@
 ![banner](media/banner.png)
 
 You are being sucked into a black hole and you ran out of fuel for the
-hyperdrive! All you have is your spaceship, 2 short-range mining lasers and...
+hyperdrive! All you have is your spaceship, 2 short-range mining lasers, and...
 a bunch of hyperfuel-rich asteroids heading towards you!
 
 Defend your ship, mine enough asteroids to fuel your hyperdrive and make a
 desperate jump before too many asteroids get drawn to you by the gravity!
 
-Keep in mind that your lasers consume fuel too. And... watch out for
-overheating!
+The hotter the lasers are, the more damage they deal. But be careful to avoid
+overheating! And keep in mind that your lasers need fuel too.
 
 ## Controls
 

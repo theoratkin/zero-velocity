@@ -12,7 +12,8 @@ press2Start = "Press Fire to start"
 press2Restart = "Press Fire to restart"
 
 rulesDesc1 = "Mine " .. goal .. " fuel to escape the Black Hole!"
-rulesDesc2 = "Your lasers need fuel too. And watch out for overheating!"
+rulesDesc2 = "The hotter the lasers are, the more damage they deal."
+rulesDesc3 = "But be careful to avoid overheating!"
 
 winMessage1 = "Congratulations!"
 winMessage2 = "You have escaped the Black Hole and you are save now."
@@ -168,9 +169,10 @@ function UI:draw()
 
 		self:printAtCenter(press2Start, -150)
 
-		local descOffset = -40
+		local descOffset = -45
 		self:printAtCenter(rulesDesc1, descOffset)
 		self:printAtCenter(rulesDesc2, descOffset + self.fontHeight)
+		self:printAtCenter(rulesDesc3, descOffset + self.fontHeight * 2)
 
 		local creditsOffset = 50
 		self:printAtCenter(madeWithLove, creditsOffset + self.fontHeight * 2)
