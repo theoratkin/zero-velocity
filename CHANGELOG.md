@@ -16,7 +16,7 @@ This project adheres to [Semantic Versioning][semver].
 - AppImage builds.
 - An option to toggle FPS display with F2.
 
-## Changed
+### Changed
 - Laser's damage is now proportional to its heat.
 - Move all HUD to the center of the screen.
 - Make the HUD transparent so it doesn't get in the way too much.
