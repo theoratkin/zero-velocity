@@ -161,7 +161,6 @@ end
 
 
 function UI:draw()
-	local width = 0
 	if self.state == "title" then
 		local titleOffset = -300
 		self:printAtCenter(gameName, titleOffset)
