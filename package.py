@@ -10,7 +10,7 @@ import tarfile
 gamename = 'ZeroVelocity'
 
 lovever = '11.3'
-gamever = '1.0'
+gamever = '2.0'
 
 gamedir = './game'
 resdir = gamedir + '/res'
