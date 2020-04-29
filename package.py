@@ -17,7 +17,7 @@ resdir = gamedir + '/res'
 builddir = './build'
 dldir = builddir + '/.downloads'
 
-lovefile = builddir + '/' + gamename + '.love'
+lovefile = '%s/%s-%s.love' % (builddir, gamename, gamever)
 desktopfile = 'desktop'
 iconpng = resdir + '/icon.png'
 iconico = 'media/icon.ico'
