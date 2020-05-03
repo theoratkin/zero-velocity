@@ -8,6 +8,13 @@ All notable changes to this project will be documented in this file.
 The changelog format is based on [Keep a Changelog][keepachangelog]. \
 This project adheres to [Semantic Versioning][semver].
 
+## [Unreleased]
+
+### Added
+- Ship can now be precisely rotated with a joystick.
+- Data-driven input mappings, which enables custom mappings in the future.
+
+
 ## [2.0.0] - 2020-04-28
 
 ### Added
@@ -25,6 +32,7 @@ This project adheres to [Semantic Versioning][semver].
 ### Fixed
 - Heat being negative sometimes.
 - Time counter increases when the game is not active.
+
 
 ## [1.0.0] - 2020-04-16
 
