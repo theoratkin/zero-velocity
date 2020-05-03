@@ -2,7 +2,7 @@ Node = require "node"
 local Ship = Node:extend()
 
 
-function Ship:new(name, sprite, world, ui)
+function Ship:new(name, sprite, world, input)
 	self.super:new(name)
 	self.name = name
 	self.sprite = sprite 
@@ -12,7 +12,7 @@ function Ship:new(name, sprite, world, ui)
 	self.children = {}
 	self.pauseState = true
 	self.active = false
-	self.ui = ui
+	self.input = input
 	self.ignorefirebutton = false
 
 	self.scale = Vector(5, 5)
@@ -64,37 +64,16 @@ function Ship:update(dt)
 	else
 		self.body:setActive(true)
 	end
-	local joystick = love.joystick.getJoysticks()[1]
-	local axis = 0
-	local fireDown = false
-	local treshold = 0.3
-	if joystick ~= nil then
-		axis = joystick:getAxis(1)
-		fireDown = joystick:isDown(1)
-		if math.abs(axis) < treshold then
-			axis = 0
-		end
+
+	if self.input:state("right") then
+		self:rotate(self.rotationspeed * dt * self.input:value("right"))
 	end
 
-	if  love.keyboard.isScancodeDown("right") or
-	    love.keyboard.isScancodeDown("d") or
-	    love.keyboard.isScancodeDown("l") or
-	    love.keyboard.isScancodeDown(";") or
-		axis > 0
-	then
-		self:rotate(self.rotationspeed * dt)
+	if self.input:state("left") then
+		self:rotate(self.rotationspeed * dt * self.input:value("left"))
 	end
 
-	if  love.keyboard.isScancodeDown("left") or
-	    love.keyboard.isScancodeDown("a") or
-	    love.keyboard.isScancodeDown("h") or
-	    love.keyboard.isScancodeDown("j") or
-		axis < 0
-	then
-		self:rotate(self.rotationspeed * -dt)
-	end
-
-	if love.keyboard.isScancodeDown("space") or fireDown then
+	if self.input:state("fire") then
 		if not self.ignorefirebutton then
 			if self:laser():canFire() then
 				self:laser():setActive(true)
