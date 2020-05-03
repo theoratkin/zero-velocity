@@ -4,6 +4,7 @@ Ship = require "ship"
 Laser = require "laser"
 AsteroidManager = require "asteroid_manager"
 UI = require "ui"
+Input = require "input"
 FrameAnim = require "frameanim"
 
 
@@ -14,8 +15,10 @@ function love.load()
 	world = love.physics.newWorld(0, 0, true)
 	world:setCallbacks(beginContact, endContact)
 
-	ui = UI()
+	input = Input()
+	ui = UI(input)
 	ui:setWinCallback(onWin)
+
 	root = Node(nil)
 
 	sprites = Sprite("res/sprites.png")
@@ -32,7 +35,7 @@ function love.load()
 	sprites:addQuad("asteroid8", 36, 23, 20, 13, 10, 6)
 	sprites:addQuad("asteroid9", 38, 42, 12, 25, 6, 12)
 
-	ship = Ship("ship", sprites, world, ui)
+	ship = Ship("ship", sprites, world, input)
 	asteroids = AsteroidManager(sprites, ship, world, ui)
 	laser = Laser("laser", sprites, ship, asteroids, ui)
 	asteroids.laser = laser
@@ -96,14 +99,13 @@ function love.resize(w, h)
 end
 
 
-function fireDown()
-	local joystick = love.joystick.getJoysticks()[1]
-	local fireDown = false
-	if joystick ~= nil then
-		fireDown = joystick:isDown(1)
-	end
+function love.joystickadded(joystick)
+	input:joystickadded(joystick)
+end
 
-	return love.keyboard.isScancodeDown("space") or fireDown
+
+function love.joystickremoved(joystick)
+	input:joystickremoved(joystick)
 end
 
 
@@ -128,6 +130,7 @@ end
 
 
 function love.update(dt)
+	input:update(dt)
 	if gameOver then
 		gameOverTimer = gameOverTimer + dt
 	end
@@ -139,7 +142,9 @@ function love.update(dt)
 		laser:reset()
 		asteroids:reset()
 	end
-	if fireDown() and (ui:getState() == "title" or ui:getState() == "gameover") then
+	if input:down("fire") and
+	   (ui:getState() == "title" or ui:getState() == "gameover")
+	then
 		ui:resetScore()
 		ui:setState("game")
 		ship.ignorefirebutton = true
