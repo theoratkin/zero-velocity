@@ -44,6 +44,11 @@ DEFAULT_MAPPINGS = {
 		{ "key", "return" },
 		{ "button", 1 }
 	};
+
+	back = {
+		{ "key", "escape" },
+		{ "key", "backspace" },
+	};
 }
 
 function Input:new()
