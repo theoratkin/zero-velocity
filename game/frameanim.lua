@@ -48,6 +48,7 @@ function FrameAnim:draw()
 	if not self.playState then
 		return
 	end
+	love.graphics.setColor(1, 1, 1, 1)
 	x = love.graphics.getWidth() / 2
 	y = love.graphics.getHeight() / 2
 	love.graphics.draw(
