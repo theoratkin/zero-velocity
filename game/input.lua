@@ -41,6 +41,7 @@ DEFAULT_MAPPINGS = {
 
 	fire = {
 		{ "key", "space" },
+		{ "key", "return" },
 		{ "button", 1 }
 	};
 }
