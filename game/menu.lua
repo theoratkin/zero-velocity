@@ -1,0 +1,303 @@
+---
+-- Menu is responsible for drawing text entries that it holds,
+-- and handling input for interaction with them.
+--
+-- classmod: Menu
+
+Object = require "classic"
+Vector = require "vector"
+
+local Menu = Object:extend()
+
+--[[--
+  An entry is simply text that can be optionally selected.
+  table: Entry
+  
+  ?string: text           Content of the entry.
+  
+  ?bool: select           Whether the entry is selectable.
+  
+  ?table: color           Entry color in the form of {r, g, b, a}.
+  
+  ?function: onselection  Function that is called with a boolean value
+                          when the entry is selected or deselected.
+  
+  ?function: onenter      Function that is called when the selection is entered.
+]]
+
+function Menu:new(input, font)
+	--- Table that holds all entries.
+	-- Read-only; use Menu:add() to add new entries.
+	-- see: Menu:add
+	self.entries = {}
+
+	--- Inactive menu is not drawn and ignores all input.
+	self.active = false
+	--- Invisible menu is not drawn.
+	self.visible = true
+	--- Unfocused menu ignores all input.
+	self.focused = false
+
+	--- Alignment of all entries relative to the center of the screen.
+	-- Can be either left, right or center.
+	self.alignment = "left"
+	--- Offset relative to the center of the screen.
+	self.offset = 50
+
+	--- Whether selected entry is outlined even when the menu is not focused.
+	self.outlineSelection = false
+	--- Use alpha component instead of simply multiplying RBG values by alpha.
+	self.trueTransparency = false
+
+	---
+	-- Function that gets called when the back button gets pressed while the
+	-- menu is focused.
+	self.onback = nil
+
+	--- Function that gets called before each draw call.
+	self.beforedraw = nil
+
+	--- Entries font.
+	self.font = font
+	--- Font scale.
+	self.scale = 1.0
+	self:setLineHeight(2.5)
+
+	self._input = input
+	self._center = Vector(love.graphics.getDimensions())
+	self._selection = 0
+	self._selectionOffset = 10
+	-- Prevents immediate onenter() call when coming from another menu and
+	-- input:down("fire") is still true.
+	self._repeatedPressSafeguard = false
+end
+
+
+--- Add an entry to the menu.
+-- tparam: Entry entry  Entry to add.
+function Menu:add(entry)
+	-- Setting default values.
+	entry = entry or {}
+	entry.text = entry.text or ""
+	entry.color = entry.color or {1, 1, 1, 0.2}
+
+	table.insert(self.entries, entry)
+
+	-- Selecting first button.
+	if entry.select and self._selection == 0 then
+		self._selection = #self.entries
+	end
+end
+
+
+--- Update the menu.
+-- Won't do anything if self.focused or self.active are set to false.
+-- number: dt  Delta time.
+-- see: self.focused
+-- see: self.active
+function Menu:update(dt)
+	if not self.focused or not self.active then
+		self._repeatedPressSafeguard = true
+		return
+	end
+
+	if self._repeatedPressSafeguard then
+		self._repeatedPressSafeguard = false
+		return
+	end
+
+	if (self._input:down("up") or self._input:down("down")) and
+		self._selection ~= 0
+	then
+		local max = 1
+		local step = -1
+		if self._input:down("down") then
+			max = #self.entries
+			step = 1
+		end
+		local origSel = self._selection
+		if self._selection ~= max then
+			self:_callOnSelection(false)
+			-- Skip through entries that aren't buttons.
+			repeat
+				self._selection = self._selection + step
+			until (self._selection == max or
+			       self:selectedEntry().select)
+			if self:selectedEntry().select then
+				self:_callOnSelection(true)
+			else
+				self._selection = origSel
+			end
+		end
+	end
+
+	if self._input:down("fire") or self._input:down("right") then
+		entry = self:selectedEntry()
+		if entry and entry.onenter then
+			entry.onenter()
+		end
+	end
+
+	if self._input:down("left") then
+		if self.onback then
+			self.onback()
+		end
+	end
+end
+
+
+--- Draw all entries.
+--
+-- Won't do anything if self.active is set to false.
+--
+-- Won't draw anything if self.visible is set to false,
+-- but self.beforedraw() will still get called.
+-- see: self.active
+-- see: self.visible
+-- see: self.beforedraw
+function Menu:draw()
+	if not self.active then
+		return
+	end
+
+	if self.beforedraw then
+		self.beforedraw()
+	end
+
+	if not self.visible then
+		return
+	end
+
+	for i, entry in pairs(self.entries) do
+		self:_drawEntry(i, entry)
+	end
+end
+
+
+--- Set screen size.
+-- int: w  Width.
+-- int: h  Height.
+function Menu:resize(w, h)
+	self._center.x = w / 2
+	self._center.y = h / 2
+end
+
+
+--- Set line height.
+-- number: multiplier  Font height is multiplied by this number.
+function Menu:setLineHeight(mutiplier)
+	self._lineHeight = self.font:getHeight() * mutiplier
+end
+
+
+--- Select first selectable entry, if there is any.
+function Menu:selectFirst()
+	for i, entry in pairs(self.entries) do
+		if entry.select then
+			self._selection = i
+			return
+		end
+	end
+end
+
+
+--- Get currently selected entry or nil if there are no selectable entries.
+-- treturn: Entry
+function Menu:selectedEntry()
+	return self.entries[self._selection]
+end
+
+
+--[[ Private methods -----------------------------------]]--
+
+
+function Menu:_callOnSelection(value)
+	local entry = self:selectedEntry()
+	if entry and entry.onselection then
+		entry.onselection(value)
+	end
+end
+
+
+function Menu:_alignCenter(text)
+	return self._center.x - self.font:getWidth(text) / 2 * self.scale
+end
+
+
+function Menu:_alignLeft(text, offset)
+	return self._center.x - self.font:getWidth(text) * self.scale - offset
+end
+
+
+function Menu:_alignRight(text, offset)
+	return self._center.x + offset
+end
+
+
+function Menu:_print(text, x, y)
+	love.graphics.print(text, x, y, 0, self.scale, self.scale)
+end
+
+
+function Menu:_getEntryHeight(i)
+	return self._center.y + self._lineHeight * (i - #self.entries / 2 - 0.66)
+end
+
+
+function Menu:_drawEntry(i, entry)
+	local height = self:_getEntryHeight(i)
+
+	-- Drawing selection line.
+	if i == self._selection then
+		self:_drawSelectionLine(height)
+	end
+
+	-- Set transparency.
+	if self.trueTransparency then
+		love.graphics.setColor(entry.color)
+	else
+		local a = entry.color[4]
+		love.graphics.setColor(
+			entry.color[1] * a,
+			entry.color[2] * a,
+			entry.color[3] * a
+		)
+	end
+	-- Get alignment function name by capitalizing first letter.
+	local alignFunc = "_align" .. self.alignment:gsub("^%l", string.upper)
+	self:_print(
+		entry.text,
+		self[alignFunc](self, entry.text, self.offset),
+		height
+	)
+end
+
+
+function Menu:_drawSelectionLine(height)
+	if not (self.focused or self.outlineSelection) then
+		return
+	end
+
+	local ax = self._center.x - self.offset + self._selectionOffset
+	local bx = 0
+	if self.alignment == "right" then
+		ax = self._center.x + self.offset - self._selectionOffset
+		bx = love.graphics.getWidth()
+	elseif self.alignment == "center" then
+		ax = love.graphics.getWidth()
+	end
+
+	local halfHeight = self._lineHeight / 2
+	local vOffset = self.font:getHeight() / 2
+	local ay = height + halfHeight + vOffset
+	local by = height - halfHeight + vOffset
+
+	love.graphics.setColor(1, 1, 1, 1)
+	love.graphics.polygon(
+		self.focused and "fill" or "line", 
+		ax, ay, ax, by, bx, by, bx, ay
+	)
+end
+
+
+return Menu
