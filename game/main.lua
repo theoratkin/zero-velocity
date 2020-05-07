@@ -17,7 +17,10 @@ function love.load()
 
 	input = Input()
 	ui = UI(input)
-	ui:setWinCallback(onWin)
+	ui.winCallback = onWin
+	ui.startGameCallback = startGame
+	ui.changeMusicVolumeCallback = changeMusicVolume
+	ui.changeSoundVolumeCallback = changeSoundVolume
 
 	root = Node(nil)
 
@@ -50,8 +53,11 @@ function love.load()
 
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
-	music:setVolume(0.7)
+	musicVolume = 70
+	music:setVolume(musicVolume / 100)
 	music:play()
+
+	soundVolume = 100
 
 	explosion = Sprite("res/explosion.png")
 	explosionAnim = FrameAnim(explosion, 40, 5, 5, 11)
@@ -76,7 +82,6 @@ end
 
 function onWin()
 	gameWon = true
-	asteroids:pause()
 	ship:setActive(false)
 	explosionAnim:play()
 end
@@ -90,6 +95,21 @@ end
 
 function endContact(a, b, contact)
 	laser:endContact(a:getUserData(), b:getUserData())
+end
+
+
+function changeMusicVolume()
+	musicVolume = musicVolume + 10
+	if musicVolume > 100 then musicVolume = 0 end
+	music:setVolume(musicVolume / 100)
+	return musicVolume
+end
+
+
+function changeSoundVolume()
+	soundVolume = soundVolume + 10
+	if soundVolume > 100 then soundVolume = 0 end
+	return soundVolume
 end
 
 
@@ -110,22 +130,20 @@ end
 
 
 function love.keypressed(key, scancode, isrepeat)
-	-- Exit when Escape or Q is pressed.
-	if scancode == "escape" or scancode == "q" then
-		love.event.quit()
-		return
-	end
-	if scancode == "m" then
-		if music:isPlaying() then
-			music:pause()
-		else
-			music:play()
-		end
-	end
 	if scancode == "f2" then
 		ui:toggleFPS()
 	end
 	root:keypressed(key, scancode, isrepeat)
+end
+
+
+function startGame()
+	ui:resetScore()
+	ui:setState("game")
+	ship.ignorefirebutton = true
+	ship:pause(false)
+	ship:setActive(true)
+	asteroids:pause(false)
 end
 
 
@@ -141,17 +159,6 @@ function love.update(dt)
 		ship:setActive(false)
 		laser:reset()
 		asteroids:reset()
-	end
-	if input:down("fire") and
-	   (ui:getState() == "title" or ui:getState() == "gameover")
-	then
-		ui:resetScore()
-		ui:setState("game")
-		ship.ignorefirebutton = true
-		ship:pause(false)
-		ship:setActive(true)
-		asteroids:pause(false)
-		return
 	end
 
 	world:update(dt)
