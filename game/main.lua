@@ -6,6 +6,7 @@ AsteroidManager = require "asteroid_manager"
 UI = require "ui"
 Input = require "input"
 FrameAnim = require "frameanim"
+Session = require "session"
 
 
 function love.load()
@@ -16,11 +17,7 @@ function love.load()
 	world:setCallbacks(beginContact, endContact)
 
 	input = Input()
-	ui = UI(input)
-	ui.winCallback = onWin
-	ui.startGameCallback = startGame
-	ui.changeMusicVolumeCallback = changeMusicVolume
-	ui.changeSoundVolumeCallback = changeSoundVolume
+	session = Session()
 
 	root = Node(nil)
 
@@ -39,17 +36,13 @@ function love.load()
 	sprites:addQuad("asteroid9", 38, 42, 12, 25, 6, 12)
 
 	ship = Ship("ship", sprites, world, input)
-	asteroids = AsteroidManager(sprites, ship, world, ui)
-	laser = Laser("laser", sprites, ship, asteroids, ui)
+	asteroids = AsteroidManager(sprites, ship, world, session)
+	laser = Laser("laser", sprites, ship, asteroids, session)
 	asteroids.laser = laser
 	root:add(ship)
 	ship:add(laser)
 
-	ship:setGameOverCallback(onGameOver)
-
-	gameOver = false
-	gameOverTimer = 0
-	gameWon = false
+	ship.onGameOver:add(session.gameOver, session)
 
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
@@ -61,29 +54,60 @@ function love.load()
 
 	explosion = Sprite("res/explosion.png")
 	explosionAnim = FrameAnim(explosion, 40, 5, 5, 11)
-	explosionAnim:setOnAnimEndCallback(onExplosionAnimEnd)
+	explosionAnim.onAnimEnd:add(session.finalAnimEnd, session)
+
+	session.ship = ship
+	session.asteroids = asteroids
+	session.laser = laser
+	session.explosionAnim = explosionAnim
+
+	ui = UI(input, session)
+	ui.startGameCallback:add(session.start, session)
+	ui.changeMusicVolumeCallback = changeMusicVolume
+	ui.changeSoundVolumeCallback = changeSoundVolume
 end
 
 
-function onGameOver()
-	ui:onGameOver()
-	asteroids:onGameOver()
-	gameOver = true
-	print("Game over!")
+function love.keypressed(key, scancode, isrepeat)
+	if scancode == "f2" then
+		ui:toggleFPS()
+	end
+	root:keypressed(key, scancode, isrepeat)
 end
 
 
-function onExplosionAnimEnd()
-	asteroids:setAsteroidsMultiplier(0.5)
-	asteroids:reset()
-	ui:setState("win")
+function love.update(dt)
+	input:update(dt)
+	world:update(dt)
+	asteroids:update(dt)
+	root:update(dt)
+	explosionAnim:update(dt)
+	session:update(dt)
+	ui:update(dt)
 end
 
 
-function onWin()
-	gameWon = true
-	ship:setActive(false)
-	explosionAnim:play()
+function love.draw()
+	asteroids:draw()
+	root:draw()
+	explosionAnim:draw()
+	ui:draw()
+end
+
+
+function love.resize(w, h)
+	ship:resize(w, h)
+	ui:resize(w, h)
+end
+
+
+function love.joystickadded(joystick)
+	input:joystickadded(joystick)
+end
+
+
+function love.joystickremoved(joystick)
+	input:joystickremoved(joystick)
 end
 
 
@@ -113,71 +137,3 @@ function changeSoundVolume()
 end
 
 
-function love.resize(w, h)
-	ship:resize(w, h)
-	ui:resize(w, h)
-end
-
-
-function love.joystickadded(joystick)
-	input:joystickadded(joystick)
-end
-
-
-function love.joystickremoved(joystick)
-	input:joystickremoved(joystick)
-end
-
-
-function love.keypressed(key, scancode, isrepeat)
-	if scancode == "f2" then
-		ui:toggleFPS()
-	end
-	root:keypressed(key, scancode, isrepeat)
-end
-
-
-function startGame()
-	ui:resetScore()
-	ui:setState("game")
-	ship.ignorefirebutton = true
-	ship:pause(false)
-	ship:setActive(true)
-	asteroids:pause(false)
-end
-
-
-function love.update(dt)
-	input:update(dt)
-	if gameOver then
-		gameOverTimer = gameOverTimer + dt
-	end
-	if gameOver and gameOverTimer >= 1.0 then
-		gameOver = false
-		gameOverTimer = 0
-		ui:setState("gameover")
-		ship:setActive(false)
-		laser:reset()
-		asteroids:reset()
-	end
-
-	world:update(dt)
-	asteroids:update(dt)
-	root:update(dt)
-	ui:update(dt)
-	explosionAnim:update(dt)
-end
-
-
-function love.draw()
-	if gameWon then
-		love.graphics.setColor(0.7, 0.7, 0.7, 1)
-	end
-	asteroids:draw()
-	root:draw()
-	if gameWon then
-		love.graphics.setColor(1, 1, 1, 1)
-	end
-	ui:draw()
-	explosionAnim:draw()
-end

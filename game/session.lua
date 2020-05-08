@@ -1,0 +1,155 @@
+---
+-- Session controls game flow, difficulty,
+-- and transition between different states.
+-- classmod: Session
+
+Object = require "classic"
+Event  = require "event"
+local Session = Object:extend()
+
+
+function Session:new()
+	--- Required score amount to beat the game.
+	self.goal = 10000
+	--- Starting score.
+	self.startingScore = 200
+	--- Score multiplier.
+	self.scoreMultiplier = 0.3
+	--- Countdown time in seconds.
+	self.countdownTime = 10
+
+	--- Current score.
+	self.score = self.startingScore
+	--- Session duration.
+	self.timer = 0
+	--- Whether score goal has been reached.
+	self.goalReached = false
+	--- Current countdown.
+	self.winCountdown = self.countdownTime
+
+	--- Event that is invoked on game over after the delay.
+	self.onGameOver = Event()
+	--- Event that is invoked when the countdown hits zero.
+	self.onWin = Event()
+	--- Event that is invoked at the end of the final animation.
+	self.onFinalAnimEnd = Event()
+
+	self._gameOver = false
+	self._gameOverDelay = 1
+	self._gameOverDelayTimer = 0
+end
+
+
+--[[ Callbacks -----------------------------------------]]--
+
+
+--- Start new run.
+-- Called from UI when the play button is pressed.
+function Session:start()
+	self.timer = 0
+	self:resetScore()
+	self.laser:reset()
+	self.ship.ignorefirebutton = true
+	self.ship:pause(false)
+	self.ship:setActive(true)
+	self.asteroids:pause(false)
+end
+
+
+--- Called immediately when an asteroid collides with the ship.
+function Session:gameOver()
+	self._gameOver = true
+	self.goalReached = false
+	self.winCountdown = self.countdownTime
+	self.asteroids:onGameOver()
+	print("Game over!")
+end
+
+
+--- Called after the game over delay.
+function Session:gameOverDelayed()
+	self._gameOver = false
+	self._gameOverDelayTimer = 0
+	self.ship:setActive(false)
+	self.asteroids:reset()
+	self.onGameOver:invoke()
+end
+
+
+--- Called when the countdown hits zero.
+function Session:win()
+	self.goalReached = false
+	self.winCountdown = self.countdownTime
+	self.ship:setActive(false)
+	self.explosionAnim:play()
+	print("Game won!")
+	self.onWin:invoke()
+end
+
+
+--- Called at the end of the final animation.
+function Session:finalAnimEnd()
+	self.asteroids:setAsteroidsMultiplier(0.5)
+	self.asteroids:reset()
+	self.onFinalAnimEnd:invoke()
+end
+
+
+--- Update the session.
+function Session:update(dt)
+	self.timer = self.timer + dt
+
+	if self._gameOver then
+		self._gameOverDelayTimer = self._gameOverDelayTimer + dt
+		if self._gameOverDelayTimer >= self._gameOverDelay then
+			self:gameOverDelayed()
+		end
+	end
+
+	if self.goalReached then
+		self.winCountdown = self.winCountdown - 1 * dt
+		if self.winCountdown <= 1 then
+			self:win()
+		end
+	end
+end
+
+
+--[[ Score ---------------------------------------------]]--
+
+
+--- Increase the score by selected amount taking the multiplier into account.
+-- number: score  Amount to add.
+function Session:addScore(score)
+	self.score = self.score + score * self.scoreMultiplier
+	if self.score >= self.goal then
+		self.goalReached = true
+	end
+end
+
+
+--- Decrease the score by selected amount.
+-- Makes sure that the score is never below 0.
+-- number: score  Amount to reduce.
+function Session:reduceScore(score)
+	self.score = self.score - score
+	if self.score < 0 then
+		self.score = 0
+	end
+end
+
+
+--- Reset the score to its starting amount.
+function Session:resetScore()
+	self.score = self.startingScore
+end
+
+
+--- Get current score.
+-- treturn: number
+function Session:getScore()
+	return self.score
+end
+
+
+return Session

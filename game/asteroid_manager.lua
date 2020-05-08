@@ -29,7 +29,7 @@ local AsteroidScores = {
 }
 
 
-function AsteroidManager:new(sprites, ship, world, ui)
+function AsteroidManager:new(sprites, ship, world, session)
 	self.sprites = sprites
 	self.ship = ship
 	self.timepassed = 0
@@ -100,7 +100,7 @@ end
 
 function AsteroidManager:onAsteroidDestroy(asteroid)
 	local score = AsteroidScores[asteroid.name]
-	ui:addScore(score)
+	session:addScore(score)
 	asteroid:reset()
 	self.sound:play()
 end

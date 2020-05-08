@@ -1,4 +1,5 @@
 Object = require "classic"
+Event  = require "event"
 local FrameAnim = Object:extend()
 
 
@@ -9,6 +10,7 @@ function FrameAnim:new(sprite, size, cols, rows, frames)
 	self.frame = 1
 	self.frames = frames
 	self.animSpeed = 10
+	self.onAnimEnd = Event()
 
 	local count = 1
 	for x = 0, cols do
@@ -37,9 +39,7 @@ function FrameAnim:update(dt)
 	self.frame = self.frame + dt * self.animSpeed
 	if self.frame > self.frames then
 		self.playState = false
-		if self.onAnimEndCallback ~= nil then
-			self.onAnimEndCallback()
-		end
+		self.onAnimEnd:invoke()
 	end
 end
 
