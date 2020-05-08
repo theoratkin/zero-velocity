@@ -3,7 +3,7 @@ Vector = require "vector"
 local Laser = Node:extend()
 
 
-function Laser:new(name, sprite, ship, asteroidManager, ui)
+function Laser:new(name, sprite, ship, asteroidManager, session)
 	self.sprite = sprite
 	self.name = name
 	self.quad = sprite:getQuad(self.name)
@@ -24,7 +24,7 @@ function Laser:new(name, sprite, ship, asteroidManager, ui)
 	self.overheat = false
 	self.damageMul = 4
 
-	self.ui = ui
+	self.session = session
 
 	self.position = Vector()
 	self.scale = Vector(5, 5)
@@ -54,8 +54,7 @@ function Laser:updateHeat(dt)
 			return true
 		end
 		self.heat = self.heat + dt * self.heatingSpeed
-		ui:setHeat(self.heat)
-		ui:reduceScore(self.fuelConsumptionRate * dt)
+		session:reduceScore(self.fuelConsumptionRate * dt)
 
 	-- Cooling
 	else
@@ -68,10 +67,7 @@ function Laser:updateHeat(dt)
 		if self.heat <= 0 then
 			self.overheat = false
 			self.heat = 0
-			self.ui:setOverheat(false)
 		end
-
-		ui:setHeat(self.heat)
 	end
 
 	return false
@@ -107,7 +103,7 @@ end
 
 
 function Laser:canFire()
-	return not self.overheat and self.ui:getScore() ~= 0
+	return not self.overheat and self.session:getScore() ~= 0
 end
 
 
@@ -130,15 +126,12 @@ end
 function Laser:reset()
 	self:setActive(false)
 	self.heat = 0
-	self.ui:setHeat(0)
-	self.ui:setOverheat(false)
 end
 
 
 function Laser:onOverheating()
 	self.overheat = true
 	self.overheatingSound:play()
-	self.ui:setOverheat(true)
 end
 
 

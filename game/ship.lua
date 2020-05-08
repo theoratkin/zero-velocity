@@ -1,4 +1,5 @@
 Node = require "node"
+Event = require "event"
 local Ship = Node:extend()
 
 
@@ -34,6 +35,8 @@ function Ship:new(name, sprite, world, input)
 	self.fixture:setSensor(true)
 
 	self.sound = love.audio.newSource("res/ship_explosion.ogg", "static")
+
+	self.onGameOver = Event()
 end
 
 
@@ -115,11 +118,6 @@ function Ship:pause(state)
 end
 
 
-function Ship:setGameOverCallback(func)
-	self.onGameOver = func
-end
-
-
 function Ship:onContact(a, b)
 	if self.pauseState then
 		return
@@ -131,10 +129,8 @@ function Ship:onContact(a, b)
 		end
 		self.pauseState = true
 		self:laser().sound:pause()
-		if self.onGameOver ~= nil then
-			self.sound:play()
-			self.onGameOver()
-		end
+		self.sound:play()
+		self.onGameOver:invoke()
 	end
 end
 
