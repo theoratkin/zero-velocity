@@ -251,6 +251,7 @@ function UI:createMenus()
 			self.menus.gameover.active = false
 			self.menus.stats.active = false
 			self.menus.main.active = true
+			self.menus.options.offset = self.menus.main.offset
 		end
 	})
 
