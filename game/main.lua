@@ -46,7 +46,7 @@ function love.load()
 
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
-	musicVolume = 70
+	musicVolume = 50
 	music:setVolume(musicVolume / 100)
 	music:play()
 
