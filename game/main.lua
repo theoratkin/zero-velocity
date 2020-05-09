@@ -78,7 +78,9 @@ end
 
 function love.update(dt)
 	input:update(dt)
-	world:update(dt)
+	if not session._paused then
+		world:update(dt)
+	end
 	asteroids:update(dt)
 	root:update(dt)
 	explosionAnim:update(dt)

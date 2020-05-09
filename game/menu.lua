@@ -49,10 +49,12 @@ function Menu:new(input, font)
 	--- Use alpha component instead of simply multiplying RBG values by alpha.
 	self.trueTransparency = false
 
-	---
-	-- Function that gets called when the back button gets pressed while the
-	-- menu is focused.
+	--- Callback for when the back button gets pressed while focused.
 	self.onback = nil
+	--- Callback for when the left button gets pressed while focused.
+	self.onleft = nil
+	--- Callback for when the right button gets pressed while focused.
+	self.onright = nil
 
 	--- Function that gets called before each draw call.
 	self.beforedraw = nil
@@ -138,9 +140,9 @@ function Menu:update(dt)
 		end
 	end
 
-	if self._input:down("left") then
-		if self.onback then
-			self.onback()
+	for i, mapping in pairs({ "back", "right", "left" }) do
+		if self._input:down(mapping) and self["on"..mapping] then
+			self["on"..mapping]()
 		end
 	end
 end

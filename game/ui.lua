@@ -66,6 +66,7 @@ function UI:createMenus()
 		end;
 		onenter = function()
 			self.menus.main.focused = false
+			self.menus.pause.focused = false
 			self.menus.options.focused = true
 		end;
 	})
@@ -114,7 +115,9 @@ function UI:createMenus()
 	options.onback = function()
 		self.menus.options.focused = false
 		self.menus.main.focused = true
+		self.menus.pause.focused = true
 	end
+	options.onleft = options.onback
 
 	local credits = Menu(input, self.font)
 	credits.alignment = "right"
@@ -146,6 +149,8 @@ function UI:createMenus()
 			self.menus.hudFuel.visible = fraction > 0.5
 		end
 	end
+	hudFuel.focused = true
+	hudFuel.onback = function() self:onPause() end
 
 	local hudHeat = Menu(input, self.font)
 	hudHeat.offset = -200
@@ -163,6 +168,37 @@ function UI:createMenus()
 		local heat = math.floor(laser.heat) .. "%"
 		self.menus.hudHeat.entries[1].text = heat
 	end
+
+	local pause = Menu(input, self.font)
+	pause.alignment = "left"
+	pause.offset = hudFuel.offset
+	pause:add({
+		select = true;
+		text = "Resume";
+		onenter = function()
+			self.session:pause(false)
+			self.menus.hudFuel.active = true
+			self.menus.hudHeat.active = true
+			self.menus.pause.active = false
+		end
+	})
+	-- Options menu.
+	pause:add(main.entries[2])
+	pause:add({
+		select = true;
+		text = "Exit";
+		onenter = function()
+			self.session:pause(false)
+			self.menus.pause.active = false
+			self.menus.main.active = true
+			self.menus.options.offset = self.menus.main.offset
+			self.session:reset()
+		end;
+	})
+	pause.outlineSelection = true
+	pause.focused = true
+	pause.onback = pause.entries[1].onenter
+
 
 	local gameover = Menu(input, self.font)
 	gameover.alignment = "left"
@@ -219,10 +255,21 @@ function UI:createMenus()
 	self.menus.main = main
 	self.menus.options = options
 	self.menus.credits = credits
+	self.menus.pause = pause
 	self.menus.hudFuel = hudFuel
 	self.menus.hudHeat = hudHeat
 	self.menus.gameover = gameover
 	self.menus.gamewon = gamewon
+end
+
+
+function UI:onPause()
+	self.session:pause(true)
+	self.menus.hudFuel.active = false
+	self.menus.hudHeat.active = false
+	self.menus.options.offset = self.menus.pause.offset
+	self.menus.pause:selectFirst()
+	self.menus.pause.active = true
 end
 
 

@@ -37,6 +37,7 @@ function Session:new()
 	self._gameOver = false
 	self._gameOverDelay = 1
 	self._gameOverDelayTimer = 0
+	self._paused = false
 end
 
 
@@ -50,9 +51,23 @@ function Session:start()
 	self:resetScore()
 	self.laser:reset()
 	self.ship.ignorefirebutton = true
-	self.ship:pause(false)
 	self.ship:setActive(true)
-	self.asteroids:pause(false)
+	self:pause(false)
+end
+
+
+--- Pause the game.
+function Session:pause(state)
+	self._paused = state
+	self.ship:pause(state)
+	self.asteroids:pause(state)
+end
+
+
+function Session:reset()
+	self.ship:setActive(false)
+	self.asteroids:pause(true)
+	self.asteroids:reset()
 end
 
 
@@ -70,8 +85,7 @@ end
 function Session:gameOverDelayed()
 	self._gameOver = false
 	self._gameOverDelayTimer = 0
-	self.ship:setActive(false)
-	self.asteroids:reset()
+	self:reset()
 	self.onGameOver:invoke()
 end
 
@@ -97,6 +111,10 @@ end
 
 --- Update the session.
 function Session:update(dt)
+	if self._paused then
+		return
+	end
+
 	self.timer = self.timer + dt
 
 	if self._gameOver then
