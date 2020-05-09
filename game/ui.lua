@@ -4,8 +4,10 @@ Menu = require "menu"
 Event = require "event"
 local UI = Object:extend()
 
-gameName = "Zero Velocity"
+gameName = "ZERO VELOCITY"
 author = "Theogen Ratkin"
+
+press2Start = "Press Fire to start"
 
 rulesDesc1 = "Mine %s fuel to escape the Black Hole!"
 rulesDesc2 = "The hotter the lasers are, the more damage they deal."
@@ -47,6 +49,30 @@ end
 
 
 function UI:createMenus()
+	local title = Menu(input, self.font)
+	title.alignment = "center"
+	title:add({
+		text = gameName,
+		color = {1, 1, 1, 1},
+		scale = 3.0,
+		lineHeight = self.font:getHeight() * 3.2
+	})
+	title:add({text = "by "..author, color = {1, 1, 1, .5}})
+	title:add()
+	title:add()
+	title:add({
+		select = true;
+		text = press2Start;
+		onenter = function()
+			-- Title screen is never displayed again
+			self.menus.title = nil
+			self.menus.main.active = true
+			self.menus.main.focused = true
+		end
+	})
+	title.active = true
+	title.focused = true
+
 	local main = Menu(input, self.font)
 	main.alignment = "left"
 	main:add({
@@ -85,8 +111,6 @@ function UI:createMenus()
 			love.event.quit()
 		end
 	})
-	main.active = true
-	main.focused = true
 	main.outlineSelection = true
 
 	local options = Menu(input, self.font)
@@ -254,6 +278,7 @@ function UI:createMenus()
 	})
 
 
+	self.menus.title = title
 	self.menus.main = main
 	self.menus.options = options
 	self.menus.credits = credits
