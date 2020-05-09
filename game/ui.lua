@@ -25,8 +25,9 @@ thanksForPlaying = "Thanks for playing!"
 
 function UI:new(input, session)
 	self.font = love.graphics.setNewFont(
-		"res/PressStart2P-Regular.ttf", 18, "mono"
+		"res/PressStart2P-Regular.ttf", 16, "mono"
 	)
+	self.font:setFilter("nearest", "nearest")
 	self.center = Vector(love.graphics.getDimensions())
 	self.showFPS = false
 	self.input = input
