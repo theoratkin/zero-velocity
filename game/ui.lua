@@ -264,6 +264,9 @@ end
 
 
 function UI:onPause()
+	if self.session._gameOver then
+		return
+	end
 	self.session:pause(true)
 	self.menus.hudFuel.active = false
 	self.menus.hudHeat.active = false
