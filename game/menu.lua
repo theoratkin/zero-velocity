@@ -18,6 +18,10 @@ local Menu = Object:extend()
   ?bool: select           Whether the entry is selectable.
   
   ?table: color           Entry color in the form of {r, g, b, a}.
+
+  ?number: scale          Font scale.
+
+  ?number: lineHeight     Line height.
   
   ?function: onselection  Function that is called with a boolean value
                           when the entry is selected or deselected.
@@ -61,9 +65,8 @@ function Menu:new(input, font)
 
 	--- Entries font.
 	self.font = font
-	--- Font scale.
-	self.scale = 1.0
-	self:setLineHeight(2.5)
+	--- Default line height multiplier.
+	self.lineHeight = 2.5
 
 	self._input = input
 	self._center = Vector(love.graphics.getDimensions())
@@ -82,6 +85,8 @@ function Menu:add(entry)
 	entry = entry or {}
 	entry.text = entry.text or ""
 	entry.color = entry.color or {1, 1, 1, 0.2}
+	entry.scale = entry.scale or 1.0
+	entry.lineHeight = entry.lineHeight or self.font:getHeight() * self.lineHeight
 
 	table.insert(self.entries, entry)
 
@@ -185,13 +190,6 @@ function Menu:resize(w, h)
 end
 
 
---- Set line height.
--- number: multiplier  Font height is multiplied by this number.
-function Menu:setLineHeight(mutiplier)
-	self._lineHeight = self.font:getHeight() * mutiplier
-end
-
-
 --- Select first selectable entry, if there is any.
 function Menu:selectFirst()
 	for i, entry in pairs(self.entries) do
@@ -221,37 +219,37 @@ function Menu:_callOnSelection(value)
 end
 
 
-function Menu:_alignCenter(text)
-	return self._center.x - self.font:getWidth(text) / 2 * self.scale
+function Menu:_alignCenter(text, scale)
+	return self._center.x - self.font:getWidth(text) / 2 * scale
 end
 
 
-function Menu:_alignLeft(text, offset)
-	return self._center.x - self.font:getWidth(text) * self.scale - offset
+function Menu:_alignLeft(text, scale, offset)
+	return self._center.x - self.font:getWidth(text) * scale - offset
 end
 
 
-function Menu:_alignRight(text, offset)
+function Menu:_alignRight(text, scale, offset)
 	return self._center.x + offset
 end
 
 
-function Menu:_print(text, x, y)
-	love.graphics.print(text, x, y, 0, self.scale, self.scale)
+function Menu:_print(text, x, y, scale)
+	love.graphics.print(text, x, y, 0, scale, scale)
 end
 
 
-function Menu:_getEntryHeight(i)
-	return self._center.y + self._lineHeight * (i - #self.entries / 2 - 0.66)
+function Menu:_getEntryHeight(i, lineHeight)
+	return self._center.y + lineHeight * (i - #self.entries / 2 - 0.66)
 end
 
 
 function Menu:_drawEntry(i, entry)
-	local height = self:_getEntryHeight(i)
+	local height = self:_getEntryHeight(i, entry.lineHeight)
 
 	-- Drawing selection line.
 	if i == self._selection then
-		self:_drawSelectionLine(height)
+		self:_drawSelectionLine(height, entry.lineHeight)
 	end
 
 	-- Set transparency.
@@ -269,13 +267,14 @@ function Menu:_drawEntry(i, entry)
 	local alignFunc = "_align" .. self.alignment:gsub("^%l", string.upper)
 	self:_print(
 		entry.text,
-		self[alignFunc](self, entry.text, self.offset),
-		height
+		self[alignFunc](self, entry.text, entry.scale, self.offset),
+		height,
+		entry.scale
 	)
 end
 
 
-function Menu:_drawSelectionLine(height)
+function Menu:_drawSelectionLine(height, lineHeight)
 	if not (self.focused or self.outlineSelection) then
 		return
 	end
@@ -289,7 +288,7 @@ function Menu:_drawSelectionLine(height)
 		ax = love.graphics.getWidth()
 	end
 
-	local halfHeight = self._lineHeight / 2
+	local halfHeight = lineHeight / 2
 	local vOffset = self.font:getHeight() / 2
 	local ay = height + halfHeight + vOffset
 	local by = height - halfHeight + vOffset
