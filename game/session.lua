@@ -34,6 +34,9 @@ function Session:new()
 	--- Event that is invoked at the end of the final animation.
 	self.onFinalAnimEnd = Event()
 
+	--- In endless mode there is no goal.
+	self.endlessMode = false
+
 	self._gameOver = false
 	self._gameOverDelay = 1
 	self._gameOverDelayTimer = 0
@@ -46,9 +49,14 @@ end
 
 --- Start new run.
 -- Called from UI when the play button is pressed.
-function Session:start()
+function Session:start(endlessMode)
 	self.timer = 0
-	self:resetScore()
+	if endlessMode then
+		self.endlessMode = true
+	else
+		self.endlessMode = false
+		self:resetScore()
+	end
 	self.laser:reset()
 	self.ship.ignorefirebutton = true
 	self.ship:setActive(true)
@@ -139,7 +147,7 @@ end
 -- number: score  Amount to add.
 function Session:addScore(score)
 	self.score = self.score + score * self.scoreMultiplier
-	if self.score >= self.goal then
+	if self.score >= self.goal and not self.endlessMode then
 		self.goalReached = true
 	end
 end
