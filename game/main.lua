@@ -135,6 +135,10 @@ end
 function changeSoundVolume()
 	soundVolume = soundVolume + 10
 	if soundVolume > 100 then soundVolume = 0 end
+	asteroids.sound:setVolume(soundVolume / 100)
+	ship.sound:setVolume(soundVolume / 100)
+	laser.sound:setVolume(soundVolume / 100)
+	laser.overheatingSound:setVolume(soundVolume / 100)
 	return soundVolume
 end
 
