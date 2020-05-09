@@ -119,7 +119,7 @@ function UI:createMenus()
 	options.alignment = "right"
 	options:add({
 		select = true;
-		text = "Music -- 70%";
+		text = "Music -- 50%";
 		onenter = function()
 			if not self.changeMusicVolumeCallback then
 				return
