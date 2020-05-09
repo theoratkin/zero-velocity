@@ -22,6 +22,8 @@ musicUsed = "Music by Eric Skiff"
 fontUsed = "Font Press Start 2P by CodeMan38"
 laserSoundEffect = "Laser sound effect by sharesynth"
 
+endlessMode = "Continue to Endless Mode"
+
 thanksForPlaying = "Thanks for playing!"
 
 
@@ -164,7 +166,10 @@ function UI:createMenus()
 		if not self.session.goalReached then
 			self.menus.hudFuel.visible = true
 			self.menus.hudFuel.entries[1].color = {1, 1, 1, 0.2}
-			local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
+			local scoreText =  "F " .. score
+			if not self.session.endlessMode then
+				scoreText = scoreText .. " " ..  scorePerc .. "%"
+			end
 			self.menus.hudFuel.entries[1].text = scoreText
 		else
 			self.menus.hudFuel.entries[1].color = {1, 1, 0, 1}
@@ -263,9 +268,9 @@ function UI:createMenus()
 	gamewon:add()
 	gamewon:add({
 		select = true;
-		text = "Continue";
+		text = endlessMode;
 		onenter = function()
-			self.startGameCallback:invoke()
+			self.startGameCallback:invoke(true)
 			self.menus.gamewon.active = false
 			self.menus.hudFuel.active = true
 			self.menus.hudHeat.active = true
@@ -311,7 +316,10 @@ end
 function UI:onGameOver()
 	local score = math.floor(self.session.score)
 	local scorePerc = math.floor(score / self.session.goal * 100)
-	local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
+	local scoreText =  "F " .. score
+	if not self.session.endlessMode then
+		scoreText = scoreText .. " " ..  scorePerc .. "%"
+	end
 	self.menus.stats.entries[1].text = scoreText
 	self.menus.stats.entries[2].text = math.floor(self.session.timer) .. "s"
 	self.menus.hudFuel.active = false
