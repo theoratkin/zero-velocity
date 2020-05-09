@@ -48,6 +48,9 @@ DEFAULT_MAPPINGS = {
 	back = {
 		{ "key", "escape" },
 		{ "key", "backspace" },
+		{ "button", 2 },
+		{ "button", 7 },
+		{ "button", 8 },
 	};
 }
 
