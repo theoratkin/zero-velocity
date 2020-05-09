@@ -103,8 +103,7 @@ end
 
 --- Called at the end of the final animation.
 function Session:finalAnimEnd()
-	self.asteroids:setAsteroidsMultiplier(0.5)
-	self.asteroids:reset()
+	self:reset()
 	self.onFinalAnimEnd:invoke()
 end
 
