@@ -59,6 +59,7 @@ function Session:start(endlessMode)
 	end
 	self.laser:reset()
 	self.ship.ignorefirebutton = true
+	self.ship.rotation = 0
 	self.ship:setActive(true)
 	self:pause(false)
 end
