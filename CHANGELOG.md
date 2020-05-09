@@ -11,8 +11,25 @@ This project adheres to [Semantic Versioning][semver].
 ## [Unreleased]
 
 ### Added
+- Implement UI with the following elements:
+  - Title screen
+  - Main menu
+  - Options
+  - Credits
+  - Pause menu
+  - Game over screen
+  - Winning screen
+- Endless mode that is available on game completion.
+- Music volume is now configurable and is at 50% by default.
+- Sound volume is now configurable and is at 100% by default.
 - Ship can now be precisely rotated with a joystick.
 - Data-driven input mappings, which enables custom mappings in the future.
+
+### Changed
+- Improve font rendering.
+- Hyperdrive charge indicator is now shown in place of fuel.
+- Reset ship rotation on start.
+- Disable asteroids on the winning screen.
 
 
 ## [2.0.0] - 2020-04-28
