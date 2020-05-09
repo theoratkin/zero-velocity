@@ -179,6 +179,7 @@ function UI:createMenus()
 			self.session:pause(false)
 			self.menus.hudFuel.active = true
 			self.menus.hudHeat.active = true
+			self.menus.options.active = false
 			self.menus.pause.active = false
 		end
 	})
