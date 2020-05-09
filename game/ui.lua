@@ -227,16 +227,13 @@ function UI:createMenus()
 
 
 	local gameover = Menu(input, self.font)
-	gameover.alignment = "left"
-	gameover:add({})
-	gameover:add({})
-	gameover:add()
 	gameover:add({
 		select = true;
 		text = "Retry";
 		onenter = function()
 			self.startGameCallback:invoke()
 			self.menus.gameover.active = false
+			self.menus.stats.active = false
 			self.menus.hudFuel.active = true
 			self.menus.hudHeat.active = true
 		end
@@ -247,9 +244,16 @@ function UI:createMenus()
 		onenter = function()
 			self.menus.gameover:selectFirst()
 			self.menus.gameover.active = false
+			self.menus.stats.active = false
 			self.menus.main.active = true
 		end
 	})
+
+	local stats = Menu(input, self.font)
+	stats.alignment = "right"
+	stats:add({})
+	stats:add({})
+
 
 	local gamewon = Menu(input, self.font)
 	gamewon.alignment = "center"
@@ -286,6 +290,7 @@ function UI:createMenus()
 	self.menus.hudFuel = hudFuel
 	self.menus.hudHeat = hudHeat
 	self.menus.gameover = gameover
+	self.menus.stats = stats
 	self.menus.gamewon = gamewon
 end
 
@@ -307,12 +312,13 @@ function UI:onGameOver()
 	local score = math.floor(self.session.score)
 	local scorePerc = math.floor(score / self.session.goal * 100)
 	local scoreText =  "F " .. score .. " " ..  scorePerc .. "%"
-	self.menus.gameover.entries[1].text = scoreText
-	self.menus.gameover.entries[2].text = math.floor(self.session.timer) .. "s"
+	self.menus.stats.entries[1].text = scoreText
+	self.menus.stats.entries[2].text = math.floor(self.session.timer) .. "s"
 	self.menus.hudFuel.active = false
 	self.menus.hudHeat.active = false
 	self.menus.gameover.active = true
 	self.menus.gameover.focused = true
+	self.menus.stats.active = true
 end
 
 
