@@ -9,11 +9,12 @@ function Laser:new(name, sprite, ship, asteroidManager, session)
 	self.quad = sprite:getQuad(self.name)
 	self.active = false
 	self.ox = 6
-	self.oy = -14
+	self.oy = 14
 	self.quad.ox = self.ox
 	self.quad.oy = self.oy
 	self.ship = ship
 	self.asteroidManager = asteroidManager
+	self.length = 16
 
 	self.heatingSpeed = 30
 	self.coolingSpeed = 100
@@ -27,14 +28,17 @@ function Laser:new(name, sprite, ship, asteroidManager, session)
 	self.session = session
 
 	self.position = Vector()
-	self.scale = Vector(5, 5)
+	self.scale = 5
 
 	self.body = love.physics.newBody(
 		world,
 		0, 0,
 		"static"
 	)
-	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
+	self.shape = love.physics.newRectangleShape(
+		self.quad.w * self.scale,
+		self.quad.h * self.scale
+	)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
 	self.fixture:setUserData(self)
 	self.fixture:setSensor(true)
@@ -135,13 +139,50 @@ function Laser:onOverheating()
 end
 
 
+function Laser:rotateVector(v, originOffset, cs, sn)
+	local ox = v.x
+	local oy = v.y
+	local x = v.x + originOffset.x
+	local y = v.y + originOffset.y
+	local tx = x - ox
+	local ty = y - oy
+	local rx = tx * cs - ty * sn + ox
+	local ry = tx * sn + ty * cs + oy
+	return rx, ry
+end
+
+
+function Laser:drawLine(cs, sn, mirror)
+	local offset = Vector(
+		self.oy * self.scale,
+		(self.ox * self.scale - self.scale / 2) * mirror
+	)
+	local rx, ry = self:rotateVector(self.position, offset, cs, sn)
+
+	love.graphics.line(
+		rx, ry,
+		rx + cs * self.length * self.scale,
+		ry + sn * self.length * self.scale
+	)
+end
+
+
 function Laser:draw()
-	if self.active then
-		local perc = self.heat / 100
-		love.graphics.setColor(1, 0, 0, perc)
-		self:drawcall(self.sprite, self.quad)
-		love.graphics.setColor(1, 1, 1, 1)
+	if not self.active then
+		return
 	end
+
+	local perc = self.heat / 100
+	love.graphics.setColor(1, 0, 0, perc)
+	love.graphics.setLineWidth(self.scale)
+
+	local cs = math.cos(self.rotation + math.rad(90))
+	local sn = math.sin(self.rotation + math.rad(90))
+
+	self:drawLine(cs, sn, 1)
+	self:drawLine(cs, sn, -1)
+
+	love.graphics.setColor(1, 1, 1, 1)
 end
 
 
