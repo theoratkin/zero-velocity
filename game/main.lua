@@ -37,7 +37,7 @@ function love.load()
 
 	ship = Ship("ship", sprites, world, input)
 	asteroids = AsteroidManager(sprites, ship, world, session)
-	laser = Laser("laser", sprites, ship, asteroids, session)
+	laser = Laser(ship, asteroids, session)
 	asteroids.laser = laser
 	root:add(ship)
 	ship:add(laser)
@@ -46,7 +46,7 @@ function love.load()
 
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
-	musicVolume = 50
+	musicVolume = 0
 	music:setVolume(musicVolume / 100)
 	music:play()
 
