@@ -361,6 +361,7 @@ end
 
 
 function UI:draw()
+	love.graphics.setLineWidth(1)
 	if self.showFPS then
 		love.graphics.setColor(1, 1, 1, 0.2)
 		love.graphics.line(
