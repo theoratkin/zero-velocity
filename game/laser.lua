@@ -2,19 +2,18 @@ Node = require "node"
 Vector = require "vector"
 local Laser = Node:extend()
 
-
-function Laser:new(name, sprite, ship, asteroidManager, session)
+function Laser:new(ship, asteroidManager, session)
 	self.sprite = sprite
-	self.name = name
-	self.quad = sprite:getQuad(self.name)
 	self.active = false
 	self.ox = 6
 	self.oy = 14
-	self.quad.ox = self.ox
-	self.quad.oy = self.oy
 	self.ship = ship
 	self.asteroidManager = asteroidManager
-	self.length = 16
+
+	self.lasers = {
+		{ ox = 6, oy = 14, length = 20, mirror = 1 },
+		{ ox = 6, oy = 14, length = 20, mirror = -1 }
+	}
 
 	self.heatingSpeed = 30
 	self.coolingSpeed = 100
@@ -30,22 +29,32 @@ function Laser:new(name, sprite, ship, asteroidManager, session)
 	self.position = Vector()
 	self.scale = 5
 
-	self.body = love.physics.newBody(
-		world,
-		0, 0,
-		"static"
-	)
-	self.shape = love.physics.newRectangleShape(
-		self.quad.w * self.scale,
-		self.quad.h * self.scale
-	)
-	self.fixture = love.physics.newFixture(self.body, self.shape)
-	self.fixture:setUserData(self)
-	self.fixture:setSensor(true)
-
 	self.sound = love.audio.newSource("res/laser.ogg", "static")
 	self.sound:setLooping(true)
 	self.overheatingSound = love.audio.newSource("res/overheating.ogg", "static")
+
+	self:init()
+end
+
+
+function Laser:init()
+	for i, laser in pairs(self.lasers) do
+		local body = love.physics.newBody(
+			world,
+			0, laser.length * self.scale / 2,
+			"dynamic"
+		)
+		local shape = love.physics.newRectangleShape(
+			0, laser.length * self.scale / 2, self.scale, laser.length * self.scale
+		)
+		local fixture = love.physics.newFixture(body, shape)
+		fixture:setUserData(self)
+		fixture:setSensor(true)
+
+		laser.body = body
+		laser.shape = shape
+		laser.fixture = fixture
+	end
 end
 
 
@@ -95,14 +104,9 @@ function Laser:update(dt)
 
 	self.position = self.ship.position
 
-	local cs = math.cos(self.rotation + math.rad(90))
-	local sn = math.sin(self.rotation + math.rad(90))
-	local bodypos = Vector()
-	bodypos.x = self.position.x + cs * 120
-	bodypos.y = self.position.y + sn * 120
-
-	self.body:setPosition(bodypos.x, bodypos.y)
-	self.body:setAngle(self.rotation)
+	for i, laser in pairs(self.lasers) do
+		laser.body:setAngle(self.rotation)
+	end
 end
 
 
@@ -118,7 +122,9 @@ end
 
 function Laser:setActive(state)
 	self.active = state
-	self.body:setActive(state)
+	for i, laser in pairs(self.lasers) do
+		laser.body:setActive(state)
+	end
 	if state then
 		self.sound:play()
 	else
@@ -152,17 +158,18 @@ function Laser:rotateVector(v, originOffset, cs, sn)
 end
 
 
-function Laser:drawLine(cs, sn, mirror)
+function Laser:drawLaser(cs, sn, laser)
 	local offset = Vector(
-		self.oy * self.scale,
-		(self.ox * self.scale - self.scale / 2) * mirror
+		laser.oy * self.scale,
+		(laser.ox * self.scale - self.scale / 2) * laser.mirror
 	)
 	local rx, ry = self:rotateVector(self.position, offset, cs, sn)
+	laser.body:setPosition(rx, ry)
 
 	love.graphics.line(
 		rx, ry,
-		rx + cs * self.length * self.scale,
-		ry + sn * self.length * self.scale
+		rx + cs * laser.length * self.scale,
+		ry + sn * laser.length * self.scale
 	)
 end
 
@@ -179,8 +186,9 @@ function Laser:draw()
 	local cs = math.cos(self.rotation + math.rad(90))
 	local sn = math.sin(self.rotation + math.rad(90))
 
-	self:drawLine(cs, sn, 1)
-	self:drawLine(cs, sn, -1)
+	for i, laser in pairs(self.lasers) do
+		self:drawLaser(cs, sn, laser)
+	end
 
 	love.graphics.setColor(1, 1, 1, 1)
 end
