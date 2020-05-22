@@ -87,13 +87,15 @@ end
 
 function AsteroidManager:laserBeginContact(node)
 	if node:is(Asteroid) then
-		node.takingDamage = true
+		node.damage = node.damage + 1
 	end
 end
 
 function AsteroidManager:laserEndContact(node)
 	if node:is(Asteroid) then
-		node.takingDamage = false
+		if node.damage > 0 then
+			node.damage = node.damage - 1
+		end
 	end
 end
 

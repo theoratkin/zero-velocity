@@ -28,7 +28,7 @@ end
 
 function Asteroid:reset()
 	self.health = self.fullHealth
-	self.takingDamage = false
+	self.damage = 0
 
 	-- Determening rotation
 	local rotationdir  = love.math.random(1, 2)
@@ -62,12 +62,10 @@ function Asteroid:update(dt)
 		self.body:setActive(true)
 		self.body:setLinearVelocity(self.dir.x * self.speed, self.dir.y * self.speed)
 	end
-	if self.takingDamage then
-		self.health = self.health - dt * self.manager.laser:getDamage()
-		if self.health <= 0 then
-			self.manager:onAsteroidDestroy(self)
-			return
-		end
+	self.health = self.health - dt * self.manager.laser:getDamage() * self.damage
+	if self.health <= 0 then
+		self.manager:onAsteroidDestroy(self)
+		return
 	end
 	self:rotate(self.rotationspeed * dt)
 	self.position.x = self.body:getX()
