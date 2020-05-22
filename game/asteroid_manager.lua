@@ -1,6 +1,6 @@
-Node     = require "node"
+Object   = require "classic"
 Asteroid = require "asteroid"
-local AsteroidManager = Node:extend()
+local AsteroidManager = Object:extend()
 
 
 asteroidsMultiplier = 2
