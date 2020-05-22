@@ -2,13 +2,12 @@ Object = require "classic"
 Vector = require "vector"
 local Laser = Object:extend()
 
-function Laser:new(asteroidManager, session)
-	self.sprite = sprite
+function Laser:new(asteroidManager)
 	self.active = false
 	self.ox = 6
 	self.oy = 14
-	self.asteroidManager = asteroidManager
 	self.angle = 0
+	self.asteroidManager = asteroidManager
 
 	self.lasers = {
 		{ ox = 6, oy = 14, length = 20, mirror = 1 },
@@ -23,8 +22,6 @@ function Laser:new(asteroidManager, session)
 	self.heat = 0
 	self.overheat = false
 	self.damageMul = 2
-
-	self.session = session
 
 	self.position = Vector()
 	self.scale = 5
@@ -106,7 +103,7 @@ end
 
 
 function Laser:canFire()
-	return not self.overheat and self.session:getScore() ~= 0
+	return not self.overheat and session:getScore() ~= 0
 end
 
 

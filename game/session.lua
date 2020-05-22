@@ -57,10 +57,10 @@ function Session:start(endlessMode)
 		self.endlessMode = false
 		self:resetScore()
 	end
-	self.laser:reset()
-	self.ship.ignorefirebutton = true
-	self.ship.angle = 0
-	self.ship:setActive(true)
+	laser:reset()
+	ship.ignorefirebutton = true
+	ship.angle = 0
+	ship:setActive(true)
 	self:pause(false)
 end
 
@@ -68,15 +68,15 @@ end
 --- Pause the game.
 function Session:pause(state)
 	self._paused = state
-	self.ship:pause(state)
-	self.asteroids:pause(state)
+	ship:pause(state)
+	asteroids:pause(state)
 end
 
 
 function Session:reset()
-	self.ship:setActive(false)
-	self.asteroids:pause(true)
-	self.asteroids:reset()
+	ship:setActive(false)
+	asteroids:pause(true)
+	asteroids:reset()
 end
 
 
@@ -85,7 +85,7 @@ function Session:gameOver()
 	self._gameOver = true
 	self.goalReached = false
 	self.winCountdown = self.countdownTime
-	self.asteroids:onGameOver()
+	asteroids:onGameOver()
 	print("Game over!")
 end
 
@@ -103,8 +103,8 @@ end
 function Session:win()
 	self.goalReached = false
 	self.winCountdown = self.countdownTime
-	self.ship:setActive(false)
-	self.explosionAnim:play()
+	ship:setActive(false)
+	explosionAnim:play()
 	print("Game won!")
 	self.onWin:invoke()
 end

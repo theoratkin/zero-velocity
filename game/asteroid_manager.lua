@@ -29,11 +29,8 @@ local AsteroidScores = {
 }
 
 
-function AsteroidManager:new(sprites, ship, world, session)
-	self.sprites = sprites
-	self.ship = ship
+function AsteroidManager:new()
 	self.timepassed = 0
-	self.world = world
 	self.asteroids = {}
 	self.asteroidsMultiplier = asteroidsMultiplier
 	self.pauseState = true 
@@ -46,7 +43,7 @@ function AsteroidManager:addAsteroids(count)
 	if count == 1 then msg = msg .. "." else msg = msg .. "s." end
 	print(msg)
 	for i = 0, count do
-		asteroid = Asteroid(self.sprites, self.ship, world, self)
+		asteroid = Asteroid(self)
 		table.insert(self.asteroids, asteroid)
 	end
 end

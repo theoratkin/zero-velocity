@@ -32,10 +32,9 @@ function love.load()
 	sprites:addQuad("asteroid8", 36, 23, 20, 13, 10, 6)
 	sprites:addQuad("asteroid9", 38, 42, 12, 25, 6, 12)
 
-	ship = Ship("ship", sprites, world, input)
-	asteroids = AsteroidManager(sprites, ship, world, session)
-	laser = Laser(asteroids, session)
-	asteroids.laser = laser
+	ship = Ship()
+	asteroids = AsteroidManager()
+	laser = Laser(asteroids)
 
 	ship.onGameOver:add(session.gameOver, session)
 
@@ -51,12 +50,7 @@ function love.load()
 	explosionAnim = FrameAnim(explosion, 40, 5, 5, 11)
 	explosionAnim.onAnimEnd:add(session.finalAnimEnd, session)
 
-	session.ship = ship
-	session.asteroids = asteroids
-	session.laser = laser
-	session.explosionAnim = explosionAnim
-
-	ui = UI(input, session)
+	ui = UI()
 	ui.startGameCallback:add(session.start, session)
 	ui.changeMusicVolumeCallback = changeMusicVolume
 	ui.changeSoundVolumeCallback = changeSoundVolume
