@@ -27,16 +27,14 @@ endlessMode = "Continue to Endless Mode"
 thanksForPlaying = "Thanks for playing!"
 
 
-function UI:new(input, session)
+function UI:new()
 	self.font = love.graphics.setNewFont(
 		"res/PressStart2P-Regular.ttf", 16, "mono"
 	)
 	self.font:setFilter("nearest", "nearest")
 	self.center = Vector(love.graphics.getDimensions())
 	self.showFPS = false
-	self.input = input
-	self.session = session
-	self.session.onWin:add(function()
+	session.onWin:add(function()
 		self.menus.hudFuel.active = false
 		self.menus.hudHeat.active = false
 	end, self)
@@ -45,8 +43,8 @@ function UI:new(input, session)
 	self:createMenus()
 
 	self.startGameCallback = Event()
-	self.session.onGameOver:add(self.onGameOver, self)
-	self.session.onFinalAnimEnd:add(self.onGameWin, self)
+	session.onGameOver:add(self.onGameOver, self)
+	session.onFinalAnimEnd:add(self.onGameWin, self)
 end
 
 
@@ -160,21 +158,21 @@ function UI:createMenus()
 	hudFuel.alignment = "left"
 	hudFuel:add()
 	hudFuel.beforedraw = function()
-		local score = math.floor(self.session.score)
+		local score = math.floor(session.score)
 		local scorePerc = math.floor(score / session.goal * 100)
 
-		if not self.session.goalReached then
+		if not session.goalReached then
 			self.menus.hudFuel.visible = true
 			self.menus.hudFuel.entries[1].color = {1, 1, 1, 0.2}
 			local scoreText =  "F " .. score
-			if not self.session.endlessMode then
+			if not session.endlessMode then
 				scoreText = scoreText .. " " ..  scorePerc .. "%"
 			end
 			self.menus.hudFuel.entries[1].text = scoreText
 		else
 			self.menus.hudFuel.entries[1].color = {1, 1, 0, 1}
-			local floored = math.floor(self.session.winCountdown)
-			local fraction = self.session.winCountdown - floored
+			local floored = math.floor(session.winCountdown)
+			local fraction = session.winCountdown - floored
 			self.menus.hudFuel.entries[1].text = "Charging... " .. floored
 			self.menus.hudFuel.visible = fraction > 0.5
 		end
@@ -188,7 +186,6 @@ function UI:createMenus()
 	hudHeat.alignment = "left"
 	hudHeat:add()
 	hudHeat.beforedraw = function()
-		local laser = self.session.laser
 		if laser.overheat then
 			self.menus.hudHeat.entries[1].color = {1, 0, 0, 1}
 		else
@@ -206,7 +203,7 @@ function UI:createMenus()
 		select = true;
 		text = "Resume";
 		onenter = function()
-			self.session:pause(false)
+			session:pause(false)
 			self.menus.hudFuel.active = true
 			self.menus.hudHeat.active = true
 			self.menus.options.active = false
@@ -219,11 +216,11 @@ function UI:createMenus()
 		select = true;
 		text = "Exit";
 		onenter = function()
-			self.session:pause(false)
+			session:pause(false)
 			self.menus.pause.active = false
 			self.menus.main.active = true
 			self.menus.options.offset = self.menus.main.offset
-			self.session:reset()
+			session:reset()
 		end;
 	})
 	pause.outlineSelection = true
@@ -302,10 +299,10 @@ end
 
 
 function UI:onPause()
-	if self.session._gameOver then
+	if session._gameOver then
 		return
 	end
-	self.session:pause(true)
+	session:pause(true)
 	self.menus.hudFuel.active = false
 	self.menus.hudHeat.active = false
 	self.menus.options.offset = self.menus.pause.offset
@@ -315,14 +312,14 @@ end
 
 
 function UI:onGameOver()
-	local score = math.floor(self.session.score)
-	local scorePerc = math.floor(score / self.session.goal * 100)
+	local score = math.floor(session.score)
+	local scorePerc = math.floor(score / session.goal * 100)
 	local scoreText =  "F " .. score
-	if not self.session.endlessMode then
+	if not session.endlessMode then
 		scoreText = scoreText .. " " ..  scorePerc .. "%"
 	end
 	self.menus.stats.entries[1].text = scoreText
-	self.menus.stats.entries[2].text = math.floor(self.session.timer) .. "s"
+	self.menus.stats.entries[2].text = math.floor(session.timer) .. "s"
 	self.menus.hudFuel.active = false
 	self.menus.hudHeat.active = false
 	self.menus.gameover.active = true

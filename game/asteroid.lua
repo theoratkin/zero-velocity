@@ -1,13 +1,11 @@
 Object = require "classic"
 local Asteroid = Object:extend()
 
-function Asteroid:new(sprite, ship, world, manager)
+function Asteroid:new(manager)
 	self.index = love.math.random(1, 9)
 	self.name = "asteroid" .. self.index
-	self.sprite = sprite
-	self.quad = self.sprite:getQuad(self.name)
+	self.quad = sprites:getQuad(self.name)
 	self.scale = Vector(5, 5)
-	self.ship = ship
 	self.manager = manager
 	self.pauseState = false
 	self.fullHealth = math.sqrt(self.quad.w * self.quad.h)
@@ -43,7 +41,7 @@ function Asteroid:reset()
 	local h = love.graphics:getHeight()
 	local diag = math.sqrt(w * w + h * h) / 2;
 	local distance = love.math.random(diag + 50, diag + 300)
-	self.position = self.ship.position + self.dir * distance
+	self.position = ship.position + self.dir * distance
 	self.resetbody = true
 
 	self.speed = -love.math.random(50, 80)
@@ -63,7 +61,7 @@ function Asteroid:update(dt)
 		self.body:setActive(true)
 		self.body:setLinearVelocity(self.dir.x * self.speed, self.dir.y * self.speed)
 	end
-	self.health = self.health - dt * self.manager.laser:getDamage() * self.damage
+	self.health = self.health - dt * laser:getDamage() * self.damage
 	if self.health <= 0 then
 		self.manager:onAsteroidDestroy(self)
 		return
@@ -79,7 +77,7 @@ function Asteroid:draw()
 	local perc = self.health / self.fullHealth
 	love.graphics.setColor(1, perc, perc, 1)
 	love.graphics.draw(
-		self.sprite:getImage(),
+		sprites:getImage(),
 		self.quad.quad,
 		self.position.x, self.position.y,
 		self.angle,

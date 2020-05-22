@@ -3,14 +3,12 @@ Event = require "event"
 local Ship = Object:extend()
 
 
-function Ship:new(name, sprite, world, input)
-	self.sprite = sprite 
-	self.quad = sprite:getQuad(name)
+function Ship:new()
+	self.quad = sprites:getQuad("ship")
 	self.rotationspeed = 7
 	self.angle = 0
 	self.pauseState = true
 	self.active = false
-	self.input = input
 	self.ignorefirebutton = false
 
 	self.scale = Vector(5, 5)
@@ -44,46 +42,41 @@ function Ship:resize(w, h)
 end
 
 
-function Ship:laser()
-	return laser
-end
-
-
 function Ship:update(dt)
 	if self.pauseState then
 		return
 	end
 	if not self.active then
 		self.body:setActive(false)
-		self:laser():setActive(false)
+		laser:setActive(false)
 		return
 	else
 		self.body:setActive(true)
 	end
 
-	if self.input:state("right") then
-		self.angle = self.angle + self.rotationspeed * dt * self.input:value("right")
+	if input:state("right") then
+		self.angle = self.angle + self.rotationspeed * dt * input:value("right")
 	end
 
-	if self.input:state("left") then
-		self.angle = self.angle + self.rotationspeed * dt * self.input:value("left")
+	if input:state("left") then
+		self.angle = self.angle + self.rotationspeed * dt * input:value("left")
 	end
 
-	if self.input:state("fire") then
+	if input:state("fire") then
 		if not self.ignorefirebutton then
-			if self:laser():canFire() then
-				self:laser():setActive(true)
+			if laser:canFire() then
+				laser:setActive(true)
 			else
-				self:laser():setActive(false)
+				laser:setActive(false)
 			end
 		end
 	else
 		self.ignorefirebutton = false
-		self:laser():setActive(false)
+		laser:setActive(false)
 	end
 
 	self.body:setAngle(self.angle)
-	self:laser():update(dt)
+	laser:update(dt)
 end
 
 
@@ -92,14 +85,14 @@ function Ship:draw()
 		return
 	end
 	love.graphics.draw(
-		self.sprite:getImage(),
+		sprites:getImage(),
 		self.quad.quad,
 		self.position.x, self.position.y,
 		self.angle,
 		self.scale.x, self.scale.y,
 		self.quad.ox, self.quad.oy
 	)
-	self:laser():draw()
+	laser:draw()
 end
 
 
@@ -123,7 +116,7 @@ function Ship:onContact(a, b)
 			return
 		end
 		self.pauseState = true
-		self:laser().sound:pause()
+		laser.sound:pause()
 		self.sound:play()
 		self.onGameOver:invoke()
 	end
