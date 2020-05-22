@@ -1,14 +1,14 @@
-Node = require "node"
+Object = require "classic"
 Vector = require "vector"
-local Laser = Node:extend()
+local Laser = Object:extend()
 
-function Laser:new(ship, asteroidManager, session)
+function Laser:new(asteroidManager, session)
 	self.sprite = sprite
 	self.active = false
 	self.ox = 6
 	self.oy = 14
-	self.ship = ship
 	self.asteroidManager = asteroidManager
+	self.angle = 0
 
 	self.lasers = {
 		{ ox = 6, oy = 14, length = 20, mirror = 1 },
@@ -96,16 +96,11 @@ function Laser:update(dt)
 		return
 	end
 
-	self.rotation = self.parent.rotation
-	if self.prevrotation == self.rotation then
-		return
-	end
-	self.prevrotation = self.rotation
-
-	self.position = self.ship.position
+	self.angle = ship.angle
+	self.position = ship.position
 
 	for i, laser in pairs(self.lasers) do
-		laser.body:setAngle(self.rotation)
+		laser.body:setAngle(self.angle)
 	end
 end
 
@@ -183,8 +178,8 @@ function Laser:draw()
 	love.graphics.setColor(1, 0, 0, perc)
 	love.graphics.setLineWidth(self.scale)
 
-	local cs = math.cos(self.rotation + math.rad(90))
-	local sn = math.sin(self.rotation + math.rad(90))
+	local cs = math.cos(self.angle + math.rad(90))
+	local sn = math.sin(self.angle + math.rad(90))
 
 	for i, laser in pairs(self.lasers) do
 		self:drawLaser(cs, sn, laser)
@@ -195,7 +190,7 @@ end
 
 
 function Laser:beginContact(a, b)
-	if self.ship.pauseState then
+	if ship.pauseState then
 		return
 	end
 	if a:is(Laser) then
@@ -207,7 +202,7 @@ end
 
 
 function Laser:endContact(a, b)
-	if self.ship.pauseState then
+	if ship.pauseState then
 		return
 	end
 	if a:is(Laser) then

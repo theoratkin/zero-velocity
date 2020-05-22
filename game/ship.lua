@@ -1,16 +1,13 @@
-Node = require "node"
+Object = require "classic"
 Event = require "event"
-local Ship = Node:extend()
+local Ship = Object:extend()
 
 
 function Ship:new(name, sprite, world, input)
-	self.super:new(name)
-	self.name = name
 	self.sprite = sprite 
-	self.quad = sprite:getQuad(self.name)
+	self.quad = sprite:getQuad(name)
 	self.rotationspeed = 7
-	self.angle = math.rad(180)
-	self.children = {}
+	self.angle = 0
 	self.pauseState = true
 	self.active = false
 	self.input = input
@@ -40,10 +37,6 @@ function Ship:new(name, sprite, world, input)
 end
 
 
-function Ship:keypressed(key, scancode, isrepeat)
-end
-
-
 function Ship:resize(w, h)
 	self.position.x = w / 2
 	self.position.y = h / 2
@@ -52,7 +45,7 @@ end
 
 
 function Ship:laser()
-	return self.children[1]
+	return laser
 end
 
 
@@ -69,11 +62,11 @@ function Ship:update(dt)
 	end
 
 	if self.input:state("right") then
-		self:rotate(self.rotationspeed * dt * self.input:value("right"))
+		self.angle = self.angle + self.rotationspeed * dt * self.input:value("right")
 	end
 
 	if self.input:state("left") then
-		self:rotate(self.rotationspeed * dt * self.input:value("left"))
+		self.angle = self.angle + self.rotationspeed * dt * self.input:value("left")
 	end
 
 	if self.input:state("fire") then
@@ -89,11 +82,8 @@ function Ship:update(dt)
 		self:laser():setActive(false)
 	end
 
-	self.body:setAngle(self.rotation)
-
-	for k,v in pairs(self.children) do
-		v:update(dt)
-	end
+	self.body:setAngle(self.angle)
+	self:laser():update(dt)
 end
 
 
@@ -101,10 +91,15 @@ function Ship:draw()
 	if not self.active then
 		return
 	end
-	for k,v in pairs(self.children) do
-		v:draw()
-	end
-	self:drawcall(self.sprite, self.quad)
+	love.graphics.draw(
+		self.sprite:getImage(),
+		self.quad.quad,
+		self.position.x, self.position.y,
+		self.angle,
+		self.scale.x, self.scale.y,
+		self.quad.ox, self.quad.oy
+	)
+	self:laser():draw()
 end
 
 

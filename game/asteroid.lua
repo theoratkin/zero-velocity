@@ -1,5 +1,5 @@
-Node = require "node"
-local Asteroid = Node:extend()
+Object = require "classic"
+local Asteroid = Object:extend()
 
 function Asteroid:new(sprite, ship, world, manager)
 	self.index = love.math.random(1, 9)
@@ -11,6 +11,7 @@ function Asteroid:new(sprite, ship, world, manager)
 	self.manager = manager
 	self.pauseState = false
 	self.fullHealth = math.sqrt(self.quad.w * self.quad.h)
+	self.angle = 0
 
 	self.body = love.physics.newBody(
 		world,
@@ -67,17 +68,24 @@ function Asteroid:update(dt)
 		self.manager:onAsteroidDestroy(self)
 		return
 	end
-	self:rotate(self.rotationspeed * dt)
+	self.angle = self.angle + self.rotationspeed * dt
 	self.position.x = self.body:getX()
 	self.position.y = self.body:getY()
-	self.body:setAngle(self.rotation)
+	self.body:setAngle(self.angle)
 end
 
 
 function Asteroid:draw()
 	local perc = self.health / self.fullHealth
 	love.graphics.setColor(1, perc, perc, 1)
-	self:drawcall(self.sprite, self.quad)
+	love.graphics.draw(
+		self.sprite:getImage(),
+		self.quad.quad,
+		self.position.x, self.position.y,
+		self.angle,
+		self.scale.x, self.scale.y,
+		self.quad.ox, self.quad.oy
+	)
 	love.graphics.setColor(1, 1, 1, 1)
 end
 

@@ -1,5 +1,4 @@
 Sprite  = require "sprite"
-Node = require "node"
 Ship = require "ship"
 Laser = require "laser"
 AsteroidManager = require "asteroid_manager"
@@ -19,8 +18,6 @@ function love.load()
 	input = Input()
 	session = Session()
 
-	root = Node(nil)
-
 	sprites = Sprite("res/sprites.png")
 
 	sprites:addQuad("ship", 1, 1, 12, 20, 6, 7)
@@ -37,16 +34,14 @@ function love.load()
 
 	ship = Ship("ship", sprites, world, input)
 	asteroids = AsteroidManager(sprites, ship, world, session)
-	laser = Laser(ship, asteroids, session)
+	laser = Laser(asteroids, session)
 	asteroids.laser = laser
-	root:add(ship)
-	ship:add(laser)
 
 	ship.onGameOver:add(session.gameOver, session)
 
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
-	musicVolume = 0
+	musicVolume = 50
 	music:setVolume(musicVolume / 100)
 	music:play()
 
@@ -72,7 +67,6 @@ function love.keypressed(key, scancode, isrepeat)
 	if scancode == "f2" then
 		ui:toggleFPS()
 	end
-	root:keypressed(key, scancode, isrepeat)
 end
 
 
@@ -82,7 +76,7 @@ function love.update(dt)
 		world:update(dt)
 	end
 	asteroids:update(dt)
-	root:update(dt)
+	ship:update(dt)
 	explosionAnim:update(dt)
 	session:update(dt)
 	ui:update(dt)
@@ -91,7 +85,7 @@ end
 
 function love.draw()
 	asteroids:draw()
-	root:draw()
+	ship:draw()
 	explosionAnim:draw()
 	ui:draw()
 end
