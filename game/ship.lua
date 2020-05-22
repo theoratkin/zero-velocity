@@ -20,11 +20,14 @@ function Ship:new()
 
 	self.body = love.physics.newBody(
 		world,
-		self.position.x,
-		self.position.y,
+		self.position.x + self.quad.ox * self.scale.x,
+		self.position.y + self.quad.oy * self.scale.y,
 		"static"
 	)
-	self.shape = love.physics.newRectangleShape(self.quad.w * 2, self.quad.h * 2)
+	self.shape = love.physics.newRectangleShape(
+		self.quad.w * self.scale.x,
+		self.quad.h * self.scale.y
+	)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
 	self.fixture:setUserData(self)
 	self.fixture:setSensor(true)

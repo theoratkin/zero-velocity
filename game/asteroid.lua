@@ -13,10 +13,13 @@ function Asteroid:new(manager)
 
 	self.body = love.physics.newBody(
 		world,
-		ship.position.x, ship.position.y,
+		self.quad.ox * self.scale.x,
+		self.quad.oy * self.scale.y,
 		"dynamic"
 	)
-	self.shape = love.physics.newRectangleShape(self.quad.w * 5, self.quad.h * 5)
+	self.shape = love.physics.newRectangleShape(
+		self.quad.w * self.scale.x, self.quad.h * self.scale.y
+	)
 	self.fixture = love.physics.newFixture(self.body, self.shape)
 	self.fixture:setUserData(self)
 	--self.fixture:setSensor(true)
