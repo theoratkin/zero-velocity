@@ -22,7 +22,7 @@ function Laser:new(ship, asteroidManager, session)
 
 	self.heat = 0
 	self.overheat = false
-	self.damageMul = 4
+	self.damageMul = 2
 
 	self.session = session
 
