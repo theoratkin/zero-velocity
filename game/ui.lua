@@ -137,6 +137,17 @@ function UI:createMenus()
 			self.menus.options.entries[2].text = "Sound -- "..newvol.."%"
 		end
 	})
+	options:add({
+		select = true;
+		text = "MSAA -- " .. config.values.msaa;
+		onenter = function()
+			if not self.changeMSAACallback then
+				return
+			end
+			local newval = self.changeMSAACallback()
+			self.menus.options.entries[3].text = "MSAA -- " .. newval
+		end
+	})
 	options.onback = function()
 		self.menus.options.focused = false
 		self.menus.main.focused = true
