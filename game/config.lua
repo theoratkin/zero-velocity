@@ -8,18 +8,18 @@ local Config = Object:extend()
 
 
 local FILENAME = "save.lua"
+local DEFAULT = {
+	version = 1;
+
+	music = 50;
+	sound = 100;
+
+	msaa = 0;
+}
 
 
 function Config:new()
-	self.values = {
-		version = 1;
-
-		music = 50;
-		sound = 100;
-
-		msaa = 0;
-	}
-
+	self.values = DEFAULT
 	self:load()
 end
 
@@ -46,10 +46,16 @@ function Config:load()
 		return
 	end
 	local str, err = love.filesystem.read(FILENAME)
-	if str then
-		self.values = self:_deserialize(str)
-	else
+	if not str then
 		print(err)
+		return
+	end
+
+	self.values = self:_deserialize(str)
+	for k, v in pairs(DEFAULT) do
+		if self.values[k] == nil then
+			self.values[k] = v
+		end
 	end
 end
 
