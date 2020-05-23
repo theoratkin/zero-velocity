@@ -117,7 +117,7 @@ function UI:createMenus()
 	options.alignment = "right"
 	options:add({
 		select = true;
-		text = "Music -- 50%";
+		text = "Music -- " .. config.values.music .. "%";
 		onenter = function()
 			if not self.changeMusicVolumeCallback then
 				return
@@ -128,7 +128,7 @@ function UI:createMenus()
 	})
 	options:add({
 		select = true;
-		text = "Sound -- 100%";
+		text = "Sound -- " .. config.values.sound .. "%";
 		onenter = function()
 			if not self.changeSoundVolumeCallback then
 				return

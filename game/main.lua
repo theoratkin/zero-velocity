@@ -6,6 +6,7 @@ UI = require "ui"
 Input = require "input"
 FrameAnim = require "frameanim"
 Session = require "session"
+Config = require "config"
 
 
 function love.load()
@@ -38,13 +39,12 @@ function love.load()
 
 	ship.onGameOver:add(session.gameOver, session)
 
+	config = Config()
+
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
-	musicVolume = 50
-	music:setVolume(musicVolume / 100)
+	music:setVolume(config.values.music / 100)
 	music:play()
-
-	soundVolume = 100
 
 	explosion = Sprite("res/explosion.png")
 	explosionAnim = FrameAnim(explosion, 40, 5, 5, 11)
@@ -101,6 +101,11 @@ function love.joystickremoved(joystick)
 end
 
 
+function love.quit()
+	config:save()
+end
+
+
 function beginContact(a, b, contact)
 	ship:onContact(a:getUserData(), b:getUserData())
 	laser:beginContact(a:getUserData(), b:getUserData())
@@ -113,21 +118,27 @@ end
 
 
 function changeMusicVolume()
-	musicVolume = musicVolume + 10
-	if musicVolume > 100 then musicVolume = 0 end
-	music:setVolume(musicVolume / 100)
-	return musicVolume
+	config.values.music = config.values.music + 10
+	if config.values.music > 100 then
+		config.values.music = 0
+	end
+	local vol = config.values.music
+	music:setVolume(vol / 100)
+	return vol
 end
 
 
 function changeSoundVolume()
-	soundVolume = soundVolume + 10
-	if soundVolume > 100 then soundVolume = 0 end
-	asteroids.sound:setVolume(soundVolume / 100)
-	ship.sound:setVolume(soundVolume / 100)
-	laser.sound:setVolume(soundVolume / 100)
-	laser.overheatingSound:setVolume(soundVolume / 100)
-	return soundVolume
+	config.values.sound = config.values.sound + 10
+	if config.values.sound > 100 then
+		config.values.sound = 0
+	end
+	local vol = config.values.sound
+	asteroids.sound:setVolume(vol / 100)
+	ship.sound:setVolume(vol / 100)
+	laser.sound:setVolume(vol / 100)
+	laser.overheatingSound:setVolume(vol / 100)
+	return vol
 end
 
 
