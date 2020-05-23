@@ -4,24 +4,14 @@ local Laser = Object:extend()
 
 function Laser:new(asteroidManager)
 	self.active = false
-	self.ox = 6
-	self.oy = 14
 	self.angle = 0
 	self.asteroidManager = asteroidManager
 
-	self.lasers = {
-		{ ox = 6, oy = 14, length = 20, mirror = 1 },
-		{ ox = 6, oy = 14, length = 20, mirror = -1 }
-	}
-
-	self.heatingSpeed = 30
-	self.coolingSpeed = 100
-	self.recoverySpeed = 100
 	self.fuelConsumptionRate = 10
 
 	self.heat = 0
 	self.overheat = false
-	self.damageMul = 2
+	self.damageMul = 0
 
 	self.position = Vector()
 	self.scale = 5
@@ -29,13 +19,11 @@ function Laser:new(asteroidManager)
 	self.sound = love.audio.newSource("res/laser.ogg", "static")
 	self.sound:setLooping(true)
 	self.overheatingSound = love.audio.newSource("res/overheating.ogg", "static")
-
-	self:init()
 end
 
 
-function Laser:init()
-	for i, laser in pairs(self.lasers) do
+function Laser:init(lasers)
+	for i, laser in pairs(lasers) do
 		local body = love.physics.newBody(
 			world,
 			0, laser.length * self.scale / 2,
@@ -51,6 +39,23 @@ function Laser:init()
 		laser.body = body
 		laser.shape = shape
 		laser.fixture = fixture
+
+		laser.body:setActive(false)
+	end
+end
+
+
+function Laser:set(lasers)
+	if self.lasers then
+		for i, laser in pairs(lasers) do
+			laser.body:setActive(false)
+		end
+	end
+	self.lasers = lasers
+	if self.lasers then
+		for i, laser in pairs(lasers) do
+			laser.body:setActive(true)
+		end
 	end
 end
 

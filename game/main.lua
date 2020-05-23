@@ -21,7 +21,8 @@ function love.load()
 
 	sprites = Sprite("res/sprites.png")
 
-	sprites:addQuad("ship", 1, 1, 12, 20, 6, 7)
+	sprites:addQuad("ship1", 1, 1, 12, 20, 6, 7)
+	sprites:addQuad("ship2", 17, 1, 14, 20, 9, 10)
 	sprites:addQuad("laser", 15, 1, 12, 15)
 	sprites:addQuad("asteroid1", 1, 23, 13, 5, 6, 2.5)
 	sprites:addQuad("asteroid2", 1, 30, 10, 10, 5, 5)
@@ -33,9 +34,10 @@ function love.load()
 	sprites:addQuad("asteroid8", 36, 23, 20, 13, 10, 6)
 	sprites:addQuad("asteroid9", 38, 42, 12, 25, 6, 12)
 
-	ship = Ship()
 	asteroids = AsteroidManager()
 	laser = Laser(asteroids)
+	ship = Ship()
+	ship:set(2)
 
 	ship.onGameOver:add(session.gameOver, session)
 
