@@ -3,9 +3,34 @@ Event = require "event"
 local Ship = Object:extend()
 
 
+local SHIPS = {
+	{
+		name = "ship1";
+		speed = 7;
+		damage = 2;
+		heatingSpeed = 30;
+		coolingSpeed = 100;
+		recoverySpeed = 100;
+		lasers = {
+			{ ox = 6, oy = 14, length = 20, mirror = 1 };
+			{ ox = 6, oy = 14, length = 20, mirror = -1 };
+		}
+	};
+	{
+		name = "ship2";
+		speed = 5;
+		damage = 5;
+		heatingSpeed = 30;
+		coolingSpeed = 100;
+		recoverySpeed = 100;
+		lasers = {
+			{ ox = 9, oy = 6, length = 40, mirror = 1 };
+		}
+	}
+}
+
+
 function Ship:new()
-	self.quad = sprites:getQuad("ship")
-	self.rotationspeed = 7
 	self.angle = 0
 	self.pauseState = true
 	self.active = false
@@ -18,30 +43,55 @@ function Ship:new()
 		love.graphics:getHeight() / 2
 	)
 
-	self.body = love.physics.newBody(
-		world,
-		self.position.x + self.quad.ox * self.scale.x,
-		self.position.y + self.quad.oy * self.scale.y,
-		"static"
-	)
-	self.shape = love.physics.newRectangleShape(
-		self.quad.w * self.scale.x,
-		self.quad.h * self.scale.y
-	)
-	self.fixture = love.physics.newFixture(self.body, self.shape)
-	self.fixture:setUserData(self)
-	self.fixture:setSensor(true)
-
 	self.sound = love.audio.newSource("res/ship_explosion.ogg", "static")
 
 	self.onGameOver = Event()
+
+	for i, ship in pairs(SHIPS) do
+		self:init(ship)
+		laser:init(ship.lasers)
+	end
+end
+
+
+function Ship:init(ship)
+	ship.quad = sprites:getQuad(ship.name)
+	ship.body = love.physics.newBody(
+		world,
+		self.position.x + ship.quad.ox * self.scale.x,
+		self.position.y + ship.quad.oy * self.scale.y,
+		"static"
+	)
+	ship.shape = love.physics.newRectangleShape(
+		ship.quad.w * self.scale.x,
+		ship.quad.h * self.scale.y
+	)
+	ship.fixture = love.physics.newFixture(ship.body, ship.shape)
+	ship.fixture:setUserData(self)
+	ship.fixture:setSensor(true)
+	ship.body:setActive(false)
+end
+
+
+function Ship:set(index)
+	if self.ship then
+		self.ship.body:setActive(false)
+	end
+	self.ship = SHIPS[index]
+	self.ship.body:setPosition(self.position.x, self.position.y)
+	self.ship.body:setActive(true)
+	laser:set(self.ship.lasers)
+	laser.damageMul = self.ship.damage
+	laser.heatingSpeed = self.ship.heatingSpeed
+	laser.coolingSpeed = self.ship.coolingSpeed
+	laser.recoverySpeed = self.ship.recoverySpeed
 end
 
 
 function Ship:resize(w, h)
 	self.position.x = w / 2
 	self.position.y = h / 2
-	self.body:setPosition(self.position.x, self.position.y)
+	self.ship.body:setPosition(self.position.x, self.position.y)
 end
 
 
@@ -50,19 +100,19 @@ function Ship:update(dt)
 		return
 	end
 	if not self.active then
-		self.body:setActive(false)
+		self.ship.body:setActive(false)
 		laser:setActive(false)
 		return
 	else
-		self.body:setActive(true)
+		self.ship.body:setActive(true)
 	end
 
 	if input:state("right") then
-		self.angle = self.angle + self.rotationspeed * dt * input:value("right")
+		self.angle = self.angle + self.ship.speed * dt * input:value("right")
 	end
 
 	if input:state("left") then
-		self.angle = self.angle + self.rotationspeed * dt * input:value("left")
+		self.angle = self.angle + self.ship.speed * dt * input:value("left")
 	end
 
 	if input:state("fire") then
@@ -78,7 +128,7 @@ function Ship:update(dt)
 		laser:setActive(false)
 	end
 
-	self.body:setAngle(self.angle)
+	self.ship.body:setAngle(self.angle)
 	laser:update(dt)
 end
 
@@ -89,11 +139,11 @@ function Ship:draw()
 	end
 	love.graphics.draw(
 		sprites:getImage(),
-		self.quad.quad,
+		self.ship.quad.quad,
 		self.position.x, self.position.y,
 		self.angle,
 		self.scale.x, self.scale.y,
-		self.quad.ox, self.quad.oy
+		self.ship.quad.ox, self.ship.quad.oy
 	)
 	laser:draw()
 end
