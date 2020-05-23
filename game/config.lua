@@ -16,6 +16,8 @@ function Config:new()
 
 		music = 50;
 		sound = 100;
+
+		msaa = 0;
 	}
 
 	self:load()

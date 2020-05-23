@@ -54,6 +54,7 @@ function love.load()
 	ui.startGameCallback:add(session.start, session)
 	ui.changeMusicVolumeCallback = changeMusicVolume
 	ui.changeSoundVolumeCallback = changeSoundVolume
+	ui.changeMSAACallback = changeMSAA
 end
 
 
@@ -139,6 +140,20 @@ function changeSoundVolume()
 	laser.sound:setVolume(vol / 100)
 	laser.overheatingSound:setVolume(vol / 100)
 	return vol
+end
+
+function changeMSAA()
+	local msaa = config.values.msaa
+	msaa = msaa * 2
+	if msaa == 0 then msaa = 1 end
+	if msaa > 2^3 then msaa = 0 end
+	love.window.setMode(
+		love.graphics.getWidth(),
+		love.graphics.getHeight(),
+		{ msaa = msaa }
+	)
+	config.values.msaa = msaa
+	return msaa
 end
 
 
