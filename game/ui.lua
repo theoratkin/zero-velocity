@@ -81,7 +81,7 @@ function UI:createMenus()
 		onenter = function()
 			self.menus.main.active = false
 			self.menus.play.active = true
-			self.menus.play._selection = 3
+			self.menus.play._selection = #self.menus.play.entries - 1
 			ship.angle = 0
 			ship.preview = true
 		end
@@ -132,6 +132,19 @@ function UI:createMenus()
 			self.shipSelect()
 			self:updateShipInfo()
 			self.menus.play.entries[1].text = ship:get().displayName
+		end
+	})
+	play:add({
+		select = true;
+		text = gameModes[config.values.gamemode] .. " Mode";
+		onselection = function(state)
+		end;
+		onenter = function()
+			if not self.selectMode then
+				return
+			end
+			local mode = self.selectMode()
+			self.menus.play.entries[2].text = mode .. " Mode"
 		end
 	})
 	play:add({ text = "---" })

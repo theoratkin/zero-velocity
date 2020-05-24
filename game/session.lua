@@ -51,7 +51,7 @@ end
 -- Called from UI when the play button is pressed.
 function Session:start(endlessMode)
 	self.timer = 0
-	if endlessMode then
+	if endlessMode or self.endlessMode then
 		self.endlessMode = true
 	else
 		self.endlessMode = false
