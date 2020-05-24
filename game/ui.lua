@@ -81,6 +81,7 @@ function UI:createMenus()
 		onenter = function()
 			self.menus.main.active = false
 			self.menus.play.active = true
+			self.menus.play._selection = 3
 			ship.preview = true
 		end
 	})
