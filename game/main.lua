@@ -53,12 +53,19 @@ function love.load()
 	explosionAnim = FrameAnim(explosion, 40, 5, 5, 11)
 	explosionAnim.onAnimEnd:add(session.finalAnimEnd, session)
 
+	gameModes = {
+		"Escape",
+		"Endless"
+	}
+	setGameMode(config.values.gamemode)
+
 	ui = UI()
 	ui.startGameCallback:add(session.start, session)
 	ui.changeMusicVolumeCallback = changeMusicVolume
 	ui.changeSoundVolumeCallback = changeSoundVolume
 	ui.changeMSAACallback = changeMSAA
 	ui.shipSelect = shipSelect
+	ui.selectMode = selectMode
 end
 
 
@@ -173,4 +180,24 @@ function shipSelect()
 	local shipid = config.values.ship
 	ship:set(shipid)
 	return shipid
+end
+
+
+function selectMode()
+	config.values.gamemode = config.values.gamemode + 1
+	if config.values.gamemode > #gameModes then
+		config.values.gamemode = 1
+	end
+	return setGameMode(config.values.gamemode)
+end
+
+
+function setGameMode(mode)
+	local name = gameModes[mode]
+	if name == "Endless" then
+		session.endlessMode = true
+	else
+		session.endlessMode = false
+	end
+	return name
 end

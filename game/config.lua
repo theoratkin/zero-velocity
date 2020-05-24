@@ -17,6 +17,7 @@ local DEFAULT = {
 	msaa = 0;
 
 	ship = 1;
+	gamemode = 1;
 }
 
 
