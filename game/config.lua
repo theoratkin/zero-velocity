@@ -15,6 +15,8 @@ local DEFAULT = {
 	sound = 100;
 
 	msaa = 0;
+
+	ship = 1;
 }
 
 

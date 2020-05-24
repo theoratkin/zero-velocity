@@ -77,12 +77,11 @@ function UI:createMenus()
 	main.alignment = "left"
 	main:add({
 		select = true;
-		text = "Start";
+		text = "Play";
 		onenter = function()
-			self.startGameCallback:invoke()
 			self.menus.main.active = false
-			self.menus.hudFuel.active = true
-			self.menus.hudHeat.active = true
+			self.menus.play.active = true
+			ship.preview = true
 		end
 	})
 	main:add({
@@ -112,6 +111,43 @@ function UI:createMenus()
 		end
 	})
 	main.outlineSelection = true
+
+	local play = Menu(input, self.font)
+	play.alignment = "right"
+	play.focused = true
+	play.offset = 150
+	play:add({
+		select = true;
+		text = ship:get().displayName;
+		onenter = function()
+			if not self.shipSelect then
+				return
+			end
+			self.shipSelect()
+			self.menus.play.entries[1].text = ship:get().displayName
+		end
+	})
+	play:add({ text = "---" })
+	play:add({
+		select = true;
+		text = "Start";
+		onenter = function()
+			ship.preview = false
+			self.startGameCallback:invoke()
+			self.menus.play.active = false
+			self.menus.hudFuel.active = true
+			self.menus.hudHeat.active = true
+		end
+	})
+	play:add({
+		select = true;
+		text = "Back";
+		onenter = function()
+			ship.preview = false
+			self.menus.main.active = true
+			self.menus.play.active = false
+		end
+	})
 
 	local options = Menu(input, self.font)
 	options.alignment = "right"
@@ -298,6 +334,7 @@ function UI:createMenus()
 
 	self.menus.title = title
 	self.menus.main = main
+	self.menus.play = play
 	self.menus.options = options
 	self.menus.credits = credits
 	self.menus.pause = pause

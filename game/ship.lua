@@ -6,6 +6,7 @@ local Ship = Object:extend()
 local SHIPS = {
 	{
 		name = "ship1";
+		displayName = "Fighter";
 		speed = 7;
 		damage = 2;
 		heatingSpeed = 30;
@@ -18,6 +19,7 @@ local SHIPS = {
 	};
 	{
 		name = "ship2";
+		displayName = "Hauler";
 		speed = 5;
 		damage = 5;
 		heatingSpeed = 30;
@@ -34,6 +36,7 @@ function Ship:new()
 	self.angle = 0
 	self.pauseState = true
 	self.active = false
+	self.preview = false
 	self.ignorefirebutton = false
 
 	self.scale = Vector(5, 5)
@@ -70,6 +73,11 @@ function Ship:init(ship)
 	ship.fixture:setUserData(self)
 	ship.fixture:setSensor(true)
 	ship.body:setActive(false)
+end
+
+
+function Ship:get()
+	return self.ship
 end
 
 
@@ -134,7 +142,7 @@ end
 
 
 function Ship:draw()
-	if not self.active then
+	if not self.active and not self.preview then
 		return
 	end
 	love.graphics.draw(
