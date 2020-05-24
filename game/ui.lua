@@ -119,11 +119,16 @@ function UI:createMenus()
 	play:add({
 		select = true;
 		text = ship:get().displayName;
+		onselection = function(state)
+			self.menus.shipInfo.active = state
+			self:updateShipInfo()
+		end;
 		onenter = function()
 			if not self.shipSelect then
 				return
 			end
 			self.shipSelect()
+			self:updateShipInfo()
 			self.menus.play.entries[1].text = ship:get().displayName
 		end
 	})
@@ -148,6 +153,16 @@ function UI:createMenus()
 			self.menus.play.active = false
 		end
 	})
+
+	local shipInfo = Menu(input, self.font)
+	shipInfo.alignment = "left"
+	shipInfo.offset = 150
+	shipInfo:add()
+	shipInfo:add()
+	shipInfo:add()
+	shipInfo:add()
+	shipInfo:add()
+	shipInfo:add()
 
 	local options = Menu(input, self.font)
 	options.alignment = "right"
@@ -335,6 +350,7 @@ function UI:createMenus()
 	self.menus.title = title
 	self.menus.main = main
 	self.menus.play = play
+	self.menus.shipInfo = shipInfo
 	self.menus.options = options
 	self.menus.credits = credits
 	self.menus.pause = pause
@@ -343,6 +359,18 @@ function UI:createMenus()
 	self.menus.gameover = gameover
 	self.menus.stats = stats
 	self.menus.gamewon = gamewon
+end
+
+
+function UI:updateShipInfo()
+	local s = ship:get()
+	local shipInfo = self.menus.shipInfo
+	shipInfo.entries[1].text = string.format("Speed: %3d", s.speed)
+	shipInfo.entries[2].text = string.format("Lasers: %3d",  #s.lasers)
+	shipInfo.entries[3].text = string.format("Damage: %3d",  s.damage)
+	shipInfo.entries[4].text = string.format("Heating: %3d", s.heatingSpeed)
+	shipInfo.entries[5].text = string.format("Cooling: %3d", s.coolingSpeed)
+	shipInfo.entries[6].text = string.format("Recovery: %3d", s.recoverySpeed)
 end
 
 
