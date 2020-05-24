@@ -67,8 +67,11 @@ end
 
 function Config:_serialize(o)
 	local t = type(o)
-	if t == "number" or t == "string" or t == "boolean" or t == "nil"
-	then
+	if t == "number" then
+		res = res .. string.format("%d", o)
+	elseif t == "boolean" then
+		res = res .. (o and "true" or "false")
+	elseif t == "string" then
 		res = res .. string.format("%q", o)
 	elseif t == "table" then
 		res = res .. "{\n"
