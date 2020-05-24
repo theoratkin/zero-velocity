@@ -16,6 +16,7 @@ function love.load()
 	world = love.physics.newWorld(0, 0, true)
 	world:setCallbacks(beginContact, endContact)
 
+	config = Config()
 	input = Input()
 	session = Session()
 
@@ -37,11 +38,9 @@ function love.load()
 	asteroids = AsteroidManager()
 	laser = Laser(asteroids)
 	ship = Ship()
-	ship:set(2)
+	ship:set(config.values.ship)
 
 	ship.onGameOver:add(session.gameOver, session)
-
-	config = Config()
 
 	music = love.audio.newSource("res/music.ogg", "stream")
 	music:setLooping(true)
@@ -59,6 +58,7 @@ function love.load()
 	ui.changeMusicVolumeCallback = changeMusicVolume
 	ui.changeSoundVolumeCallback = changeSoundVolume
 	ui.changeMSAACallback = changeMSAA
+	ui.shipSelect = shipSelect
 end
 
 
@@ -164,4 +164,13 @@ function changeMSAA()
 	)
 	config.values.msaa = msaa
 	return msaa
+end
+
+
+function shipSelect()
+	config.values.ship = config.values.ship + 1
+	if config.values.ship > 2 then config.values.ship = 1 end
+	local shipid = config.values.ship
+	ship:set(shipid)
+	return shipid
 end
