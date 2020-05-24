@@ -82,6 +82,7 @@ function UI:createMenus()
 			self.menus.main.active = false
 			self.menus.play.active = true
 			self.menus.play._selection = 3
+			ship.angle = 0
 			ship.preview = true
 		end
 	})
