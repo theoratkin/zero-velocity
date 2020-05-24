@@ -48,6 +48,8 @@ function love.load()
 	music:setVolume(config.values.music / 100)
 	music:play()
 
+	setSoundVolume(config.values.sound)
+
 	explosion = Sprite("res/explosion.png")
 	explosionAnim = FrameAnim(explosion, 40, 5, 5, 11)
 	explosionAnim.onAnimEnd:add(session.finalAnimEnd, session)
@@ -137,12 +139,18 @@ function changeSoundVolume()
 		config.values.sound = 0
 	end
 	local vol = config.values.sound
+	setSoundVolume(vol)
+	return vol
+end
+
+
+function setSoundVolume(vol)
 	asteroids.sound:setVolume(vol / 100)
 	ship.sound:setVolume(vol / 100)
 	laser.sound:setVolume(vol / 100)
 	laser.overheatingSound:setVolume(vol / 100)
-	return vol
 end
+
 
 function changeMSAA()
 	local msaa = config.values.msaa
@@ -157,5 +165,3 @@ function changeMSAA()
 	config.values.msaa = msaa
 	return msaa
 end
-
-
