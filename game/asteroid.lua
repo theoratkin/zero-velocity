@@ -2,29 +2,52 @@ Object = require "classic"
 local Asteroid = Object:extend()
 
 function Asteroid:new(manager)
-	self.index = love.math.random(1, 9)
-	self.name = "asteroid" .. self.index
-	self.quad = sprites:getQuad(self.name)
 	self.scale = Vector(5, 5)
 	self.manager = manager
 	self.pauseState = false
-	self.fullHealth = math.sqrt(self.quad.w * self.quad.h)
 	self.angle = 0
+
+	self.points = self:gen()
+	self.positions = {}
+
+	self.fullHealth = self.segments * 5
+	self.score = self.segments * 50
+
+	triangles = love.math.triangulate(self.points)
 
 	self.body = love.physics.newBody(
 		world,
-		self.quad.ox * self.scale.x,
-		self.quad.oy * self.scale.y,
+		0,
+		0,
 		"dynamic"
 	)
-	self.shape = love.physics.newRectangleShape(
-		self.quad.w * self.scale.x, self.quad.h * self.scale.y
-	)
-	self.fixture = love.physics.newFixture(self.body, self.shape)
-	self.fixture:setUserData(self)
-	--self.fixture:setSensor(true)
+	for i, triangle in pairs(triangles) do
+		self.shape = love.physics.newPolygonShape(triangle)
+		self.fixture = love.physics.newFixture(self.body, self.shape)
+		self.fixture:setUserData(self)
+		--self.fixture:setSensor(true)
+	end
 
 	self:reset()
+end
+
+
+function Asteroid:gen()
+	local segments = math.random(3, 10)
+	local minradius = 3 * segments
+	local maxradius = 10 * segments
+	local angles = {0}
+	local points = {}
+	for i = 2, segments do
+		angles[i] = angles[i - 1] + (math.pi * 2 / segments)
+	end
+	for i, angle in pairs(angles) do
+		local radius = minradius + love.math.random() * (maxradius - minradius)
+		points[i * 2 - 1] = math.cos(angle) * radius
+		points[i * 2] = math.sin(angle) * radius
+	end
+	self.segments = segments
+	return points
 end
 
 
@@ -45,9 +68,25 @@ function Asteroid:reset()
 	local diag = math.sqrt(w * w + h * h) / 2;
 	local distance = love.math.random(diag + 50, diag + 300)
 	self.position = ship.position + self.dir * distance
+	self:updatePositions()
 	self.resetbody = true
 
 	self.speed = -love.math.random(50, 80)
+end
+
+
+function Asteroid:updatePositions()
+	local cs = math.cos(self.angle)
+	local sn = math.sin(self.angle)
+	for i = 1, self.segments do
+		local v = Vector(
+			self.position.x + self.points[i * 2 - 1],
+			self.position.y + self.points[i * 2]
+		)
+		v:rotate(self.position, cs, sn)
+		self.positions[i * 2 - 1] = v.x
+		self.positions[i * 2] = v.y
+	end
 end
 
 
@@ -69,24 +108,23 @@ function Asteroid:update(dt)
 		self.manager:onAsteroidDestroy(self)
 		return
 	end
+
 	self.angle = self.angle + self.rotationspeed * dt
 	self.position.x = self.body:getX()
 	self.position.y = self.body:getY()
 	self.body:setAngle(self.angle)
+
+	self:updatePositions()
 end
 
 
 function Asteroid:draw()
 	local perc = self.health / self.fullHealth
 	love.graphics.setColor(1, perc, perc, 1)
-	love.graphics.draw(
-		sprites:getImage(),
-		self.quad.quad,
-		self.position.x, self.position.y,
-		self.angle,
-		self.scale.x, self.scale.y,
-		self.quad.ox, self.quad.oy
-	)
+	love.graphics.setLineWidth(5)
+
+	love.graphics.polygon("line", self.positions)
+
 	love.graphics.setColor(1, 1, 1, 1)
 end
 
