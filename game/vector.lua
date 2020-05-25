@@ -21,6 +21,14 @@ function Vector:normalize()
 end
 
 
+function Vector:rotate(origin, cs, sn)
+	local tx = self.x - origin.x
+	local ty = self.y - origin.y
+	self.x = tx * cs - ty * sn + origin.x
+	self.y = tx * sn + ty * cs + origin.y
+end
+
+
 function Vector:__add(other)
 	return Vector(self.x + other.x, self.y + other.y)
 end
