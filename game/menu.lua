@@ -294,6 +294,7 @@ function Menu:_drawSelectionLine(height, lineHeight)
 	local by = height - halfHeight + vOffset
 
 	love.graphics.setColor(1, 1, 1, 1)
+	love.graphics.setLineWidth(3)
 	love.graphics.polygon(
 		self.focused and "fill" or "line", 
 		ax, ay, ax, by, bx, by, bx, ay
