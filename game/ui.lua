@@ -226,6 +226,29 @@ function UI:createMenus()
 			self.menus.options.entries[4].text = text
 		end
 	})
+	options:add({
+		select = true;
+		text = "Scanlines -- " .. (config.values.scanlines and "Yes" or "No");
+		onenter = function()
+			if not self.toggleScanlines then
+				return
+			end
+			self.toggleScanlines()
+			local text = "Scanlines -- " .. (config.values.scanlines and "Yes" or "No")
+			self.menus.options.entries[5].text = text
+		end
+	})
+	options:add({
+		select = true;
+		text = "CRT -- " .. config.values.crt;
+		onenter = function()
+			if not self.changeCRT then
+				return
+			end
+			self.changeCRT()
+			self.menus.options.entries[6].text = "CRT -- " .. config.values.crt
+		end
+	})
 	options.onback = function()
 		self.menus.options.focused = false
 		self.menus.main.focused = true
