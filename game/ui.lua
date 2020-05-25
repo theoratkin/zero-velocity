@@ -249,6 +249,17 @@ function UI:createMenus()
 			self.menus.options.entries[6].text = "CRT -- " .. config.values.crt
 		end
 	})
+	options:add({
+		select = true;
+		text = "Pixel -- " .. config.values.pixel;
+		onenter = function()
+			if not self.changePixel then
+				return
+			end
+			self.changePixel()
+			self.menus.options.entries[7].text = "Pixel -- " .. config.values.pixel
+		end
+	})
 	options.onback = function()
 		self.menus.options.focused = false
 		self.menus.main.focused = true
