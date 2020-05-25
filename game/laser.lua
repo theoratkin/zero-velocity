@@ -142,31 +142,19 @@ function Laser:onOverheating()
 end
 
 
-function Laser:rotateVector(v, originOffset, cs, sn)
-	local ox = v.x
-	local oy = v.y
-	local x = v.x + originOffset.x
-	local y = v.y + originOffset.y
-	local tx = x - ox
-	local ty = y - oy
-	local rx = tx * cs - ty * sn + ox
-	local ry = tx * sn + ty * cs + oy
-	return rx, ry
-end
-
-
 function Laser:drawLaser(cs, sn, laser)
 	local offset = Vector(
 		laser.oy * self.scale,
 		(laser.ox * self.scale - self.scale / 2) * laser.mirror
 	)
-	local rx, ry = self:rotateVector(self.position, offset, cs, sn)
-	laser.body:setPosition(rx, ry)
+	r = self.position + offset
+	r:rotate(self.position, cs, sn)
+	laser.body:setPosition(r.x, r.y)
 
 	love.graphics.line(
-		rx, ry,
-		rx + cs * laser.length * self.scale,
-		ry + sn * laser.length * self.scale
+		r.x, r.y,
+		r.x + cs * laser.length * self.scale,
+		r.y + sn * laser.length * self.scale
 	)
 end
 
