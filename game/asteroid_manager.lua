@@ -16,19 +16,6 @@ local Milestones = {
 	{ time = 60,  min = 5, max = 10, reached = false},
 }
 
-local AsteroidScores = {
-	asteroid1 = 50,
-	asteroid2 = 100,
-	asteroid3 = 150,
-	asteroid4 = 300,
-	asteroid5 = 200,
-	asteroid6 = 150,
-	asteroid7 = 130,
-	asteroid8 = 120,
-	asteroid9 = 120,
-}
-
-
 function AsteroidManager:new()
 	self.timepassed = 0
 	self.asteroids = {}
@@ -98,8 +85,7 @@ end
 
 
 function AsteroidManager:onAsteroidDestroy(asteroid)
-	local score = AsteroidScores[asteroid.name]
-	session:addScore(score)
+	session:addScore(asteroid.score)
 	asteroid:reset()
 	self.sound:play()
 end
