@@ -16,6 +16,8 @@ local DEFAULT = {
 
 	msaa = 0;
 	bloom = 0;
+	scanlines = false;
+	crt = 0;
 
 	ship = 1;
 	gamemode = 1;

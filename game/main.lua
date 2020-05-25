@@ -56,6 +56,8 @@ function love.load()
 	ui.changeSoundVolumeCallback = changeSoundVolume
 	ui.changeMSAACallback = changeMSAA
 	ui.changeBloom = changeBloom
+	ui.toggleScanlines = toggleScanlines
+	ui.changeCRT = changeCRT
 	ui.shipSelect = shipSelect
 	ui.selectMode = selectMode
 
@@ -65,6 +67,16 @@ function love.load()
 	effect.glow.strength = config.values.bloom
 	if config.values.bloom == 0 then
 		effect.disable("glow")
+	end
+	globeffect = moonshine(moonshine.effects.crt)
+	globeffect.chain(moonshine.effects.scanlines)
+	setCRT(config.values.crt)
+	globeffect.scanlines.frequency = love.graphics.getHeight()
+	if not config.values.scanlines then
+		globeffect.disable("scanlines")
+	end
+	if config.values.crt == 0 then
+		globeffect.disable("crt")
 	end
 end
 
@@ -90,17 +102,21 @@ end
 
 
 function love.draw()
-	effect(function()
-		asteroids:draw()
-		ship:draw()
-		explosionAnim:draw()
+	globeffect(function()
+		effect(function()
+			asteroids:draw()
+			ship:draw()
+			explosionAnim:draw()
+		end)
+		ui:draw()
 	end)
-	ui:draw()
 end
 
 
 function love.resize(w, h)
 	effect.resize(w, h)
+	globeffect.resize(w, h)
+	globeffect.scanlines.frequency = h
 	ship:resize(w, h)
 	ui:resize(w, h)
 end
@@ -218,4 +234,35 @@ function changeBloom()
 		effect.enable("glow")
 	end
 	return config.values.bloom
+end
+
+
+function toggleScanlines()
+	config.values.scanlines = not config.values.scanlines
+	if config.values.scanlines then
+		globeffect.enable("scanlines")
+	else
+		globeffect.disable("scanlines")
+	end
+end
+
+
+function changeCRT()
+	config.values.crt = config.values.crt + 1
+	if config.values.crt > 10 then
+		config.values.crt = 0
+	end
+	setCRT(config.values.crt)
+end
+
+function setCRT(factor)
+	globeffect.crt.distortionFactor = {
+		1 + factor / 30,
+		1 + factor / 30
+	}
+	if config.values.crt == 0 then
+		globeffect.disable("crt")
+	elseif config.values.crt == 1 then
+		globeffect.enable("crt")
+	end
 end
