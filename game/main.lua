@@ -7,6 +7,7 @@ Input = require "input"
 FrameAnim = require "frameanim"
 Session = require "session"
 Config = require "config"
+local moonshine = require "moonshine"
 
 
 function love.load()
@@ -54,8 +55,17 @@ function love.load()
 	ui.changeMusicVolumeCallback = changeMusicVolume
 	ui.changeSoundVolumeCallback = changeSoundVolume
 	ui.changeMSAACallback = changeMSAA
+	ui.changeBloom = changeBloom
 	ui.shipSelect = shipSelect
 	ui.selectMode = selectMode
+
+	-- Post-processing.
+	effect = moonshine(moonshine.effects.glow)
+	effect.glow.min_luma = 0
+	effect.glow.strength = config.values.bloom
+	if config.values.bloom == 0 then
+		effect.disable("glow")
+	end
 end
 
 
@@ -80,14 +90,17 @@ end
 
 
 function love.draw()
-	asteroids:draw()
-	ship:draw()
-	explosionAnim:draw()
+	effect(function()
+		asteroids:draw()
+		ship:draw()
+		explosionAnim:draw()
+	end)
 	ui:draw()
 end
 
 
 function love.resize(w, h)
+	effect.resize(w, h)
 	ship:resize(w, h)
 	ui:resize(w, h)
 end
@@ -190,4 +203,19 @@ function setGameMode(mode)
 		session.endlessMode = false
 	end
 	return name
+end
+
+
+function changeBloom()
+	config.values.bloom = config.values.bloom + 1
+	if config.values.bloom > 10 then
+		config.values.bloom = 0
+	end
+	effect.glow.strength = config.values.bloom
+	if config.values.bloom == 0 then
+		effect.disable("glow")
+	elseif config.values.bloom == 1 then
+		effect.enable("glow")
+	end
+	return config.values.bloom
 end

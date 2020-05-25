@@ -145,6 +145,7 @@ function Ship:draw()
 	if not self.active and not self.preview then
 		return
 	end
+	love.graphics.setColor(1, 1, 1, 1)
 	love.graphics.draw(
 		sprites:getImage(),
 		self.ship.quad.quad,
