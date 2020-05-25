@@ -154,7 +154,9 @@ function Ship:draw()
 		self.scale.x, self.scale.y,
 		self.ship.quad.ox, self.ship.quad.oy
 	)
-	laser:draw()
+	if not self.preview then
+		laser:draw()
+	end
 end
 
 
