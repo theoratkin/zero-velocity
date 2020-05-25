@@ -214,6 +214,18 @@ function UI:createMenus()
 			self.menus.options.entries[3].text = "MSAA -- " .. newval
 		end
 	})
+	options:add({
+		select = true;
+		text = "Bloom -- " .. config.values.bloom;
+		onenter = function()
+			if not self.changeBloom then
+				return
+			end
+			self.changeBloom()
+			local text = "Bloom -- " .. config.values.bloom
+			self.menus.options.entries[4].text = text
+		end
+	})
 	options.onback = function()
 		self.menus.options.focused = false
 		self.menus.main.focused = true
@@ -467,6 +479,8 @@ function UI:draw()
 	for i, menu in pairs(self.menus) do
 		menu:draw()
 	end
+
+	love.graphics.setColor(1, 1, 1, 1)
 end
 
 

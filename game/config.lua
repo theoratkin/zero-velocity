@@ -15,6 +15,7 @@ local DEFAULT = {
 	sound = 100;
 
 	msaa = 0;
+	bloom = 0;
 
 	ship = 1;
 	gamemode = 1;
