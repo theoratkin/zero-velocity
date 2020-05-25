@@ -58,15 +58,21 @@ function love.load()
 	ui.changeBloom = changeBloom
 	ui.toggleScanlines = toggleScanlines
 	ui.changeCRT = changeCRT
+	ui.changePixel = changePixel
 	ui.shipSelect = shipSelect
 	ui.selectMode = selectMode
 
 	-- Post-processing.
 	effect = moonshine(moonshine.effects.glow)
+	effect.chain(moonshine.effects.pixelate)
 	effect.glow.min_luma = 0
 	effect.glow.strength = config.values.bloom
+	effect.pixelate.size = {config.values.pixel, config.values.pixel}
 	if config.values.bloom == 0 then
 		effect.disable("glow")
+	end
+	if config.values.pixel == 1 then
+		effect.disable("pixelate")
 	end
 	globeffect = moonshine(moonshine.effects.crt)
 	globeffect.chain(moonshine.effects.scanlines)
@@ -265,4 +271,22 @@ function setCRT(factor)
 	elseif config.values.crt == 1 then
 		globeffect.enable("crt")
 	end
+end
+
+
+function changePixel()
+	config.values.pixel = config.values.pixel + 1
+	if config.values.pixel > 10 then
+		config.values.pixel = 1
+	end
+	effect.pixelate.size = {
+		config.values.pixel,
+		config.values.pixel
+	}
+	if config.values.pixel == 1 then
+		effect.disable("pixelate")
+	elseif config.values.pixel == 2 then
+		effect.enable("pixelate")
+	end
+	return config.values.bloom
 end

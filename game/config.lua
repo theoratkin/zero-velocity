@@ -18,6 +18,7 @@ local DEFAULT = {
 	bloom = 0;
 	scanlines = false;
 	crt = 0;
+	pixel = 1;
 
 	ship = 1;
 	gamemode = 1;
