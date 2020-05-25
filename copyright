@@ -7,6 +7,10 @@ Files: *
 Copyright: Theogen Ratkin <feogenratkin@gmail.com>
 License: GPL-3+
 
+Files: game/moonlight/*
+Copyright: Matthias Richter
+License: MIT
+
 Files: game/classic.lua
 Copyright: rxi
 License: MIT
