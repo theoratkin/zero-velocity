@@ -96,6 +96,7 @@ function Session:gameOverDelayed()
 	self._gameOverDelayTimer = 0
 	self:reset()
 	self.onGameOver:invoke()
+	self:resetScore()
 end
 
 
