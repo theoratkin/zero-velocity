@@ -88,6 +88,11 @@ function Ship:init(ship)
 end
 
 
+function Ship:shipsCount()
+	return #SHIPS
+end
+
+
 function Ship:get()
 	return self.ship
 end

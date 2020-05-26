@@ -202,7 +202,9 @@ end
 
 function shipSelect()
 	config.values.ship = config.values.ship + 1
-	if config.values.ship > 3 then config.values.ship = 1 end
+	if config.values.ship > ship:shipsCount() then
+		config.values.ship = 1
+	end
 	local shipid = config.values.ship
 	ship:set(shipid)
 	return shipid
