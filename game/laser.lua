@@ -151,6 +151,7 @@ function Laser:drawLaser(cs, sn, laser)
 	r:rotate(self.position, cs, sn)
 	laser.body:setPosition(r.x, r.y)
 
+	love.graphics.setLineWidth(laser.width * self.scale)
 	love.graphics.line(
 		r.x, r.y,
 		r.x + cs * laser.length * self.scale,
@@ -166,7 +167,6 @@ function Laser:draw()
 
 	local perc = self.heat / 100
 	love.graphics.setColor(1, 0, 0, perc)
-	love.graphics.setLineWidth(self.scale)
 
 	local cs = math.cos(self.angle + math.rad(90))
 	local sn = math.sin(self.angle + math.rad(90))
