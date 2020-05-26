@@ -25,6 +25,7 @@ function love.load()
 
 	sprites:addQuad("ship1", 1, 1, 12, 20, 6, 7)
 	sprites:addQuad("ship2", 17, 1, 14, 20, 9, 10)
+	sprites:addQuad("ship3", 38, 4, 6, 9, 3, 4)
 
 	asteroids = AsteroidManager()
 	laser = Laser(asteroids)
@@ -201,7 +202,7 @@ end
 
 function shipSelect()
 	config.values.ship = config.values.ship + 1
-	if config.values.ship > 2 then config.values.ship = 1 end
+	if config.values.ship > 3 then config.values.ship = 1 end
 	local shipid = config.values.ship
 	ship:set(shipid)
 	return shipid
