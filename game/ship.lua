@@ -29,6 +29,18 @@ local SHIPS = {
 			{ ox = 9, oy = 6, length = 40, mirror = 1, width = 1 };
 		}
 	};
+	{
+		name = "ship3";
+		displayName = "Shuttle";
+		speed = 10;
+		damage = 10;
+		heatingSpeed = 10;
+		coolingSpeed = 80;
+		recoverySpeed = 100;
+		lasers = {
+			{ ox = .5, oy = 6, length = 15, mirror = 1, width = 2 };
+		}
+	}
 }
 
 
