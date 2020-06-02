@@ -26,6 +26,7 @@ function love.load()
 	sprites:addQuad("ship1", 1, 1, 12, 20, 6, 7)
 	sprites:addQuad("ship2", 17, 1, 14, 20, 9, 10)
 	sprites:addQuad("ship3", 38, 4, 6, 9, 3, 4)
+	sprites:addQuad("ship4", 49, 2, 22, 31, 11, 15)
 
 	asteroids = AsteroidManager()
 	laser = Laser(asteroids)
