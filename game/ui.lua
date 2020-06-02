@@ -120,7 +120,7 @@ function UI:createMenus()
 	play.offset = 150
 	play:add({
 		select = true;
-		text = ship:get().displayName;
+		textFunc = function() return ship:get().displayName end;
 		onselection = function(state)
 			self.menus.shipInfo.active = state
 			self:updateShipInfo()
@@ -131,20 +131,20 @@ function UI:createMenus()
 			end
 			self.shipSelect()
 			self:updateShipInfo()
-			self.menus.play.entries[1].text = ship:get().displayName
 		end
 	})
 	play:add({
 		select = true;
-		text = gameModes[config.values.gamemode] .. " Mode";
+		textFunc = function()
+			return gameModes[config.values.gamemode] .. " Mode"
+		end;
 		onselection = function(state)
 		end;
 		onenter = function()
 			if not self.selectMode then
 				return
 			end
-			local mode = self.selectMode()
-			self.menus.play.entries[2].text = mode .. " Mode"
+			self.selectMode()
 		end
 	})
 	play:add({ text = "---" })
@@ -183,81 +183,86 @@ function UI:createMenus()
 	options.alignment = "right"
 	options:add({
 		select = true;
-		text = "Music -- " .. config.values.music .. "%";
+		textFunc = function()
+			return "Music -- " .. config.values.music .. "%"
+		end;
 		onenter = function()
 			if not self.changeMusicVolumeCallback then
 				return
 			end
-			local newvol = self.changeMusicVolumeCallback()
-			self.menus.options.entries[1].text = "Music -- "..newvol.."%"
+			self.changeMusicVolumeCallback()
 		end
 	})
 	options:add({
 		select = true;
-		text = "Sound -- " .. config.values.sound .. "%";
+		textFunc = function()
+			return "Sound -- " .. config.values.sound .. "%"
+		end;
 		onenter = function()
 			if not self.changeSoundVolumeCallback then
 				return
 			end
-			local newvol = self.changeSoundVolumeCallback()
-			self.menus.options.entries[2].text = "Sound -- "..newvol.."%"
+			self.changeSoundVolumeCallback()
 		end
 	})
 	options:add({
 		select = true;
-		text = "MSAA -- " .. config.values.msaa;
+		textFunc = function()
+			return "MSAA -- " .. config.values.msaa
+		end;
 		onenter = function()
 			if not self.changeMSAACallback then
 				return
 			end
-			local newval = self.changeMSAACallback()
-			self.menus.options.entries[3].text = "MSAA -- " .. newval
+			self.changeMSAACallback()
 		end
 	})
 	options:add({
 		select = true;
-		text = "Bloom -- " .. config.values.bloom;
+		textFunc = function()
+			return "Bloom -- " .. config.values.bloom
+		end;
 		onenter = function()
 			if not self.changeBloom then
 				return
 			end
 			self.changeBloom()
-			local text = "Bloom -- " .. config.values.bloom
-			self.menus.options.entries[4].text = text
 		end
 	})
 	options:add({
 		select = true;
-		text = "Scanlines -- " .. (config.values.scanlines and "Yes" or "No");
+		textFunc = function()
+			return "Scanlines -- " .. (config.values.scanlines and "Yes" or "No")
+		end;
 		onenter = function()
 			if not self.toggleScanlines then
 				return
 			end
 			self.toggleScanlines()
-			local text = "Scanlines -- " .. (config.values.scanlines and "Yes" or "No")
-			self.menus.options.entries[5].text = text
 		end
 	})
 	options:add({
 		select = true;
-		text = "CRT -- " .. config.values.crt;
+		textFunc = function()
+			return "CRT -- " .. config.values.crt
+		end;
 		onenter = function()
 			if not self.changeCRT then
 				return
 			end
 			self.changeCRT()
-			self.menus.options.entries[6].text = "CRT -- " .. config.values.crt
 		end
 	})
 	options:add({
 		select = true;
-		text = "Pixel -- " .. config.values.pixel;
+		textFunc = function()
+			return "Pixel -- " .. config.values.pixel
+		end;
 		onenter = function()
 			if not self.changePixel then
 				return
 			end
 			self.changePixel()
-			self.menus.options.entries[7].text = "Pixel -- " .. config.values.pixel
 		end
 	})
 	options.onback = function()

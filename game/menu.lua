@@ -14,6 +14,8 @@ local Menu = Object:extend()
   table: Entry
   
   ?string: text           Content of the entry.
+
+  ?function: textFunc     Function that sets text.
   
   ?bool: select           Whether the entry is selectable.
   
@@ -84,6 +86,9 @@ function Menu:add(entry)
 	-- Setting default values.
 	entry = entry or {}
 	entry.text = entry.text or ""
+	if entry.textFunc then
+		entry.text = entry.textFunc()
+	end
 	entry.color = entry.color or {1, 1, 1, 0.2}
 	entry.scale = entry.scale or 1.0
 	entry.lineHeight = entry.lineHeight or self.font:getHeight() * self.lineHeight
@@ -139,9 +144,14 @@ function Menu:update(dt)
 	end
 
 	if self._input:down("fire") or self._input:down("right") then
-		entry = self:selectedEntry()
-		if entry and entry.onenter then
-			entry.onenter()
+		local entry = self:selectedEntry()
+		if entry then
+			if entry.onenter then
+				entry.onenter()
+			end
+			if entry.textFunc then
+				entry.text = entry.textFunc()
+			end
 		end
 	end
 
