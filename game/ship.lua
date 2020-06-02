@@ -40,6 +40,18 @@ local SHIPS = {
 		lasers = {
 			{ ox = .5, oy = 6, length = 15, mirror = 1, width = 2 };
 		}
+	};
+	{
+		name = "ship4";
+		displayName = "Icebreaker";
+		speed = 3;
+		damage = 2;
+		heatingSpeed = 10;
+		coolingSpeed = 80;
+		recoverySpeed = 100;
+		lasers = {
+			{ ox = .5, oy = 18, length = 60, mirror = 1, width = 2 };
+		}
 	}
 }
 
