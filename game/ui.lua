@@ -4,6 +4,7 @@ Menu = require "menu"
 Event = require "event"
 
 eng = require "localization.eng"
+rus = require "localization.rus"
 
 
 local UI = Object:extend()
