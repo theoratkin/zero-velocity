@@ -5,8 +5,7 @@ local Ship = Object:extend()
 
 local SHIPS = {
 	{
-		name = "ship1";
-		displayName = "Fighter";
+		name = "fighter";
 		speed = 7;
 		damage = 2;
 		heatingSpeed = 30;
@@ -18,8 +17,7 @@ local SHIPS = {
 		}
 	};
 	{
-		name = "ship2";
-		displayName = "Hauler";
+		name = "hauler";
 		speed = 5;
 		damage = 5;
 		heatingSpeed = 50;
@@ -30,8 +28,7 @@ local SHIPS = {
 		}
 	};
 	{
-		name = "ship3";
-		displayName = "Shuttle";
+		name = "shuttle";
 		speed = 10;
 		damage = 10;
 		heatingSpeed = 10;
@@ -42,8 +39,7 @@ local SHIPS = {
 		}
 	};
 	{
-		name = "ship4";
-		displayName = "Icebreaker";
+		name = "icebreaker";
 		speed = 3;
 		damage = 2;
 		heatingSpeed = 10;

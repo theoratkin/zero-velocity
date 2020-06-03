@@ -23,10 +23,10 @@ function love.load()
 
 	sprites = Sprite("res/sprites.png")
 
-	sprites:addQuad("ship1", 1, 1, 12, 20, 6, 7)
-	sprites:addQuad("ship2", 17, 1, 14, 20, 9, 10)
-	sprites:addQuad("ship3", 38, 4, 6, 9, 3, 4)
-	sprites:addQuad("ship4", 49, 2, 22, 31, 11, 15)
+	sprites:addQuad("fighter", 1, 1, 12, 20, 6, 7)
+	sprites:addQuad("hauler", 17, 1, 14, 20, 9, 10)
+	sprites:addQuad("shuttle", 38, 4, 6, 9, 3, 4)
+	sprites:addQuad("icebreaker", 49, 2, 22, 31, 11, 15)
 
 	asteroids = AsteroidManager()
 	laser = Laser(asteroids)
@@ -47,8 +47,8 @@ function love.load()
 	explosionAnim.onAnimEnd:add(session.finalAnimEnd, session)
 
 	gameModes = {
-		"Escape",
-		"Endless"
+		"escape",
+		"endless"
 	}
 	setGameMode(config.values.gamemode)
 
@@ -223,7 +223,7 @@ end
 
 function setGameMode(mode)
 	local name = gameModes[mode]
-	if name == "Endless" then
+	if name == "endless" then
 		session.endlessMode = true
 	else
 		session.endlessMode = false

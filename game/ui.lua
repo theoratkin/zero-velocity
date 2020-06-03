@@ -2,29 +2,11 @@ Object = require "classic"
 Vector = require "vector"
 Menu = require "menu"
 Event = require "event"
+
+eng = require "localization.eng"
+
+
 local UI = Object:extend()
-
-gameName = "ZERO VELOCITY"
-author = "Theogen Ratkin"
-
-press2Start = "Press Fire to start"
-
-rulesDesc1 = "Mine %s fuel to escape the Black Hole!"
-rulesDesc2 = "The hotter the lasers are, the more damage they deal."
-rulesDesc3 = "But be careful to avoid overheating!"
-
-winMessage1 = "Congratulations!"
-winMessage2 = "You have escaped the Black Hole and you are save now."
-winMessage3 = "... or are you?"
-
-madeWithLove = "Made with LÖVE"
-musicUsed = "Music by Eric Skiff"
-fontUsed = "Font Press Start 2P by CodeMan38"
-laserSoundEffect = "Laser sound effect by sharesynth"
-
-endlessMode = "Continue to Endless Mode"
-
-thanksForPlaying = "Thanks for playing!"
 
 
 function UI:new()
@@ -39,6 +21,8 @@ function UI:new()
 		self.menus.hudHeat.active = false
 	end, self)
 
+	self.loc = eng
+
 	self.menus = {}
 	self:createMenus()
 
@@ -49,20 +33,24 @@ end
 
 
 function UI:createMenus()
+	local l = self.loc
 	local title = Menu(input, self.font)
 	title.alignment = "center"
 	title:add({
-		text = gameName,
+		textFunc = function() return l.gameName end,
 		color = {1, 1, 1, 1},
 		scale = 3.0,
 		lineHeight = self.font:getHeight() * 3.2
 	})
-	title:add({text = "by "..author, color = {1, 1, 1, .5}})
+	title:add({
+		textFunc = function() return string.format(l.title.authorFmt, l.credits.author) end,
+		color = {1, 1, 1, .5}
+	})
 	title:add()
 	title:add()
 	title:add({
 		select = true;
-		text = press2Start;
+		textFunc = function() return l.title.press2Start end;
 		onenter = function()
 			-- Title screen is never displayed again
 			self.menus.title = nil
@@ -77,7 +65,7 @@ function UI:createMenus()
 	main.alignment = "left"
 	main:add({
 		select = true;
-		text = "Play";
+		textFunc = function() return l.main.play end;
 		onenter = function()
 			self.menus.main.active = false
 			self.menus.play.active = true
@@ -88,7 +76,7 @@ function UI:createMenus()
 	})
 	main:add({
 		select = true;
-		text = "Options";
+		textFunc = function() return l.main.options end;
 		onselection = function(state)
 			self.menus.options.active = state
 		end;
@@ -100,14 +88,14 @@ function UI:createMenus()
 	})
 	main:add({
 		select = true;
-		text = "Credits";
+		textFunc = function() return l.main.credits end;
 		onselection = function(state)
 			self.menus.credits.active = state
 		end;
 	})
 	main:add({
 		select = true;
-		text = "Exit";
+		textFunc = function() return l.main.exit end;
 		onenter = function()
 			love.event.quit()
 		end
@@ -120,7 +108,9 @@ function UI:createMenus()
 	play.offset = 150
 	play:add({
 		select = true;
-		textFunc = function() return ship:get().displayName end;
+		textFunc = function()
+			return l.ships[ship:get().name]
+		end;
 		onselection = function(state)
 			self.menus.shipInfo.active = state
 			self:updateShipInfo()
@@ -136,7 +126,7 @@ function UI:createMenus()
 	play:add({
 		select = true;
 		textFunc = function()
-			return gameModes[config.values.gamemode] .. " Mode"
+			return l.play.modes[gameModes[config.values.gamemode]]
 		end;
 		onselection = function(state)
 		end;
@@ -150,7 +140,7 @@ function UI:createMenus()
 	play:add({ text = "---" })
 	play:add({
 		select = true;
-		text = "Start";
+		textFunc = function() return l.play.start end;
 		onenter = function()
 			ship.preview = false
 			self.startGameCallback:invoke()
@@ -161,7 +151,7 @@ function UI:createMenus()
 	})
 	play:add({
 		select = true;
-		text = "Back";
+		textFunc = function() return l.common.back end;
 		onenter = function()
 			ship.preview = false
 			self.menus.main.active = true
@@ -182,7 +172,7 @@ function UI:createMenus()
 	options:add({
 		select = true;
 		textFunc = function()
-			return "Music -- " .. config.values.music .. "%"
+			return string.format(l.options.music, config.values.music)
 		end;
 		onenter = function()
 			if not self.changeMusicVolumeCallback then
@@ -194,7 +184,7 @@ function UI:createMenus()
 	options:add({
 		select = true;
 		textFunc = function()
-			return "Sound -- " .. config.values.sound .. "%"
+			return string.format(l.options.sound, config.values.sound)
 		end;
 		onenter = function()
 			if not self.changeSoundVolumeCallback then
@@ -206,7 +196,7 @@ function UI:createMenus()
 	options:add({
 		select = true;
 		textFunc = function()
-			return "MSAA -- " .. config.values.msaa
+			return string.format(l.options.msaa, config.values.msaa)
 		end;
 		onenter = function()
 			if not self.changeMSAACallback then
@@ -218,7 +208,7 @@ function UI:createMenus()
 	options:add({
 		select = true;
 		textFunc = function()
-			return "Bloom -- " .. config.values.bloom
+			return string.format(l.options.bloom, config.values.bloom)
 		end;
 		onenter = function()
 			if not self.changeBloom then
@@ -230,7 +220,10 @@ function UI:createMenus()
 	options:add({
 		select = true;
 		textFunc = function()
-			return "Scanlines -- " .. (config.values.scanlines and "Yes" or "No")
+			return string.format(
+				l.options.scanlines,
+				config.values.scanlines and l.common.on or l.common.off
+			)
 		end;
 		onenter = function()
 			if not self.toggleScanlines then
@@ -242,7 +235,7 @@ function UI:createMenus()
 	options:add({
 		select = true;
 		textFunc = function()
-			return "CRT -- " .. config.values.crt
+			return string.format(l.options.crt, config.values.crt)
 		end;
 		onenter = function()
 			if not self.changeCRT then
@@ -254,7 +247,7 @@ function UI:createMenus()
 	options:add({
 		select = true;
 		textFunc = function()
-			return "Pixel -- " .. config.values.pixel
+			return string.format(l.options.pixel, config.values.pixel)
 		end;
 		onenter = function()
 			if not self.changePixel then
@@ -272,11 +265,13 @@ function UI:createMenus()
 
 	local credits = Menu(input, self.font)
 	credits.alignment = "right"
-	credits:add({text = "Author: "..author})
-	credits:add({text = madeWithLove})
-	credits:add({text = musicUsed})
-	credits:add({text = fontUsed})
-	credits:add({text = laserSoundEffect})
+	credits:add({textFunc = function() return
+		string.format(l.credits.authorFmt, l.credits.author)
+	end})
+	credits:add({textFunc = function() return l.credits.love end})
+	credits:add({textFunc = function() return l.credits.music end})
+	credits:add({textFunc = function() return l.credits.font end})
+	credits:add({textFunc = function() return l.credits.laser end})
 
 	local hudFuel = Menu(input, self.font)
 	hudFuel.offset = 150
@@ -299,7 +294,7 @@ function UI:createMenus()
 			self.menus.hudFuel.entries[1].color = {1, 1, 0, 1}
 			local floored = math.floor(session.winCountdown)
 			local fraction = session.winCountdown - floored
-			self.menus.hudFuel.entries[1].text = "Charging... " .. floored
+			self.menus.hudFuel.entries[1].text = string.format(l.ui.charging, floored)
 			self.menus.hudFuel.visible = fraction > 0.5
 		end
 	end
@@ -327,7 +322,7 @@ function UI:createMenus()
 	pause.offset = hudFuel.offset
 	pause:add({
 		select = true;
-		text = "Resume";
+		textFunc = function() return l.pause.resume end;
 		onenter = function()
 			session:pause(false)
 			self.menus.hudFuel.active = true
@@ -340,7 +335,7 @@ function UI:createMenus()
 	pause:add(main.entries[2])
 	pause:add({
 		select = true;
-		text = "Exit";
+		textFunc = function() return l.main.exit end;
 		onenter = function()
 			session:pause(false)
 			self.menus.pause.active = false
@@ -357,7 +352,7 @@ function UI:createMenus()
 	local gameover = Menu(input, self.font)
 	gameover:add({
 		select = true;
-		text = "Retry";
+		textFunc = function() return l.gameover.retry end;
 		onenter = function()
 			self.startGameCallback:invoke()
 			self.menus.gameover.active = false
@@ -368,7 +363,7 @@ function UI:createMenus()
 	})
 	gameover:add({
 		select = true;
-		text = "Back";
+		textFunc = function() return l.common.back end;
 		onenter = function()
 			self.menus.gameover:selectFirst()
 			self.menus.gameover.active = false
@@ -386,13 +381,13 @@ function UI:createMenus()
 
 	local gamewon = Menu(input, self.font)
 	gamewon.alignment = "center"
-	gamewon:add({text = winMessage1})
-	gamewon:add({text = winMessage2})
-	gamewon:add({text = winMessage3})
+	gamewon:add({textFunc = function() return l.win.l1 end})
+	gamewon:add({textFunc = function() return l.win.l2 end})
+	gamewon:add({textFunc = function() return l.win.l3 end})
 	gamewon:add()
 	gamewon:add({
 		select = true;
-		text = endlessMode;
+		textFunc = function() return l.win.endlessMode end;
 		onenter = function()
 			self.startGameCallback:invoke(true)
 			self.menus.gamewon.active = false
@@ -402,7 +397,7 @@ function UI:createMenus()
 	})
 	gamewon:add({
 		select = true;
-		text = "Back";
+		textFunc = function() return l.common.back end;
 		onenter = function()
 			self.menus.gamewon:selectFirst()
 			self.menus.gamewon.active = false
@@ -427,6 +422,7 @@ end
 
 
 function UI:updateShipInfo()
+	local l = self.loc
 	local s = ship:getStats()
 	local shipInfo = self.menus.shipInfo
 	local text = {
@@ -436,10 +432,10 @@ function UI:updateShipInfo()
 		"Extreme",
 		"Insane"
 	}
-	shipInfo.entries[1].text = string.format("Damage: %8s", text[s.damage])
-	shipInfo.entries[2].text = string.format("Range: %8s", text[s.range])
-	shipInfo.entries[3].text = string.format("Speed: %8s", text[s.speed])
-	shipInfo.entries[4].text = string.format("Heating: %8s", text[s.heat])
+	shipInfo.entries[1].text = string.format("%s: %8s", l.shipStats.damage, text[s.damage])
+	shipInfo.entries[2].text = string.format("%s: %8s", l.shipStats.range, text[s.range])
+	shipInfo.entries[3].text = string.format("%s: %8s", l.shipStats.speed, text[s.speed])
+	shipInfo.entries[4].text = string.format("%s: %8s", l.shipStats.heat, text[s.heat])
 end
 
 
