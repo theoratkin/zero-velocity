@@ -81,6 +81,7 @@ function UI:createMenus()
 			self.menus.main.active = false
 			self.menus.play.active = true
 			self.menus.play._selection = #self.menus.play.entries - 1
+			setGameMode(config.values.gamemode)
 			ship.angle = 0
 			ship.preview = true
 		end
