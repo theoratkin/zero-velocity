@@ -176,8 +176,6 @@ function UI:createMenus()
 	shipInfo:add()
 	shipInfo:add()
 	shipInfo:add()
-	shipInfo:add()
-	shipInfo:add()
 
 	local options = Menu(input, self.font)
 	options.alignment = "right"
@@ -429,14 +427,19 @@ end
 
 
 function UI:updateShipInfo()
-	local s = ship:get()
+	local s = ship:getStats()
 	local shipInfo = self.menus.shipInfo
-	shipInfo.entries[1].text = string.format("Speed: %3d", s.speed)
-	shipInfo.entries[2].text = string.format("Lasers: %3d",  #s.lasers)
-	shipInfo.entries[3].text = string.format("Damage: %3d",  s.damage)
-	shipInfo.entries[4].text = string.format("Heating: %3d", s.heatingSpeed)
-	shipInfo.entries[5].text = string.format("Cooling: %3d", s.coolingSpeed)
-	shipInfo.entries[6].text = string.format("Recovery: %3d", s.recoverySpeed)
+	local text = {
+		"Low",
+		"Medium",
+		"High",
+		"Extreme",
+		"Insane"
+	}
+	shipInfo.entries[1].text = string.format("Damage: %8s", text[s.damage])
+	shipInfo.entries[2].text = string.format("Range: %8s", text[s.range])
+	shipInfo.entries[3].text = string.format("Speed: %8s", text[s.speed])
+	shipInfo.entries[4].text = string.format("Heating: %8s", text[s.heat])
 end
 
 

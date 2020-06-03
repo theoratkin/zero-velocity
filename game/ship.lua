@@ -22,7 +22,7 @@ local SHIPS = {
 		displayName = "Hauler";
 		speed = 5;
 		damage = 5;
-		heatingSpeed = 30;
+		heatingSpeed = 50;
 		coolingSpeed = 100;
 		recoverySpeed = 100;
 		lasers = {
@@ -107,6 +107,38 @@ end
 
 function Ship:get()
 	return self.ship
+end
+
+
+function Ship:getRangeIndex(value, range)
+	local a = 0
+	local b = range[1]
+	for i = 1, #range do
+		if value >= a and value <= b then
+			return i
+		end
+		a = range[i]
+		if i <= #range then
+			b = range[i + 1]
+		end
+	end
+	return #range + 1
+end
+
+
+function Ship:getStats()
+	local ranges = {
+		range  = {15, 20, 40, 60},
+		damage = {2, 4, 6},
+		heat   = {10, 30, 50},
+		speed  = {3, 5, 7, 10},
+	}
+	return {
+		range = self:getRangeIndex(self.ship.lasers[1].length, ranges.range),
+		damage = self:getRangeIndex(self.ship.damage * #self.ship.lasers, ranges.damage),
+		heat = self:getRangeIndex(self.ship.heatingSpeed, ranges.heat),
+		speed = self:getRangeIndex(self.ship.speed, ranges.speed),
+	}
 end
 
 
