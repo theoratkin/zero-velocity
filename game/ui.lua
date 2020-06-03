@@ -3,8 +3,10 @@ Vector = require "vector"
 Menu = require "menu"
 Event = require "event"
 
-eng = require "localization.eng"
-rus = require "localization.rus"
+LOCALIZATIONS = {
+	require "localization.eng",
+	require "localization.rus"
+}
 
 
 local UI = Object:extend()
@@ -22,7 +24,8 @@ function UI:new()
 		self.menus.hudHeat.active = false
 	end, self)
 
-	self.loc = eng
+	self.loc = {}
+	self:setLocalization(LOCALIZATIONS[config.values.language])
 
 	self.menus = {}
 	self:createMenus()
@@ -30,6 +33,13 @@ function UI:new()
 	self.startGameCallback = Event()
 	session.onGameOver:add(self.onGameOver, self)
 	session.onFinalAnimEnd:add(self.onGameWin, self)
+end
+
+
+function UI:setLocalization(loc)
+	for k, v in pairs(loc) do
+		self.loc[k] = v
+	end
 end
 
 
@@ -192,6 +202,22 @@ function UI:createMenus()
 				return
 			end
 			self.changeSoundVolumeCallback()
+		end
+	})
+	options:add({
+		select = true;
+		textFunc = function()
+			return string.format(l.options.language, l.languageNative)
+		end;
+		onenter = function()
+			config.values.language = config.values.language + 1
+			if config.values.language > #LOCALIZATIONS then
+				config.values.language = 1
+			end
+			self:setLocalization(LOCALIZATIONS[config.values.language])
+			for _, menu in pairs(self.menus) do
+				menu:updateText()
+			end
 		end
 	})
 	options:add({

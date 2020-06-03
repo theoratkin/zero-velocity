@@ -14,6 +14,8 @@ local DEFAULT = {
 	music = 50;
 	sound = 100;
 
+	language = 1;
+
 	msaa = 0;
 	bloom = 0;
 	scanlines = false;

@@ -102,6 +102,15 @@ function Menu:add(entry)
 end
 
 
+function Menu:updateText()
+	for _, entry in pairs(self.entries) do
+		if entry.textFunc then
+			entry.text = entry.textFunc()
+		end
+	end
+end
+
+
 --- Update the menu.
 -- Won't do anything if self.focused or self.active are set to false.
 -- number: dt  Delta time.
