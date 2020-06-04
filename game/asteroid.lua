@@ -34,8 +34,8 @@ end
 
 function Asteroid:gen()
 	local segments = math.random(3, 10)
-	local minradius = 3 * segments
-	local maxradius = 10 * segments
+	local minradius = math.random(3, 6) * segments
+	local maxradius = minradius * 2
 	local angles = {0}
 	local points = {}
 	for i = 2, segments do
