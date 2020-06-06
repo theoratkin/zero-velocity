@@ -124,6 +124,15 @@ function Asteroid:draw()
 	love.graphics.setLineWidth(5)
 
 	love.graphics.polygon("line", self.positions)
+	if self.index then
+		love.graphics.setColor(1, 1, 1, .2)
+		local f = love.graphics.getFont()
+		love.graphics.print(
+			self.index,
+			self.position.x - f:getWidth(self.index) / 2,
+			self.position.y + f:getLineHeight() / 2
+		)
+	end
 
 	love.graphics.setColor(1, 1, 1, 1)
 end

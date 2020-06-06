@@ -7,7 +7,14 @@ Input = require "input"
 FrameAnim = require "frameanim"
 Session = require "session"
 Config = require "config"
+
 local moonshine = require "moonshine"
+
+
+GENLOGO = false
+if GENLOGO then
+	logo = require "logo"
+end
 
 
 function love.load()
@@ -86,6 +93,10 @@ function love.load()
 	if config.values.crt == 0 then
 		globeffect.disable("crt")
 	end
+
+	if GENLOGO then
+		logo.gen()
+	end
 end
 
 
@@ -97,7 +108,9 @@ end
 
 
 function love.update(dt)
-	input:update(dt)
+	if not GENLOGO then
+		input:update(dt)
+	end
 	if not session._paused then
 		world:update(dt)
 	end
@@ -115,8 +128,13 @@ function love.draw()
 			asteroids:draw()
 			ship:draw()
 			explosionAnim:draw()
+			if GENLOGO then
+				logo.draw()
+			end
 		end)
-		ui:draw()
+		if not GENLOGO then
+			ui:draw()
+		end
 	end)
 end
 
