@@ -454,11 +454,11 @@ function UI:updateShipInfo()
 	local s = ship:getStats()
 	local shipInfo = self.menus.shipInfo
 	local text = {
-		"Low",
-		"Medium",
-		"High",
-		"Extreme",
-		"Insane"
+		"|",
+		"||",
+		"|||",
+		"||||",
+		"|||||"
 	}
 	shipInfo.entries[1].text = string.format("%s: %8s", l.shipStats.damage, text[s.damage])
 	shipInfo.entries[2].text = string.format("%s: %8s", l.shipStats.range, text[s.range])
