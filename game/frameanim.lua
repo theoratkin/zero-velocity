@@ -39,6 +39,7 @@ function FrameAnim:update(dt)
 	self.frame = self.frame + dt * self.animSpeed
 	if self.frame > self.frames then
 		self.playState = false
+		self.frame = 1
 		self.onAnimEnd:invoke()
 	end
 end
