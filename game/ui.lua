@@ -17,7 +17,8 @@ function UI:new()
 		"res/PressStart2P-Regular.ttf", 16, "mono"
 	)
 	self.font:setFilter("nearest", "nearest")
-	self.center = Vector(love.graphics.getDimensions())
+	--self.center = Vector(love.graphics.getDimensions())
+	self.center = Vector(960, 540)
 	self.showFPS = false
 	session.onWin:add(function()
 		self.menus.hudFuel.active = false

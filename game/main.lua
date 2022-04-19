@@ -8,6 +8,12 @@ FrameAnim = require "frameanim"
 Session = require "session"
 Config = require "config"
 
+local TLfres = require "tlfres"
+
+local CANVAS_WIDTH = 1920
+local CANVAS_HEIGHT = 1080
+local POINT_SIZE = 1
+
 local moonshine = require "moonshine"
 
 
@@ -125,16 +131,21 @@ end
 function love.draw()
 	globeffect(function()
 		effect(function()
-			asteroids:draw()
-			ship:draw()
-			explosionAnim:draw()
+		TLfres.beginRendering(CANVAS_WIDTH, CANVAS_HEIGHT)
+		love.graphics.setPointSize(TLfres.getScale()*POINT_SIZE)
+		asteroids:draw()
+		ship:draw()
+		explosionAnim:draw()
 			if GENLOGO then
 				logo.draw()
 			end
+		TLfres.endRendering()
 		end)
+		TLfres.beginRendering(CANVAS_WIDTH, CANVAS_HEIGHT)
 		if not GENLOGO then
 			ui:draw()
 		end
+		TLfres.endRendering()
 	end)
 end
 
@@ -143,8 +154,8 @@ function love.resize(w, h)
 	effect.resize(w, h)
 	globeffect.resize(w, h)
 	globeffect.scanlines.frequency = h
-	ship:resize(w, h)
-	ui:resize(w, h)
+	--ship:resize(w, h)
+	--ui:resize(w, h)
 end
 
 
