@@ -1,4 +1,5 @@
 Object = require "classic"
+Explosion = require "explosion"
 local Asteroid = Object:extend()
 
 function Asteroid:new(manager)
@@ -28,6 +29,8 @@ function Asteroid:new(manager)
 		--self.fixture:setSensor(true)
 	end
 
+	self.explosion = Explosion()
+
 	self:reset()
 end
 
@@ -52,6 +55,10 @@ end
 
 
 function Asteroid:reset()
+	if self.position then
+		self.explosion:play(self.position)
+	end
+
 	self.health = self.fullHealth
 	self.damage = 0
 
@@ -117,6 +124,8 @@ function Asteroid:update(dt)
 	self.body:setAngle(self.angle)
 
 	self:updatePositions()
+
+	self.explosion:update(dt)
 end
 
 
@@ -137,6 +146,7 @@ function Asteroid:draw()
 	end
 
 	love.graphics.setColor(1, 1, 1, 1)
+	self.explosion:draw()
 end
 
 
