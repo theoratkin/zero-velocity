@@ -63,8 +63,10 @@ function Asteroid:reset()
 	-- Determening angle of approach
 	local angle = math.rad(love.math.random(0, 360))
 	self.dir = Vector(math.cos(angle), math.sin(angle))
-	local w = love.graphics:getWidth()
-	local h = love.graphics:getHeight()
+	--local w = love.graphics:getWidth()
+	--local h = love.graphics:getHeight()
+	local w = 1920
+	local h = 1080
 	local diag = math.sqrt(w * w + h * h) / 2;
 	local distance = love.math.random(diag + 50, diag + 300)
 	self.position = ship.position + self.dir * distance
