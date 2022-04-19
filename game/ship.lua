@@ -62,8 +62,7 @@ function Ship:new()
 	self.scale = Vector(5, 5)
 
 	self.position = Vector(
-		love.graphics:getWidth() / 2,
-		love.graphics:getHeight() / 2
+		960, 540
 	)
 
 	self.sound = love.audio.newSource("res/ship_explosion.ogg", "static")

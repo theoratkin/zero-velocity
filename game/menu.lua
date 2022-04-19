@@ -71,7 +71,8 @@ function Menu:new(input, font)
 	self.lineHeight = 2.5
 
 	self._input = input
-	self._center = Vector(love.graphics.getDimensions())
+	--self._center = Vector(love.graphics.getDimensions())
+	self._center = Vector(960, 540)
 	self._selection = 0
 	self._selectionOffset = 10
 	-- Prevents immediate onenter() call when coming from another menu and
@@ -302,9 +303,9 @@ function Menu:_drawSelectionLine(height, lineHeight)
 	local bx = 0
 	if self.alignment == "right" then
 		ax = self._center.x + self.offset - self._selectionOffset
-		bx = love.graphics.getWidth()
+		bx = 1920
 	elseif self.alignment == "center" then
-		ax = love.graphics.getWidth()
+		ax = 1920
 	end
 
 	local halfHeight = lineHeight / 2

@@ -49,8 +49,8 @@ function FrameAnim:draw()
 		return
 	end
 	love.graphics.setColor(1, 1, 1, 1)
-	x = love.graphics.getWidth() / 2
-	y = love.graphics.getHeight() / 2
+	x = 960
+	y = 540
 	love.graphics.draw(
 		self.sprite:getImage(),
 		self.sprite:getQuad(math.floor(self.frame)).quad,
