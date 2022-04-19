@@ -3,23 +3,14 @@ Asteroid = require "asteroid"
 local AsteroidManager = Object:extend()
 
 
-asteroidsMultiplier = 2
+peakDifficultyTime = 60
+maxAsteroidCount = 30
 
-
-local Milestones = {
-	{ time = 0,   min = 1, max = 1,  reached = false},
-	{ time = 3,   min = 2, max = 2,  reached = false},
-	{ time = 5,   min = 2, max = 3,  reached = false},
-	{ time = 10,  min = 2, max = 4,  reached = false},
-	{ time = 20,  min = 3, max = 6,  reached = false},
-	{ time = 40,  min = 4, max = 8,  reached = false},
-	{ time = 60,  min = 5, max = 10, reached = false},
-}
 
 function AsteroidManager:new()
-	self.timepassed = 0
+	self.milestone = 0
+	self.milestoneTimer = 0
 	self.asteroids = {}
-	self.asteroidsMultiplier = asteroidsMultiplier
 	self.pauseState = true 
 	self.sound = love.audio.newSource("res/asteroid_explosion.ogg", "static")
 end
@@ -36,8 +27,8 @@ function AsteroidManager:addAsteroids(count)
 end
 
 
-function AsteroidManager:setAsteroidsMultiplier(val)
-	self.asteroidsMultiplier = val
+function AsteroidManager:easeInQuad(x)
+	return x * x
 end
 
 
@@ -45,16 +36,12 @@ function AsteroidManager:update(dt)
 	if self.pauseState then
 		return
 	end
-	self.timepassed = self.timepassed + dt
-	for i, milestone in pairs(Milestones) do
-		if  milestone.time < self.timepassed and
-		    milestone.reached == false
-		then
-			milestone.reached = true
-			count = love.math.random(milestone.min, milestone.max)
-			print("Milestone #" .. i .. " reached.")
-			self:addAsteroids(count * self.asteroidsMultiplier)
-		end
+	self.milestoneTimer = self.milestoneTimer + dt
+	easedTime = self:easeInQuad(self.milestoneTimer / peakDifficultyTime)
+	if self.milestone < easedTime and easedTime <= 1.0 then
+		self.milestone = self.milestone + 1.0 / maxAsteroidCount
+		print("Milestone #" .. self.milestone * maxAsteroidCount .. " reached.")
+		self:addAsteroids(1)
 	end
 	for i, asteroid in pairs(self.asteroids) do
 		asteroid:update(dt)
@@ -109,10 +96,8 @@ function AsteroidManager:reset()
 		asteroid:destroy()
 		self.asteroids[i] = nil
 	end
-	for i, milestone in pairs(Milestones) do
-		milestone.reached = false
-	end
-	self.timepassed = 0
+	self.milestone = 0
+	self.milestoneTimer = 0
 end
 
 
