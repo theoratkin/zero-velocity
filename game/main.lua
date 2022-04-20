@@ -65,6 +65,8 @@ function love.load()
 	}
 	setGameMode(config.values.gamemode)
 
+	showCollision = false
+
 	ui = UI()
 	ui.startGameCallback:add(session.start, session)
 	ui.changeMusicVolumeCallback = changeMusicVolume
@@ -110,6 +112,9 @@ function love.keypressed(key, scancode, isrepeat)
 	if scancode == "f2" then
 		ui:toggleFPS()
 	end
+	if scancode == "f3" then
+		showCollision = not showCollision
+	end
 end
 
 
@@ -145,8 +150,31 @@ function love.draw()
 		if not GENLOGO then
 			ui:draw()
 		end
+		if showCollision then
+			drawCollision()
+		end
 		TLfres.endRendering()
 	end)
+end
+
+
+function drawCollision()
+	love.graphics.setColor(0, 1, 0, .5)
+	for _, body in pairs(world:getBodies()) do
+		for _, fixture in pairs(body:getFixtures()) do
+			local shape = fixture:getShape()
+
+			if shape:typeOf("CircleShape") then
+				local cx, cy = body:getWorldPoints(shape:getPoint())
+				love.graphics.circle("fill", cx, cy, shape:getRadius())
+			elseif shape:typeOf("PolygonShape") then
+				love.graphics.polygon("fill", body:getWorldPoints(shape:getPoints()))
+			else
+				love.graphics.line(body:getWorldPoints(shape:getPoints()))
+			end
+		end
+	end
+	love.graphics.setColor(1, 1, 1, 1)
 end
 
 
