@@ -161,6 +161,9 @@ end
 function drawCollision()
 	love.graphics.setColor(0, 1, 0, .5)
 	for _, body in pairs(world:getBodies()) do
+		if not body:isActive() then
+			goto continue
+		end
 		for _, fixture in pairs(body:getFixtures()) do
 			local shape = fixture:getShape()
 
@@ -173,6 +176,7 @@ function drawCollision()
 				love.graphics.line(body:getWorldPoints(shape:getPoints()))
 			end
 		end
+		::continue::
 	end
 	love.graphics.setColor(1, 1, 1, 1)
 end
