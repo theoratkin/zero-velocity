@@ -88,8 +88,8 @@ function Ship:init(ship)
 		"static"
 	)
 	ship.shape = love.physics.newRectangleShape(
-		ship.quad.w * self.scale.x,
-		ship.quad.h * self.scale.y
+		ship.quad.h * self.scale.x,
+		ship.quad.w * self.scale.y
 	)
 	ship.fixture = love.physics.newFixture(ship.body, ship.shape)
 	ship.fixture:setUserData(self)
