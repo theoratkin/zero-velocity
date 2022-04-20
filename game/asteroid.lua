@@ -30,6 +30,7 @@ function Asteroid:new(manager)
 	end
 
 	self.explosion = Explosion()
+	self.sound = love.audio.newSource("res/asteroid_explosion.ogg", "static")
 
 	self:reset()
 end
@@ -57,6 +58,7 @@ end
 function Asteroid:reset()
 	if self.position then
 		self.explosion:play(self.position)
+		self.sound:play()
 	end
 
 	self.health = self.fullHealth

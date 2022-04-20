@@ -12,7 +12,6 @@ function AsteroidManager:new()
 	self.milestoneTimer = 0
 	self.asteroids = {}
 	self.pauseState = true 
-	self.sound = love.audio.newSource("res/asteroid_explosion.ogg", "static")
 end
 
 
@@ -74,7 +73,6 @@ end
 function AsteroidManager:onAsteroidDestroy(asteroid)
 	session:addScore(asteroid.score)
 	asteroid:reset()
-	self.sound:play()
 end
 
 
@@ -87,6 +85,13 @@ function AsteroidManager:pause(state)
 	self.pauseState = state
 	for i, asteroid in pairs(self.asteroids) do
 		asteroid:pause(state)
+	end
+end
+
+
+function AsteroidManager:setVolume(vol)
+	for i, asteroid in pairs(self.asteroids) do
+		asteroid.sound:setVolume(vol)
 	end
 end
 
