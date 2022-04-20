@@ -47,7 +47,7 @@ local SHIPS = {
 		coolingSpeed = 80;
 		recoverySpeed = 100;
 		lasers = {
-			{ ox = .5, oy = 18, length = 60, mirror = 1, width = 2 };
+			{ ox = .5, oy = 18, length = 100, mirror = 1, width = 2 };
 		}
 	}
 }
