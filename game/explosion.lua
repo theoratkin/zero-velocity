@@ -2,10 +2,16 @@ Object = require "classic"
 local Explosion = Object:extend()
 
 
-function Explosion:new()
-	self.particles = love.graphics.newParticleSystem(
-		love.graphics.newImage("res/pixel_10x10.png"), 30
-	)
+function Explosion:new(big)
+	if not big then
+		self.particles = love.graphics.newParticleSystem(
+			love.graphics.newImage("res/pixel_10x10.png"), 30
+		)
+	else
+		self.particles = love.graphics.newParticleSystem(
+			love.graphics.newImage("res/pixel_20x20.png"), 30
+		)
+	end
 
 	self.particles:setParticleLifetime(.5, .5)
 	--self.particles:setEmissionRate(30)
