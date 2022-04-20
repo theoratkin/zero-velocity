@@ -208,7 +208,7 @@ end
 
 
 function setSoundVolume(vol)
-	asteroids.sound:setVolume(vol / 100)
+	asteroids:setVolume(vol / 100)
 	ship.sound:setVolume(vol / 100)
 	laser.sound:setVolume(vol / 100)
 	laser.overheatingSound:setVolume(vol / 100)
