@@ -83,11 +83,13 @@ function Ship:init(ship)
 	ship.quad = sprites:getQuad(ship.name)
 	ship.body = love.physics.newBody(
 		world,
-		self.position.x + ship.quad.ox * self.scale.x,
-		self.position.y + ship.quad.oy * self.scale.y,
+		self.position.x,
+		self.position.y,
 		"static"
 	)
 	ship.shape = love.physics.newRectangleShape(
+		(ship.quad.h / 2 - ship.quad.ox) * self.scale.x,
+		(ship.quad.w / 2 - ship.quad.oy) * self.scale.y,
 		ship.quad.h * self.scale.x,
 		ship.quad.w * self.scale.y
 	)
