@@ -1,5 +1,6 @@
 Object = require "classic"
 Event = require "event"
+Explosion = require "explosion"
 local Ship = Object:extend()
 
 
@@ -58,12 +59,14 @@ function Ship:new()
 	self.active = false
 	self.preview = false
 	self.ignorefirebutton = false
+	self.dead = false
 
 	self.scale = Vector(5, 5)
 
 	self.position = Vector(
 		960, 540
 	)
+	self.explosion = Explosion(true)
 
 	self.sound = love.audio.newSource("res/ship_explosion.ogg", "static")
 
@@ -160,6 +163,7 @@ end
 
 
 function Ship:update(dt)
+	self.explosion:update(dt)
 	if self.pauseState then
 		return
 	end
@@ -202,6 +206,9 @@ function Ship:draw()
 		return
 	end
 	love.graphics.setColor(1, 1, 1, 1)
+	if self.dead then
+		love.graphics.setColor(.3, .3, .3, 1)
+	end
 	love.graphics.draw(
 		sprites:getImage(),
 		self.ship.quad.quad,
@@ -210,9 +217,11 @@ function Ship:draw()
 		self.scale.x, self.scale.y,
 		self.ship.quad.ox, self.ship.quad.oy
 	)
+	love.graphics.setColor(1, 1, 1, 1)
 	if not self.preview then
 		laser:draw()
 	end
+	self.explosion:draw()
 end
 
 
@@ -238,7 +247,9 @@ function Ship:onContact(a, b)
 		self.pauseState = true
 		laser.sound:pause()
 		self.sound:play()
+		self.explosion:play(self.position)
 		self.onGameOver:invoke()
+		self.dead = true
 	end
 end
 

@@ -60,6 +60,7 @@ function Session:start(endlessMode)
 	laser:reset()
 	ship.ignorefirebutton = true
 	ship.angle = 0
+	ship.dead = false
 	ship:setActive(true)
 	self:pause(false)
 end
