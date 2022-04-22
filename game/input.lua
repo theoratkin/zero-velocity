@@ -56,7 +56,9 @@ DEFAULT_MAPPINGS = {
 }
 
 function Input:new()
-	self.joystick = love.joystick.getJoysticks()[1]
+	if love.joystick then
+		self.joystick = love.joystick.getJoysticks()[1]
+	end
 	self.mappings = DEFAULT_MAPPINGS
 	self.axis = {}
 	self.buttons = {}
