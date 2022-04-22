@@ -17,7 +17,7 @@ local DEFAULT = {
 	language = 1;
 
 	msaa = 0;
-	bloom = 0;
+	bloom = 3;
 	scanlines = false;
 	crt = 0;
 	pixel = 1;
