@@ -10,7 +10,7 @@ import tarfile
 gamename = 'ZeroVelocity'
 
 lovever = '11.3'
-gamever = '2.0'
+gamever = '3.0'
 
 gamedir = './game'
 resdir = gamedir + '/res'
@@ -29,6 +29,7 @@ lovelink = 'https://github.com/love2d/love/releases/download/' + lovever + '/'
 appimagelink = \
     'https://github.com/AppImage/AppImageKit' \
     '/releases/download/continuous/appimagetool-x86_64.AppImage'
+lovejs_exec = [ 'love.js' ]
 
 
 #####################################################################
@@ -39,7 +40,7 @@ def zip(wd:str, path:str, files:list):
     """
     Create ZIP archive.
 
-    wd -- directory to chroot to
+    wd -- working directory
     path -- archive file
     files -- files to archive
     """
@@ -215,14 +216,25 @@ def linux(arch:str):
     make_appimage(appdir, imgfile)
 
 
+def web():
+    print('Building for web')
+
+    p = subprocess.Popen(
+        lovejs_exec +
+        [lovefile, builddir + '/web', '-c', '-t', gamename])
+    p.wait()
+
+
 #####################################################################
 # Main ##############################################################
 #####################################################################
 
 known_targets = [
-    'all',
+    'love',
     'win', 'win32', 'win64',
-    'linux', 'linux32', 'linux64'
+    'linux', 'linux32', 'linux64',
+    'web',
+    'all',
 ]
 targets = sys.argv[1:]
 
@@ -246,8 +258,7 @@ zip(gamedir, '../' + lovefile, ['.'])
 
 # Packaging everything.
 if 'all' in targets:
-    targets.append('win')
-    targets.append('linux')
+    targets = ['win', 'linux', 'web']
 
 # Packaging for Windows.
 if 'win' in targets:
@@ -270,3 +281,6 @@ if 'linux64' in targets:
 
 if 'linux32' in targets:
     linux('i686')
+
+if 'web' in targets:
+    web()
