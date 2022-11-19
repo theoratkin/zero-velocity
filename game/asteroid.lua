@@ -31,6 +31,7 @@ function Asteroid:new(manager)
 
 	self.explosion = Explosion()
 	self.sound = love.audio.newSource("res/asteroid_explosion.ogg", "static")
+	self.sound:setVolume(manager.soundvol)
 
 	self:reset()
 end

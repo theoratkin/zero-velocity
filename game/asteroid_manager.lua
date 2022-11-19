@@ -12,6 +12,7 @@ function AsteroidManager:new()
 	self.milestoneTimer = 0
 	self.asteroids = {}
 	self.pauseState = true 
+	self.soundvol = 0
 end
 
 
@@ -90,6 +91,7 @@ end
 
 
 function AsteroidManager:setVolume(vol)
+	self.soundvol = vol
 	for i, asteroid in pairs(self.asteroids) do
 		asteroid.sound:setVolume(vol)
 	end
