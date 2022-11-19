@@ -8,6 +8,12 @@ All notable changes to this project will be documented in this file.
 The changelog format is based on [Keep a Changelog][keepachangelog]. \
 This project adheres to [Semantic Versioning][semver].
 
+## [3.0.1] - 2022-11-19
+
+### Fixed
+- Fix sound volume setting being ignored by new asteroids.
+
+
 ## [3.0] - 2022-05-09
 
 ### Added
