@@ -55,10 +55,10 @@ DEFAULT_MAPPINGS = {
 	};
 }
 
--- Helper function to check if a device is a keyboard
-function Input:isKeyboardDevice(device)
-	local name = device:getName():lower()
-	return name:find("keyboard") or name:find("keychron") or name:find("system control")
+function Input:isValidJoystick(device)
+	if device:getAxisCount() == 1 then
+		return true
+	end
 end
 
 function Input:new()
@@ -66,7 +66,7 @@ function Input:new()
 	if love.joystick then
 		local joysticks = love.joystick.getJoysticks()
 		for _, joystick in ipairs(joysticks) do
-			if not self:isKeyboardDevice(joystick) then
+			if not self:isValidJoystick(joystick) then
 				self.joystick = joystick
 				break
 			end
@@ -178,7 +178,7 @@ end
 
 
 function Input:joystickadded(joystick)
-	if not self.joystick and not self:isKeyboardDevice(joystick) then
+	if not self.joystick and not self:isValidJoystick(joystick) then
 		self.joystick = joystick
 	end
 end
@@ -189,7 +189,7 @@ function Input:joystickremoved(joystick)
 		local joysticks = love.joystick.getJoysticks()
 		self.joystick = nil
 		for _, j in ipairs(joysticks) do
-			if not self:isKeyboardDevice(j) then
+			if not self:isValidJoystick(j) then
 				self.joystick = j
 				break
 			end
